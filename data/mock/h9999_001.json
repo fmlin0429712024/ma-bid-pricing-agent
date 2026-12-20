@@ -1,0 +1,235 @@
+{
+  "$comment": "SYNTHETIC DATA - fictional plan H9999-001 for demonstration only.",
+  "contract_year": 2027,
+  "plan": {
+    "contract": "H9999",
+    "plan_id": "001",
+    "segment": "0",
+    "name": "Demo Health Advantage HMO",
+    "type": "HMO",
+    "member_cost_share_pct": 0.15
+  },
+  "base_period": {
+    "incurred_from": "2025-01-01",
+    "incurred_to": "2025-12-31",
+    "member_months": 180000,
+    "risk_score": 1.02,
+    "categories": {
+      "a": {
+        "util_per_1000": 222.79,
+        "cost_per_unit": 15455.42
+      },
+      "b": {
+        "util_per_1000": 91.3,
+        "cost_per_unit": 5027.57
+      },
+      "c": {
+        "util_per_1000": 893.24,
+        "cost_per_unit": 237.44
+      },
+      "d": {
+        "util_per_1000": 253.42,
+        "cost_per_unit": 506.69
+      },
+      "e": {
+        "util_per_1000": 1410.68,
+        "cost_per_unit": 93.3
+      },
+      "f": {
+        "util_per_1000": 558.22,
+        "cost_per_unit": 1304.28
+      },
+      "g": {
+        "util_per_1000": 263.33,
+        "cost_per_unit": 3247.77
+      },
+      "h": {
+        "util_per_1000": 3725.43,
+        "cost_per_unit": 132.61
+      },
+      "i": {
+        "util_per_1000": 19145.51,
+        "cost_per_unit": 144.0
+      },
+      "j": {
+        "util_per_1000": 1093.43,
+        "cost_per_unit": 743.49
+      },
+      "k": {
+        "util_per_1000": 611.24,
+        "cost_per_unit": 108.57
+      },
+      "l": {
+        "util_per_1000": 177.78,
+        "cost_per_unit": 43.99
+      },
+      "m": {
+        "util_per_1000": 1494.46,
+        "cost_per_unit": 68.12
+      },
+      "n": {
+        "util_per_1000": 613.99,
+        "cost_per_unit": 79.19
+      },
+      "o": {
+        "util_per_1000": 91.7,
+        "cost_per_unit": 591.13
+      },
+      "p": {
+        "util_per_1000": 205.48,
+        "cost_per_unit": 61.29
+      },
+      "q": {
+        "util_per_1000": 154.58,
+        "cost_per_unit": 51.44
+      }
+    }
+  },
+  "projection": {
+    "years": 2.0,
+    "risk_score": 1.03,
+    "induced_util_elasticity": 0.5,
+    "trends": {
+      "default": {
+        "util": 0.015,
+        "unit_cost": 0.03
+      },
+      "a": {
+        "util": 0.005,
+        "unit_cost": 0.035
+      },
+      "j": {
+        "util": 0.04,
+        "unit_cost": 0.05
+      }
+    }
+  },
+  "manual_rate": {
+    "source": "synthetic industry manual",
+    "categories": {
+      "a": {
+        "pmpm": 315.31
+      },
+      "b": {
+        "pmpm": 43.94
+      },
+      "c": {
+        "pmpm": 18.83
+      },
+      "d": {
+        "pmpm": 12.11
+      },
+      "e": {
+        "pmpm": 12.44
+      },
+      "f": {
+        "pmpm": 67.1
+      },
+      "g": {
+        "pmpm": 78.25
+      },
+      "h": {
+        "pmpm": 45.57
+      },
+      "i": {
+        "pmpm": 232.05
+      },
+      "j": {
+        "pmpm": 73.99
+      },
+      "k": {
+        "pmpm": 6.1
+      },
+      "l": {
+        "pmpm": 0.74
+      },
+      "m": {
+        "pmpm": 9.68
+      },
+      "n": {
+        "pmpm": 4.36
+      },
+      "o": {
+        "pmpm": 4.78
+      },
+      "p": {
+        "pmpm": 1.07
+      },
+      "q": {
+        "pmpm": 0.66
+      }
+    }
+  },
+  "credibility": {
+    "full": 24000,
+    "minimum": 1000
+  },
+  "non_benefit": {
+    "pmpm": 95.0
+  },
+  "benchmark": {
+    "standardized_pmpm": 1120.0,
+    "star_rating": 4.0
+  },
+  "targets": {
+    "gain_loss_margin_pct": 0.05,
+    "partd_margin_pct": 0.04,
+    "goal_seek": {
+      "lever": "member_cost_share_pct",
+      "target_premium": 0.0,
+      "min": 0.0,
+      "max": 0.4
+    }
+  },
+  "part_d": {
+    "member_months": 170000,
+    "member_cost_share_pct": 0.25,
+    "rebates_pmpm": 38.0,
+    "non_benefit_pmpm": 14.0,
+    "scripts": {
+      "retail_generic": {
+        "scripts_per_1000": 13779.32,
+        "allowed_per_script": 14.15
+      },
+      "retail_preferred_brand": {
+        "scripts_per_1000": 2201.23,
+        "allowed_per_script": 464.26
+      },
+      "retail_non_preferred_brand": {
+        "scripts_per_1000": 577.35,
+        "allowed_per_script": 525.28
+      },
+      "retail_specialty": {
+        "scripts_per_1000": 90.79,
+        "allowed_per_script": 6415.22
+      },
+      "mail_generic": {
+        "scripts_per_1000": 5766.67,
+        "allowed_per_script": 28.87
+      },
+      "mail_preferred_brand": {
+        "scripts_per_1000": 707.18,
+        "allowed_per_script": 1314.01
+      },
+      "mail_non_preferred_brand": {
+        "scripts_per_1000": 150.16,
+        "allowed_per_script": 1400.16
+      },
+      "mail_specialty": {
+        "scripts_per_1000": 10.26,
+        "allowed_per_script": 6380.81
+      }
+    },
+    "trends": {
+      "default": {
+        "util": 0.02,
+        "unit_cost": 0.04
+      },
+      "retail_specialty": {
+        "util": 0.06,
+        "unit_cost": 0.08
+      }
+    },
+    "manual_rate": {}
+  }
+}

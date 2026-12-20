@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bid_input.schema.json",
+  "title": "Bid input (actuarial baseline data)",
+  "description": "Phase-1 input contract: base-period experience already summarized to CMS MA BPT service categories (Worksheet 1) and PD script types.",
+  "type": "object",
+  "required": ["contract_year", "plan", "base_period", "projection", "manual_rate",
+               "non_benefit", "benchmark", "targets"],
+  "properties": {
+    "contract_year": {"type": "integer", "minimum": 2026},
+    "plan": {
+      "type": "object",
+      "required": ["contract", "plan_id", "member_cost_share_pct"],
+      "properties": {"member_cost_share_pct": {"type": "number", "minimum": 0, "maximum": 1}}
+    },
+    "base_period": {
+      "type": "object",
+      "required": ["member_months", "categories"],
+      "properties": {
+        "member_months": {"type": "number", "exclusiveMinimum": 0},
+        "categories": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[a-q]$"},
+          "additionalProperties": {
+            "type": "object",
+            "required": ["util_per_1000", "cost_per_unit"],
+            "properties": {"util_per_1000": {"type": "number", "minimum": 0},
+                           "cost_per_unit": {"type": "number", "minimum": 0}}
+          }
+        }
+      }
+    },
+    "projection": {"type": "object", "required": ["years", "risk_score", "trends"],
+                   "properties": {"trends": {"type": "object", "required": ["default"]}}},
+    "manual_rate": {"type": "object", "required": ["categories"]},
+    "non_benefit": {"type": "object", "required": ["pmpm"]},
+    "benchmark": {"type": "object", "required": ["standardized_pmpm", "star_rating"]},
+    "targets": {"type": "object", "required": ["gain_loss_margin_pct"],
+                "properties": {"gain_loss_margin_pct": {"type": "number", "minimum": -0.2, "maximum": 0.3}}}
+  }
+}

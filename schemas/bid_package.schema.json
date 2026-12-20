@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bid_package.schema.json",
+  "title": "Bid package - the contract between the actuarial pipeline and the CMS BPT Excel",
+  "description": "Keys are grouped by CMS MA BPT worksheet so a publisher can write each value into its BPT cell.",
+  "type": "object",
+  "required": ["schema_version", "plan", "contract_year", "ma_bid"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "ma_bid": {
+      "type": "object",
+      "required": ["worksheet_1_2_allowed", "worksheet_3_cost_sharing",
+                   "worksheet_4_revenue_requirement", "worksheet_5_benchmark", "worksheet_6_summary"]
+    },
+    "part_d_bid": {"type": ["object", "null"]},
+    "goal_seek": {"type": ["object", "null"]},
+    "ma_pd_combined_margin": {"type": ["object", "null"]}
+  }
+}
