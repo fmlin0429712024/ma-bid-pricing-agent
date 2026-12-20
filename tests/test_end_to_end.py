@@ -77,3 +77,56 @@ REAL = ROOT / "reference/cms/BPT2027MA.xlsm"
 def test_publish_into_real_cms_template(tmp_path):
     inp, pkg = _input_and_package()
     publish(inp, pkg, REAL, tmp_path / "bpt.xlsm")
+
+
+def test_patcher_touches_only_target_cells(tmp_path):
+    import zipfile
+
+    from ma_bid_pricing_agent.xlsx_patch import write_cells
+    tpl = fake_template(tmp_path / "t.xlsx")
+    wb = load_workbook(tpl)
+    wb["MA Base"]["A1"] = "keep me"
+    wb["MA Base"]["C10"] = "=1+1"
+    wb.save(tpl)
+    out = tmp_path / "o.xlsx"
+    write_cells(tpl, out, {("MA Base", "B10"): 7.5, ("MA Base", "D2"): "x & y",
+                           ("MA Base", "Z99"): 1})
+    wb2 = load_workbook(out)
+    ws = wb2["MA Base"]
+    assert (ws["A1"].value, ws["B10"].value, ws["C10"].value) == ("keep me", 7.5, "=1+1")
+    assert (ws["D2"].value, ws["Z99"].value) == ("x & y", 1)
+    a, b = zipfile.ZipFile(tpl), zipfile.ZipFile(out)
+    changed = {n for n in a.namelist() if a.read(n) != b.read(n)}
+    assert changed <= {"xl/workbook.xml", "xl/worksheets/sheet1.xml"}
+    assert b'fullCalcOnLoad="1"' in b.read("xl/workbook.xml")
+
+
+def test_publish_pd_writes_script_types(tmp_path):
+    from ma_bid_pricing_agent.publish import publish_pd
+    case = load(ROOT / "use_cases/03_partd_drug_classes.json")
+    inp = json.loads((ROOT / case["input"]).read_text())
+    pkg = run_case(case, ROOT)["package"]
+    wb = Workbook()
+    wb.remove(wb.active)
+    for name in ("Drug Plan Base Financials", "Projection of Allowed-Admin"):
+        wb.create_sheet(name)
+    wb.save(tmp_path / "pd.xlsx")
+    publish_pd(inp, pkg, tmp_path / "pd.xlsx", tmp_path / "out.xlsx")
+    ws = load_workbook(tmp_path / "out.xlsx")["Projection of Allowed-Admin"]
+    # base x util factor x cost factor reproduces the engine's projected PMPM
+    st = pkg["part_d_bid"]["script_types"]["retail_preferred_brand"]
+    proj = ws["E17"].value * ws["H17"].value * ws["F17"].value * ws["E41"].value / 12000
+    assert proj == pytest.approx(st["allowed_pmpm"], rel=1e-4)
+
+
+REAL_PD = ROOT / "reference/cms/BPT2027PD.xlsm"
+
+
+@pytest.mark.skipif(not REAL_PD.exists(), reason="CMS template is local-only (git-ignored)")
+def test_publish_into_real_cms_pd_template(tmp_path):
+    from ma_bid_pricing_agent.publish import publish_pd
+    case = load(ROOT / "use_cases/04_partd_new_drug.json")
+    res = run_case(case, ROOT)
+    from ma_bid_pricing_agent.engine.scenario import apply_overrides
+    inp = apply_overrides(json.loads((ROOT / case["input"]).read_text()), case["overrides"])
+    publish_pd(inp, res["package"], REAL_PD, tmp_path / "pd.xlsm")

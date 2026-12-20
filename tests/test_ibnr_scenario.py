@@ -54,3 +54,8 @@ def test_cli_scenario(capsys):
     main(["scenario", str(ROOT / "data/mock/h9999_001.json"),
           "--set", "margin3:targets.gain_loss_margin_pct=0.03"])
     assert "margin3" in capsys.readouterr().out
+
+
+def test_override_can_add_a_whole_drug_class():
+    out = apply_overrides(INPUT, ['part_d.drug_classes.x={"scripts_per_1000": 1, "mix": {}}'])
+    assert out["part_d"]["drug_classes"]["x"] == {"scripts_per_1000": 1, "mix": {}}

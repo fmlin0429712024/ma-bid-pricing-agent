@@ -23,10 +23,13 @@ business goals (chat) ──> start-bid-analysis skill
 | Scenario & sensitivity | — | `engine/scenario.py` |
 | Part D by drug class | PD WS2 script types | `engine/partd_classes.py` |
 | Use cases (goal → checks) | — | `cases.py`, `use_cases/` |
-| Publish into BPT | header, WS1, WS2, WS4 inputs | `publish.py`, `schemas/bpt_ma_2027_cell_map.json` |
+| Publish into MA BPT | header, WS1, WS2, WS4 inputs | `publish.py`, `schemas/bpt_ma_2027_cell_map.json` |
+| Publish into PD BPT | WS2 script types, trends, credibility, admin, margin | `publish.py`, `schemas/bpt_pd_2027_cell_map.json` |
+| Cell-level writer (no template damage) | — | `xlsx_patch.py` |
 
 ## Roadmap
 - **v0.1.0:** baseline input → bid package JSON, skills + agents, CI.
 - **v0.2.0:** IBNR completion factor, scenario & sensitivity, growth roadmap (README).
 - **v0.3.0:** end to end: deterministic use cases (MA + Part D by drug class), golden tests, publish into the CMS BPT and reconcile with its formulas.
+- **v0.4.0:** Part D end to end: publish into the PD BPT (reconciles to the cent), new-drug launch use case, in-place cell patching.
 - **Next:** see "Where this can grow" in the README.

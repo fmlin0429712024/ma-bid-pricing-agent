@@ -3,19 +3,25 @@
 Only *input* cells are written (the template's own formulas do the rest), using
 `schemas/bpt_ma_2027_cell_map.json`. Every target cell is checked to be unlocked
 and formula-free in the template before anything is written, so a wrong map fails
-loudly instead of overwriting CMS logic. Macros (.xlsm) are preserved.
+loudly instead of overwriting CMS logic. Cells are patched in place (see xlsx_patch),
+so macros, data validations and formatting are preserved exactly.
 """
 
 from __future__ import annotations
 
 import json
+import warnings
 from pathlib import Path
 
 from openpyxl import load_workbook
 
-from .categories import MA_SERVICE_CATEGORIES
+from .categories import MA_SERVICE_CATEGORIES, PD_SCRIPT_TYPES
+from .engine.partd_classes import roll_up
+from .xlsx_patch import write_cells
 
-MAP_PATH = Path(__file__).resolve().parents[2] / "schemas" / "bpt_ma_2027_cell_map.json"
+SCHEMAS = Path(__file__).resolve().parents[2] / "schemas"
+MAP_PATH = SCHEMAS / "bpt_ma_2027_cell_map.json"
+PD_MAP_PATH = SCHEMAS / "bpt_pd_2027_cell_map.json"
 
 
 class PublishError(ValueError):
@@ -98,16 +104,79 @@ def validate_targets(wb, values: dict) -> list[str]:
     return problems
 
 
-def publish(inp: dict, pkg: dict, template: str | Path, output: str | Path,
-            cmap: dict | None = None) -> dict:
-    cmap = cmap or json.loads(MAP_PATH.read_text())
-    values = cell_values(inp, pkg, cmap)
-    wb = load_workbook(template, keep_vba=str(template).endswith(".xlsm"))
+def pd_script_types(inp: dict) -> tuple[dict, dict]:
+    """(base, projected) script types: {type: {"scripts_per_1000", "allowed_per_script"}}."""
+    pd, years = inp["part_d"], inp["projection"]["years"]
+    if "drug_classes" in pd:
+        return roll_up(pd["drug_classes"], 0)[0], roll_up(pd["drug_classes"], years)[0]
+    base, proj = {}, {}
+    for st, b in pd["scripts"].items():
+        t = pd["trends"].get(st, pd["trends"]["default"])
+        base[st] = b
+        proj[st] = {"scripts_per_1000": b["scripts_per_1000"] * (1 + t["util"]) ** years,
+                    "allowed_per_script": b["allowed_per_script"] * (1 + t["unit_cost"]) ** years}
+    return base, proj
+
+
+def pd_cell_values(inp: dict, pkg: dict, cmap: dict) -> dict[tuple[str, str], object]:
+    plan, pdb = inp["plan"], pkg["part_d_bid"]
+    out: dict[tuple[str, str], object] = {}
+    h = cmap["header"]
+    for key, cell in h["cells"].items():
+        out[(h["sheet"], cell)] = {"contract": plan["contract"], "plan_id": plan["plan_id"],
+                                   "segment": plan.get("segment", "0")}[key]
+    cf = cmap["completion_factor"]
+    out[(cf["sheet"], cf["cell"])] = inp["part_d"].get("completion_factor", 1.0)
+    base, proj = pd_script_types(inp)
+    u, c = cmap["utilization"], cmap["unit_cost"]
+    for st in PD_SCRIPT_TYPES:
+        if st not in base:
+            continue
+        b, p = base[st], proj[st]
+        ur, cr = u["rows"][st], c["rows"][st]
+        out[(u["sheet"], f"{u['columns']['scripts_per_1000']}{ur}")] = round(b["scripts_per_1000"], 4)
+        out[(u["sheet"], f"{u['columns']['allowed_per_script']}{ur}")] = round(
+            b["allowed_per_script"], 4)
+        out[(u["sheet"], f"{u['columns']['util_trend_factor']}{ur}")] = round(
+            p["scripts_per_1000"] / b["scripts_per_1000"], 6)
+        out[(c["sheet"], f"{c['columns']['inflation_factor']}{cr}")] = round(
+            p["allowed_per_script"] / b["allowed_per_script"], 6)
+        out[(c["sheet"], f"{c['columns']['manual_util_per_1000']}{cr}")] = round(
+            p["scripts_per_1000"], 4)
+        out[(c["sheet"], f"{c['columns']['manual_unit_cost']}{cr}")] = round(
+            p["allowed_per_script"], 4)
+        out[(c["sheet"], f"{c['columns']['credibility']}{cr}")] = pdb["credibility"]
+    nb, m = cmap["non_benefit"], cmap["margin"]
+    out[(nb["sheet"], nb["direct_admin_pmpm"])] = pdb["non_benefit_pmpm"]
+    out[(m["sheet"], m["gain_loss_margin_pmpm"])] = round(
+        pdb["standardized_bid_pmpm"] * pdb["gain_loss_margin_pct"], 4)
+    return out
+
+
+def _write(values: dict, template: str | Path, output: str | Path) -> dict:
+    # Read-only check with openpyxl, then patch the cells' XML directly so every
+    # other part of the CMS workbook (macros, validations, styles) stays byte-identical.
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        wb = load_workbook(template)
     problems = validate_targets(wb, values)
     if problems:
         raise PublishError("cell map does not fit template: " + "; ".join(problems[:5]))
-    for (sheet, cell), v in values.items():
-        wb[sheet][cell] = v
-    Path(output).parent.mkdir(parents=True, exist_ok=True)
-    wb.save(output)
-    return {"output": str(output), "cells_written": len(values)}
+    n = write_cells(template, output, values)
+    return {"output": str(output), "cells_written": n}
+
+
+def publish_pd(inp: dict, pkg: dict, template: str | Path, output: str | Path,
+               cmap: dict | None = None) -> dict:
+    """Publish the Part D side into a copy of the CMS PD BPT."""
+    if not pkg.get("part_d_bid"):
+        raise PublishError("bid package has no Part D bid")
+    cmap = cmap or json.loads(PD_MAP_PATH.read_text())
+    return _write(pd_cell_values(inp, pkg, cmap), template, output)
+
+
+def publish(inp: dict, pkg: dict, template: str | Path, output: str | Path,
+            cmap: dict | None = None) -> dict:
+    """Publish the MA side into a copy of the CMS MA BPT."""
+    cmap = cmap or json.loads(MAP_PATH.read_text())
+    return _write(cell_values(inp, pkg, cmap), template, output)

@@ -24,8 +24,9 @@ You act as the bid pricing lead for a Medicare Advantage plan.
    (margin, benchmark/rebate logic, reasonableness of trends and credibility).
 6. **What-ifs** go to the `run-scenario` skill.
 7. **Publish** once the leader signs off:
-   `mabid case use_cases/<id>.json --template reference/cms/BPT2027MA.xlsm`, then
-   `python scripts/reconcile_bpt.py <published.xlsm>` to show the BPT reproduces the engine.
+   `mabid case use_cases/<id>.json --template reference/cms/BPT2027MA.xlsm --pd-template reference/cms/BPT2027PD.xlsm`,
+   then `python scripts/reconcile_bpt.py <published.xlsm>` (MA and PD) to show each BPT
+   reproduces the engine.
 8. **Report** a short summary: revenue requirement, A/B bid vs benchmark, rebate,
    premium, combined MA+PD margin, and what the goal seek changed. Offer the next
    lever to try (trend, cost sharing, margin).

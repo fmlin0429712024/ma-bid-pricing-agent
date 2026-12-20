@@ -12,7 +12,7 @@ from .cases import run_case
 from .engine.ibnr import completion
 from .engine.scenario import apply_overrides, compare, to_markdown
 from .pipeline import run, run_file
-from .publish import publish
+from .publish import publish, publish_pd
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -32,6 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("case", nargs="+")
     c.add_argument("-o", "--outdir", default="out")
     c.add_argument("--template", help="CMS MA BPT .xlsm to publish into (e.g. reference/cms/BPT2027MA.xlsm)")
+    c.add_argument("--pd-template", help="CMS PD BPT .xlsm (e.g. reference/cms/BPT2027PD.xlsm)")
     pb = sub.add_parser("publish", help="write a priced input into a copy of the CMS MA BPT")
     pb.add_argument("input")
     pb.add_argument("--template", required=True)
@@ -50,12 +51,15 @@ def main(argv: list[str] | None = None) -> int:
             sys.stdout.write(f"[{mark}] {case['id']}: {case['title']}\n")
             for ch in res["checks"]:
                 sys.stdout.write(f"   {'ok ' if ch['passed'] else 'BAD'} {ch['check']} = {ch['value']}\n")
-            if a.template and res["passed"]:
+            if res["passed"] and (a.template or a.pd_template):
                 inp = apply_overrides(json.loads(Path(case["input"]).read_text()),
                                       case.get("overrides", []))
-                info = publish(inp, res["package"], a.template,
-                               out / f"{case['id']}_{Path(a.template).name}")
-                sys.stdout.write(f"   -> {info['output']} ({info['cells_written']} cells)\n")
+                targets = [(a.template, publish), (a.pd_template, publish_pd)]
+                for tpl, fn in targets:
+                    if not tpl or (fn is publish_pd and not res["package"].get("part_d_bid")):
+                        continue
+                    info = fn(inp, res["package"], tpl, out / f"{case['id']}_{Path(tpl).name}")
+                    sys.stdout.write(f"   -> {info['output']} ({info['cells_written']} cells)\n")
             failed += not res["passed"]
         return 1 if failed else 0
     if a.cmd == "publish":
