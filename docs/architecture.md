@@ -7,7 +7,7 @@ business goals (chat) ──> start-bid-analysis skill
        ma-pricing agent   partd-pricing agent   bid-reviewer agent
             └──────── mabid engine (deterministic Python) ───────┘
                                │
-        input JSON ──> bid_package JSON (contract) ──> CMS BPT .xlsm (Phase 2)
+        use case ──> input JSON ──> bid_package JSON (contract) ──> CMS BPT .xlsm
 ```
 
 | Pipeline step | CMS MA BPT | Module |
@@ -21,8 +21,12 @@ business goals (chat) ──> start-bid-analysis skill
 | Goal seek (replaces Excel macro) | — | `engine/goal_seek.py` |
 | Part D bid | PD WS1–2, Summary | `engine/partd_bid.py` |
 | Scenario & sensitivity | — | `engine/scenario.py` |
+| Part D by drug class | PD WS2 script types | `engine/partd_classes.py` |
+| Use cases (goal → checks) | — | `cases.py`, `use_cases/` |
+| Publish into BPT | header, WS1, WS2, WS4 inputs | `publish.py`, `schemas/bpt_ma_2027_cell_map.json` |
 
 ## Roadmap
 - **v0.1.0:** baseline input → bid package JSON, skills + agents, CI.
 - **v0.2.0:** IBNR completion factor, scenario & sensitivity, growth roadmap (README).
+- **v0.3.0:** end to end: deterministic use cases (MA + Part D by drug class), golden tests, publish into the CMS BPT and reconcile with its formulas.
 - **Next:** see "Where this can grow" in the README.

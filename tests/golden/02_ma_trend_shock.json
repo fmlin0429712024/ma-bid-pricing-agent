@@ -1,0 +1,320 @@
+{
+ "contract_year": 2027,
+ "goal_seek": {
+  "iterations": 22,
+  "lever": "member_cost_share_pct",
+  "solution": 0.038038,
+  "target_premium": 0.0
+ },
+ "ma_bid": {
+  "worksheet_1_2_allowed": {
+   "categories": {
+    "a": {
+     "allowed_pmpm": 333.9997,
+     "cost_sharing_pmpm": 12.7046,
+     "experience_pmpm": 333.9997,
+     "manual_pmpm": 332.9614,
+     "name": "Inpatient Facility",
+     "net_pmpm": 321.2951
+    },
+    "b": {
+     "allowed_pmpm": 45.8548,
+     "cost_sharing_pmpm": 1.7442,
+     "experience_pmpm": 45.8548,
+     "manual_pmpm": 46.3998,
+     "name": "Skilled Nursing Facility",
+     "net_pmpm": 44.1105
+    },
+    "c": {
+     "allowed_pmpm": 21.1874,
+     "cost_sharing_pmpm": 0.8059,
+     "experience_pmpm": 21.1874,
+     "manual_pmpm": 19.8841,
+     "name": "Home Health",
+     "net_pmpm": 20.3815
+    },
+    "d": {
+     "allowed_pmpm": 12.8274,
+     "cost_sharing_pmpm": 0.4879,
+     "experience_pmpm": 12.8274,
+     "manual_pmpm": 12.7879,
+     "name": "Ambulance",
+     "net_pmpm": 12.3395
+    },
+    "e": {
+     "allowed_pmpm": 13.1482,
+     "cost_sharing_pmpm": 0.5001,
+     "experience_pmpm": 13.1482,
+     "manual_pmpm": 13.1364,
+     "name": "DME/Prosthetics/Diabetes",
+     "net_pmpm": 12.6481
+    },
+    "f": {
+     "allowed_pmpm": 72.733,
+     "cost_sharing_pmpm": 2.7666,
+     "experience_pmpm": 72.733,
+     "manual_pmpm": 70.8563,
+     "name": "OP Facility - Emergency",
+     "net_pmpm": 69.9664
+    },
+    "g": {
+     "allowed_pmpm": 85.436,
+     "cost_sharing_pmpm": 3.2498,
+     "experience_pmpm": 85.436,
+     "manual_pmpm": 82.6305,
+     "name": "OP Facility - Surgery",
+     "net_pmpm": 82.1862
+    },
+    "h": {
+     "allowed_pmpm": 49.3524,
+     "cost_sharing_pmpm": 1.8773,
+     "experience_pmpm": 49.3524,
+     "manual_pmpm": 48.1211,
+     "name": "OP Facility - Other",
+     "net_pmpm": 47.4751
+    },
+    "i": {
+     "allowed_pmpm": 275.4133,
+     "cost_sharing_pmpm": 10.4761,
+     "experience_pmpm": 275.4133,
+     "manual_pmpm": 245.0404,
+     "name": "Professional",
+     "net_pmpm": 264.9372
+    },
+    "j": {
+     "allowed_pmpm": 86.9097,
+     "cost_sharing_pmpm": 3.3059,
+     "experience_pmpm": 86.9097,
+     "manual_pmpm": 78.132,
+     "name": "Part B Rx",
+     "net_pmpm": 83.6038
+    },
+    "k": {
+     "allowed_pmpm": 6.6294,
+     "cost_sharing_pmpm": 0.2522,
+     "experience_pmpm": 6.6294,
+     "manual_pmpm": 6.4415,
+     "name": "Other Medicare Part B",
+     "net_pmpm": 6.3773
+    },
+    "l": {
+     "allowed_pmpm": 0.7813,
+     "cost_sharing_pmpm": 0.0297,
+     "experience_pmpm": 0.7813,
+     "manual_pmpm": 0.7814,
+     "name": "Transportation (Non-Covered)",
+     "net_pmpm": 0.7515
+    },
+    "m": {
+     "allowed_pmpm": 10.1698,
+     "cost_sharing_pmpm": 0.3868,
+     "experience_pmpm": 10.1698,
+     "manual_pmpm": 10.2219,
+     "name": "Dental (Non-Covered)",
+     "net_pmpm": 9.783
+    },
+    "n": {
+     "allowed_pmpm": 4.8572,
+     "cost_sharing_pmpm": 0.1848,
+     "experience_pmpm": 4.8572,
+     "manual_pmpm": 4.6041,
+     "name": "Vision (Non-Covered)",
+     "net_pmpm": 4.6725
+    },
+    "o": {
+     "allowed_pmpm": 5.4151,
+     "cost_sharing_pmpm": 0.206,
+     "experience_pmpm": 5.4151,
+     "manual_pmpm": 5.0476,
+     "name": "Hearing (Non-Covered)",
+     "net_pmpm": 5.2091
+    },
+    "p": {
+     "allowed_pmpm": 1.2581,
+     "cost_sharing_pmpm": 0.0479,
+     "experience_pmpm": 1.2581,
+     "manual_pmpm": 1.1299,
+     "name": "Suppl. Ben. Chpt 4 (Non-Covered)",
+     "net_pmpm": 1.2102
+    },
+    "q": {
+     "allowed_pmpm": 0.7943,
+     "cost_sharing_pmpm": 0.0302,
+     "experience_pmpm": 0.7943,
+     "manual_pmpm": 0.6969,
+     "name": "Other Non-Covered",
+     "net_pmpm": 0.7641
+    }
+   },
+   "completion_factor": 0.981563,
+   "credibility": 1.0,
+   "total_allowed_pmpm": 1026.7672
+  },
+  "worksheet_3_cost_sharing": {
+   "induced_utilization_factor": 1.055981,
+   "member_cost_share_pct": 0.038038
+  },
+  "worksheet_4_revenue_requirement": {
+   "gain_loss_margin_pct": 0.05,
+   "gain_loss_margin_pmpm": 56.9848,
+   "medicare_covered_net_pmpm": 965.3207,
+   "net_medical_pmpm": 987.7112,
+   "non_benefit_pmpm": 95.0,
+   "supplemental_net_pmpm": 22.3905,
+   "total_revenue_requirement_pmpm": 1139.696
+  },
+  "worksheet_5_benchmark": {
+   "plan_ab_benchmark_pmpm": 1153.6,
+   "plan_ab_bid_pmpm": 1113.8602,
+   "rebate_pct": 0.65,
+   "rebate_pmpm": 25.8309,
+   "risk_score": 1.03,
+   "savings_pmpm": 39.7398,
+   "standardized_benchmark_pmpm": 1120.0
+  },
+  "worksheet_6_summary": {
+   "basic_ma_premium": 0.0,
+   "supplemental_premium": 0.0,
+   "supplemental_premium_before_rebate": 25.84,
+   "total_ma_premium": 0.0,
+   "unallocated_rebate_pmpm": 0.0
+  }
+ },
+ "ma_pd_combined_margin": {
+  "margin_pct": 0.048649,
+  "margin_pmpm": 64.1083,
+  "revenue_pmpm": 1317.7841
+ },
+ "part_d_bid": {
+  "allowed_pmpm": 259.9527,
+  "credibility": 1.0,
+  "drug_classes": {
+   "anticoagulants": {
+    "allowed_pmpm": 23.4347,
+    "cost_per_script": 520.0,
+    "label": "Blood thinners (DOACs, brand)",
+    "scripts_per_1000": 540.8
+   },
+   "cholesterol": {
+    "allowed_pmpm": 3.468,
+    "cost_per_script": 10.0,
+    "label": "Cholesterol (statins, generic)",
+    "scripts_per_1000": 4161.6
+   },
+   "diabetes_insulin": {
+    "allowed_pmpm": 15.75,
+    "cost_per_script": 420.0,
+    "label": "Diabetes, insulin",
+    "scripts_per_1000": 450.0
+   },
+   "diabetes_oral": {
+    "allowed_pmpm": 1.3771,
+    "cost_per_script": 9.0,
+    "label": "Diabetes, oral (metformin etc., generic)",
+    "scripts_per_1000": 1836.18
+   },
+   "glp1": {
+    "allowed_pmpm": 66.6444,
+    "cost_per_script": 1007.85,
+    "label": "Diabetes/obesity, GLP-1 (brand)",
+    "scripts_per_1000": 793.5
+   },
+   "hypertension": {
+    "allowed_pmpm": 5.7222,
+    "cost_per_script": 12.0,
+    "label": "Blood pressure (ACE/ARB/CCB, generic)",
+    "scripts_per_1000": 5722.2
+   },
+   "immunology": {
+    "allowed_pmpm": 18.5815,
+    "cost_per_script": 10112.4,
+    "label": "Immunology/MS (specialty)",
+    "scripts_per_1000": 22.05
+   },
+   "oncology": {
+    "allowed_pmpm": 38.2249,
+    "cost_per_script": 16329.6,
+    "label": "Cancer, oral (specialty)",
+    "scripts_per_1000": 28.09
+   },
+   "other_brand": {
+    "allowed_pmpm": 51.6168,
+    "cost_per_script": 661.5,
+    "label": "All other brands",
+    "scripts_per_1000": 936.36
+   },
+   "other_generic": {
+    "allowed_pmpm": 11.1438,
+    "cost_per_script": 14.28,
+    "label": "All other generics",
+    "scripts_per_1000": 9363.6
+   },
+   "respiratory": {
+    "allowed_pmpm": 23.9893,
+    "cost_per_script": 403.14,
+    "label": "Asthma/COPD inhalers",
+    "scripts_per_1000": 714.07
+   }
+  },
+  "gain_loss_margin_pct": 0.04,
+  "non_benefit_pmpm": 14.0,
+  "plan_liability_pmpm": 156.9646,
+  "script_types": {
+   "mail_generic": {
+    "allowed_per_script": 12.13,
+    "allowed_pmpm": 6.1295,
+    "scripts_per_1000": 6064.97
+   },
+   "mail_non_preferred_brand": {
+    "allowed_per_script": 549.72,
+    "allowed_pmpm": 15.1212,
+    "scripts_per_1000": 330.09
+   },
+   "mail_preferred_brand": {
+    "allowed_per_script": 662.54,
+    "allowed_pmpm": 19.0053,
+    "scripts_per_1000": 344.23
+   },
+   "mail_specialty": {
+    "allowed_per_script": 13250.46,
+    "allowed_pmpm": 24.5807,
+    "scripts_per_1000": 22.26
+   },
+   "retail_generic": {
+    "allowed_per_script": 12.45,
+    "allowed_pmpm": 15.5816,
+    "scripts_per_1000": 15018.61
+   },
+   "retail_non_preferred_brand": {
+    "allowed_per_script": 549.72,
+    "allowed_pmpm": 60.4849,
+    "scripts_per_1000": 1320.34
+   },
+   "retail_preferred_brand": {
+    "allowed_per_script": 723.49,
+    "allowed_pmpm": 86.8238,
+    "scripts_per_1000": 1440.07
+   },
+   "retail_specialty": {
+    "allowed_per_script": 13870.95,
+    "allowed_pmpm": 32.2257,
+    "scripts_per_1000": 27.88
+   }
+  },
+  "standardized_bid_pmpm": 178.0881
+ },
+ "plan": {
+  "contract": "H9999",
+  "member_cost_share_pct": 0.15,
+  "name": "Demo Health Advantage HMO",
+  "plan_id": "001",
+  "segment": "0",
+  "type": "HMO"
+ },
+ "schema_version": "0.1.0",
+ "use_case": {
+  "business_goal": "What if unit-cost trend runs 1% hotter than planned? Keep 5% margin and $0 premium; show what benefits must give.",
+  "id": "02_ma_trend_shock",
+  "title": "MA: same goals, medical trend one point higher"
+ }
+}

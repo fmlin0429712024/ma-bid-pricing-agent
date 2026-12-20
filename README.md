@@ -13,6 +13,27 @@ one person with Claude Code skills, sub-agents and a small deterministic engine.
 3. **Agents decide, tools compute.** Agents set assumptions and goals in plain language;
    the `mabid` engine does the math, so runs are reproducible and auditable.
 
+## End to end in one command
+```bash
+mabid case use_cases/*.json --template reference/cms/BPT2027MA.xlsm
+```
+```
+[PASS] 01_ma_zero_premium: MA: 5% margin, $0 member premium
+   ok  ma_bid.worksheet_6_summary.total_ma_premium = 0.0
+   ok  goal_seek.iterations = 22
+   -> out/01_ma_zero_premium/01_ma_zero_premium_BPT2027MA.xlsm (166 cells)
+[PASS] 02_ma_trend_shock: MA: same goals, medical trend one point higher
+[PASS] 03_partd_drug_classes: Part D: bid built from drug classes at a 4% margin
+```
+Each **use case** (`use_cases/`) pins an input, a business goal and the results it must hit.
+The engine converges, checks the expectations, writes the bid package, and fills the
+**official CMS MA Bid Pricing Tool** (input cells only, per `schemas/bpt_ma_2027_cell_map.json`;
+the publisher refuses to touch locked or formula cells). Recalculated with the template's own
+formulas, the BPT reproduces the engine's projected cost: **$1,018.78 vs $1,018.83 PMPM**
+(`scripts/reconcile_bpt.py`).
+
+Golden results in `tests/golden/` lock every number in CI: same inputs, same bid, every time.
+
 ## Quick start
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -31,6 +52,12 @@ Or just ask: *"What happens if medical trend is a point higher?"* → `run-scena
 With the $0-premium goal seek on, every shock shows up as a benefit change, which is the
 real trade-off a bid team argues about.
 
+### Part D from drug classes
+Part D is priced from therapeutic classes (diabetes incl. GLP-1s, cancer, blood pressure,
+cholesterol, blood thinners, inhalers, immunology...), each with its own utilization, cost
+and trend, then rolled up into the BPT script types. In the synthetic plan, GLP-1s are the
+single largest Part D cost and grow ~15% a year; generic blood-pressure drugs barely register.
+
 ### How complete is the base data?
 ```bash
 mabid ibnr data/mock/h9999_001_claims_triangle.json
@@ -41,10 +68,12 @@ claims already incurred in the base year but not yet paid (IBNR) are added back 
 ## Layout
 | Path | What |
 |---|---|
+| `use_cases/` | Deterministic business scenarios with expected results |
 | `.claude/skills/` | Entry points: `start-bid-analysis`, `prepare-base-data`, `run-scenario` |
 | `.claude/agents/` | `ma-pricing`, `partd-pricing`, `bid-reviewer` |
-| `src/ma_bid_pricing_agent/engine/` | IBNR, projection, credibility, goal seek, scenarios, MA & Part D pricing |
-| `schemas/` | Input and bid-package JSON contracts |
+| `src/ma_bid_pricing_agent/engine/` | IBNR, projection, credibility, goal seek, scenarios, MA & Part D (drug classes) |
+| `src/ma_bid_pricing_agent/publish.py` | Writes the bid into the CMS BPT `.xlsm` |
+| `schemas/` | Input and bid-package JSON contracts; BPT cell map |
 | `data/mock/` | Synthetic plan H9999-001 |
 | `docs/architecture.md` | Pipeline ↔ CMS worksheet map, roadmap |
 
@@ -56,12 +85,13 @@ a named step, so the skeleton never has to be rebuilt:
 |---|---|
 | **Real operational data**: claims, eligibility and provider feeds summarized into the baseline input (the large data-engineering effort in a real carrier) | `prepare-base-data` → `schemas/bid_input.schema.json` |
 | **Risk adjustment & coding intensity**: member-level risk scores, CMS normalization and the coding-intensity reduction | `projection.risk_score` → WS5 benchmark |
+| **Open-ended conversation**: business leaders ask anything; agents translate it into new use cases | `run-scenario` → `use_cases/` |
 | **Dual-eligible split**: separate non-DE# and DE# pricing, as the BPT requires | WS2/WS4 columns |
 | **Benefit-level pricing**: price each PBP benefit (copays, deductibles, OOP max) instead of one cost-share % | WS3 cost sharing |
 | **Rebate reallocation rules**: CMS rounding and allocation order across A/B, Part B and Part D buydowns | WS6 |
-| **Part D depth**: defined standard benefit phases, reinsurance, risk corridors, LIS | `engine/partd_bid.py` |
+| **Part D depth**: defined standard benefit phases, reinsurance, risk corridors, LIS, negotiated-price drugs | `engine/partd_bid.py`, `engine/partd_classes.py` |
 | **Portfolio bidding**: price many plans together and optimize margin across the portfolio | `pipeline.run` over many inputs |
-| **Publish to Excel**: write the bid package into the official BPT `.xlsm` and run its validation report | `schemas/bid_package.schema.json` → BPT |
+| **Fuller Excel publishing**: today header, WS1, WS2 and WS4 inputs; next WS3 cost sharing, WS5 county detail, the PD BPT, and the template's validation report | `schemas/bpt_ma_2027_cell_map.json` |
 | **Second-model check**: reconcile against an independent industry pricing model | `bid-reviewer` agent |
 
 ## CI/CD

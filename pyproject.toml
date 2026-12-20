@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ma-bid-pricing-agent"
-version = "0.2.0"
+version = "0.3.0"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["openpyxl>=3.1"]
 
 [project.scripts]
 mabid = "ma_bid_pricing_agent.cli:main"

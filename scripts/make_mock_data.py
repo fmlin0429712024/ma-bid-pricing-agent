@@ -62,6 +62,43 @@ doc = {
                           "retail_specialty": {"util": 0.06, "unit_cost": 0.08}},
                "manual_rate": {}},
 }
+# Part D by therapeutic class (synthetic, illustrative magnitudes).
+# mix = share of the class's scripts by PD BPT script type.
+G, PB, NPB, SP = "generic", "preferred_brand", "non_preferred_brand", "specialty"
+
+
+def mix(tier: str, retail: float) -> dict:
+    return {f"retail_{tier}": retail, f"mail_{tier}": round(1 - retail, 4)}
+
+
+DRUG_CLASSES = {
+    "hypertension": {"label": "Blood pressure (ACE/ARB/CCB, generic)", "scripts_per_1000": 5500,
+                         "cost_per_script": 12, "util_trend": 0.02, "unit_cost_trend": 0.0, "mix": mix(G, 0.7)},
+    "cholesterol": {"label": "Cholesterol (statins, generic)", "scripts_per_1000": 4000,
+                        "cost_per_script": 10, "util_trend": 0.02, "unit_cost_trend": 0.0, "mix": mix(G, 0.65)},
+    "diabetes_oral": {"label": "Diabetes, oral (metformin etc., generic)", "scripts_per_1000": 1800,
+                          "cost_per_script": 9, "util_trend": 0.01, "unit_cost_trend": 0.0, "mix": mix(G, 0.7)},
+    "diabetes_insulin": {"label": "Diabetes, insulin", "scripts_per_1000": 450, "cost_per_script": 420,
+                             "util_trend": 0.0, "unit_cost_trend": 0.0, "mix": mix(PB, 0.8)},
+    "glp1": {"label": "Diabetes/obesity, GLP-1 (brand)", "scripts_per_1000": 600,
+                 "cost_per_script": 950, "util_trend": 0.15, "unit_cost_trend": 0.03, "mix": mix(PB, 0.85)},
+    "anticoagulants": {"label": "Blood thinners (DOACs, brand)", "scripts_per_1000": 500,
+                           "cost_per_script": 520, "util_trend": 0.04, "unit_cost_trend": 0.0,
+                           "mix": mix(PB, 0.75)},
+    "respiratory": {"label": "Asthma/COPD inhalers", "scripts_per_1000": 700, "cost_per_script": 380,
+                        "util_trend": 0.01, "unit_cost_trend": 0.03, "mix": mix(NPB, 0.8)},
+    "oncology": {"label": "Cancer, oral (specialty)", "scripts_per_1000": 25, "cost_per_script": 14000,
+                     "util_trend": 0.06, "unit_cost_trend": 0.08, "mix": mix(SP, 0.6)},
+    "immunology": {"label": "Immunology/MS (specialty)", "scripts_per_1000": 20,
+                       "cost_per_script": 9000, "util_trend": 0.05, "unit_cost_trend": 0.06,
+                       "mix": mix(SP, 0.5)},
+    "other_generic": {"label": "All other generics", "scripts_per_1000": 9000, "cost_per_script": 14,
+                          "util_trend": 0.02, "unit_cost_trend": 0.01, "mix": mix(G, 0.75)},
+    "other_brand": {"label": "All other brands", "scripts_per_1000": 900, "cost_per_script": 600,
+                        "util_trend": 0.02, "unit_cost_trend": 0.05, "mix": mix(NPB, 0.8)},
+}
+doc["part_d"]["drug_classes"] = DRUG_CLASSES
+
 # Paid-claims triangle: 24 incurred months (2024-01..2025-12), paid through 2026-03.
 PATTERN = [0.34, 0.69, 0.84, 0.915, 0.955, 0.975, 0.986, 0.992, 0.996, 0.998, 0.999, 1.0]
 months = [f"{y}-{m:02d}" for y in (2024, 2025) for m in range(1, 13)]

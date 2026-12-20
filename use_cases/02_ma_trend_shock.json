@@ -1,0 +1,13 @@
+{
+  "id": "02_ma_trend_shock",
+  "title": "MA: same goals, medical trend one point higher",
+  "business_goal": "What if unit-cost trend runs 1% hotter than planned? Keep 5% margin and $0 premium; show what benefits must give.",
+  "input": "data/mock/h9999_001.json",
+  "overrides": ["projection.trends.default.unit_cost=+0.01"],
+  "expect": {
+    "ma_bid.worksheet_4_revenue_requirement.gain_loss_margin_pct": {"eq": 0.05},
+    "ma_bid.worksheet_6_summary.total_ma_premium": {"eq": 0.0, "tol": 0.05},
+    "ma_bid.worksheet_3_cost_sharing.member_cost_share_pct": {"min": 0.035},
+    "goal_seek.iterations": {"max": 60}
+  }
+}
