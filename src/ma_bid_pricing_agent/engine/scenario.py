@@ -1,12 +1,14 @@
 """Scenario & sensitivity: change assumptions, rerun, compare side by side.
 
 An override is "dotted.path=value". Prefix the value with + or - to add to the
-current number instead of replacing it, e.g. projection.trends.default.unit_cost=+0.01
+current number instead of replacing it, e.g. projection.trends.default.unit_cost=+0.01.
+A JSON value sets a whole object, e.g. part_d.drug_classes.new_drug={"scripts_per_1000": ...}.
 """
 
 from __future__ import annotations
 
 import copy
+import json
 
 from ..pipeline import run
 
@@ -42,8 +44,8 @@ def apply_overrides(inp: dict, overrides: list[str]) -> dict:
         if raw[0] in "+-" and isinstance(node.get(leaf), int | float):
             node[leaf] = node[leaf] + float(raw)
         else:
-            try:
-                node[leaf] = float(raw)
+            try:  # numbers, and JSON objects (e.g. a whole new drug class)
+                node[leaf] = json.loads(raw)
             except ValueError:
                 node[leaf] = raw
     return out

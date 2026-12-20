@@ -15,7 +15,8 @@ one person with Claude Code skills, sub-agents and a small deterministic engine.
 
 ## End to end in one command
 ```bash
-mabid case use_cases/*.json --template reference/cms/BPT2027MA.xlsm
+mabid case use_cases/*.json --template reference/cms/BPT2027MA.xlsm \
+                            --pd-template reference/cms/BPT2027PD.xlsm
 ```
 ```
 [PASS] 01_ma_zero_premium: MA: 5% margin, $0 member premium
@@ -24,13 +25,20 @@ mabid case use_cases/*.json --template reference/cms/BPT2027MA.xlsm
    -> out/01_ma_zero_premium/01_ma_zero_premium_BPT2027MA.xlsm (166 cells)
 [PASS] 02_ma_trend_shock: MA: same goals, medical trend one point higher
 [PASS] 03_partd_drug_classes: Part D: bid built from drug classes at a 4% margin
+   -> out/03_partd_drug_classes/03_partd_drug_classes_BPT2027PD.xlsm (62 cells)
+[PASS] 04_partd_new_drug: Part D: a new high-cost obesity drug launches
 ```
 Each **use case** (`use_cases/`) pins an input, a business goal and the results it must hit.
 The engine converges, checks the expectations, writes the bid package, and fills the
-**official CMS MA Bid Pricing Tool** (input cells only, per `schemas/bpt_ma_2027_cell_map.json`;
-the publisher refuses to touch locked or formula cells). Recalculated with the template's own
-formulas, the BPT reproduces the engine's projected cost: **$1,018.78 vs $1,018.83 PMPM**
-(`scripts/reconcile_bpt.py`).
+**official CMS MA and Part D Bid Pricing Tools** (input cells only, per the cell maps in
+`schemas/`; the publisher refuses locked or formula cells and patches the cells' XML in place,
+so macros, dropdown validations and formatting stay byte-identical). Recalculated with the
+templates' own formulas, the BPTs reproduce the engine (`scripts/reconcile_bpt.py`):
+
+| Template | Engine | CMS template |
+|---|---:|---:|
+| MA, projected allowed PMPM | $1,018.83 | $1,018.78 |
+| Part D, allowed PMPM (use case 04) | $309.26 | $309.26 |
 
 Golden results in `tests/golden/` lock every number in CI: same inputs, same bid, every time.
 
@@ -57,6 +65,8 @@ Part D is priced from therapeutic classes (diabetes incl. GLP-1s, cancer, blood 
 cholesterol, blood thinners, inhalers, immunology...), each with its own utilization, cost
 and trend, then rolled up into the BPT script types. In the synthetic plan, GLP-1s are the
 single largest Part D cost and grow ~15% a year; generic blood-pressure drugs barely register.
+Use case 04 launches a new brand obesity drug: at the same 4% margin the Part D bid rises
+from $178 to $217 PMPM.
 
 ### How complete is the base data?
 ```bash
@@ -72,7 +82,7 @@ claims already incurred in the base year but not yet paid (IBNR) are added back 
 | `.claude/skills/` | Entry points: `start-bid-analysis`, `prepare-base-data`, `run-scenario` |
 | `.claude/agents/` | `ma-pricing`, `partd-pricing`, `bid-reviewer` |
 | `src/ma_bid_pricing_agent/engine/` | IBNR, projection, credibility, goal seek, scenarios, MA & Part D (drug classes) |
-| `src/ma_bid_pricing_agent/publish.py` | Writes the bid into the CMS BPT `.xlsm` |
+| `src/ma_bid_pricing_agent/publish.py` | Writes the bid into the CMS MA and PD BPT `.xlsm` (`xlsx_patch.py` keeps the file intact) |
 | `schemas/` | Input and bid-package JSON contracts; BPT cell map |
 | `data/mock/` | Synthetic plan H9999-001 |
 | `docs/architecture.md` | Pipeline ↔ CMS worksheet map, roadmap |
@@ -91,7 +101,7 @@ a named step, so the skeleton never has to be rebuilt:
 | **Rebate reallocation rules**: CMS rounding and allocation order across A/B, Part B and Part D buydowns | WS6 |
 | **Part D depth**: defined standard benefit phases, reinsurance, risk corridors, LIS, negotiated-price drugs | `engine/partd_bid.py`, `engine/partd_classes.py` |
 | **Portfolio bidding**: price many plans together and optimize margin across the portfolio | `pipeline.run` over many inputs |
-| **Fuller Excel publishing**: today header, WS1, WS2 and WS4 inputs; next WS3 cost sharing, WS5 county detail, the PD BPT, and the template's validation report | `schemas/bpt_ma_2027_cell_map.json` |
+| **Fuller Excel publishing**: today MA header/WS1/WS2/WS4 and the PD projection; next MA WS3 cost sharing, WS5 county detail, PD base financials, and the templates' validation reports | `schemas/bpt_*_cell_map.json` |
 | **Second-model check**: reconcile against an independent industry pricing model | `bid-reviewer` agent |
 
 ## CI/CD

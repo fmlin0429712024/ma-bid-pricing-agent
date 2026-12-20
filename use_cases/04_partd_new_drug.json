@@ -1,0 +1,15 @@
+{
+  "id": "04_partd_new_drug",
+  "title": "Part D: a new high-cost obesity drug launches",
+  "business_goal": "A new brand obesity drug is expected to reach 300 scripts per 1,000 members at about $1,100 a script, and growing fast. Hold the 4% Part D margin: how much does the Part D bid have to rise?",
+  "input": "data/mock/h9999_001.json",
+  "overrides": [
+    "part_d.drug_classes.new_obesity_drug={\"label\": \"New obesity drug (brand, launch)\", \"scripts_per_1000\": 300, \"cost_per_script\": 1100, \"util_trend\": 0.30, \"unit_cost_trend\": 0.03, \"mix\": {\"retail_preferred_brand\": 0.85, \"mail_preferred_brand\": 0.15}}"
+  ],
+  "expect": {
+    "part_d_bid.gain_loss_margin_pct": {"eq": 0.04},
+    "part_d_bid.drug_classes.new_obesity_drug.allowed_pmpm": {"min": 40},
+    "part_d_bid.standardized_bid_pmpm": {"min": 200},
+    "ma_pd_combined_margin.margin_pct": {"min": 0.045, "max": 0.05}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$comment": "Input cells of the CMS CY2027 Part D BPT (BPT2027PD.xlsm) written by mabid publish. Targets are unlocked, formula-free input cells; publish verifies this against the template before writing. Base-period script types go in with utilization and unit-cost change factors so the template's own formulas reproduce the engine's projection.",
+  "template": "BPT2027PD.xlsm",
+  "header": {"sheet": "Drug Plan Base Financials",
+             "cells": {"contract": "D5", "plan_id": "D6", "segment": "D7"}},
+  "completion_factor": {"sheet": "Drug Plan Base Financials", "cell": "I16"},
+  "utilization": {
+    "sheet": "Projection of Allowed-Admin",
+    "columns": {"scripts_per_1000": "E", "allowed_per_script": "F", "util_trend_factor": "H"},
+    "rows": {"retail_generic": 16, "retail_preferred_brand": 17, "retail_non_preferred_brand": 18,
+             "retail_specialty": 19, "mail_generic": 20, "mail_preferred_brand": 21,
+             "mail_non_preferred_brand": 22, "mail_specialty": 23}
+  },
+  "unit_cost": {
+    "sheet": "Projection of Allowed-Admin",
+    "columns": {"inflation_factor": "E", "manual_util_per_1000": "L", "manual_unit_cost": "M",
+                "credibility": "O"},
+    "rows": {"retail_generic": 40, "retail_preferred_brand": 41, "retail_non_preferred_brand": 42,
+             "retail_specialty": 43, "mail_generic": 44, "mail_preferred_brand": 45,
+             "mail_non_preferred_brand": 46, "mail_specialty": 47}
+  },
+  "non_benefit": {"sheet": "Projection of Allowed-Admin", "direct_admin_pmpm": "E62"},
+  "margin": {"sheet": "Projection of Allowed-Admin", "gain_loss_margin_pmpm": "E73"}
+}
