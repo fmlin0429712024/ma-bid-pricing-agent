@@ -18,6 +18,7 @@
       "required": ["member_months", "categories"],
       "properties": {
         "member_months": {"type": "number", "exclusiveMinimum": 0},
+        "completion_factor": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
         "categories": {
           "type": "object",
           "propertyNames": {"pattern": "^[a-q]$"},
