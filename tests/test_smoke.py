@@ -2,4 +2,4 @@ import ma_bid_pricing_agent
 
 
 def test_version():
-    assert ma_bid_pricing_agent.__version__ == "0.1.0"
+    assert ma_bid_pricing_agent.__version__ == "0.2.0"

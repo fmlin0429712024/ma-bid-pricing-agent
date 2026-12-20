@@ -83,7 +83,9 @@
         "util_per_1000": 154.58,
         "cost_per_unit": 51.44
       }
-    }
+    },
+    "paid_through": "2026-03-31",
+    "completion_factor": 0.981563
   },
   "projection": {
     "years": 2.0,

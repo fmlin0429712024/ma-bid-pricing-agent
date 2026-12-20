@@ -20,6 +20,7 @@ You act as the bid pricing lead for a Medicare Advantage plan.
    `mabid price <input> -o out/bid_package.json`
 5. **Hand to `bid-reviewer`** for an independent check against CMS rules
    (margin, benchmark/rebate logic, reasonableness of trends and credibility).
-6. **Report** a short summary: revenue requirement, A/B bid vs benchmark, rebate,
+6. **What-ifs** go to the `run-scenario` skill.
+7. **Report** a short summary: revenue requirement, A/B bid vs benchmark, rebate,
    premium, combined MA+PD margin, and what the goal seek changed. Offer the next
    lever to try (trend, cost sharing, margin).

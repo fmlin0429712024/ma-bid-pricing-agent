@@ -40,13 +40,16 @@ def price_ma(inp: dict, cost_share_pct: float | None = None) -> dict:
                                   proj.get("induced_util_elasticity", 0.5))
     z = credibility(base["member_months"], **inp.get("credibility", {}))
 
+    # Gross up incomplete base-period claims (BPT WS1 completion factor; see engine/ibnr.py).
+    cf = base.get("completion_factor", 1.0)
+
     lines, allowed_tot, covered_net, suppl_net = {}, 0.0, 0.0, 0.0
     for code, name in MA_SERVICE_CATEGORIES.items():
         b = base["categories"].get(code)
         if b is None:
             continue
         t = proj["trends"].get(code, proj["trends"]["default"])
-        projected = project(CategoryExperience(b["util_per_1000"], b["cost_per_unit"]),
+        projected = project(CategoryExperience(b["util_per_1000"] / cf, b["cost_per_unit"]),
                             years, t["util"], t["unit_cost"], util_adjustment=induced)
         manual = inp["manual_rate"]["categories"].get(code, {}).get("pmpm", projected.pmpm)
         allowed = blend(projected.pmpm, manual * induced, z)
@@ -86,7 +89,8 @@ def price_ma(inp: dict, cost_share_pct: float | None = None) -> dict:
     unallocated_rebate = max(0.0, rebate - suppl_req)
 
     return {
-        "worksheet_1_2_allowed": {"credibility": round(z, 4), "categories": lines,
+        "worksheet_1_2_allowed": {"completion_factor": cf, "credibility": round(z, 4),
+                                  "categories": lines,
                                   "total_allowed_pmpm": round(allowed_tot, 4)},
         "worksheet_3_cost_sharing": {"member_cost_share_pct": round(cs, 6),
                                      "induced_utilization_factor": round(induced, 6)},

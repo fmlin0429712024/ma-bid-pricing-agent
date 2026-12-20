@@ -12,6 +12,7 @@ business goals (chat) ──> start-bid-analysis skill
 
 | Pipeline step | CMS MA BPT | Module |
 |---|---|---|
+| Completion factor (IBNR) | WS1 | `engine/ibnr.py` |
 | Base experience → contract year | WS1 | `engine/projection.py` |
 | Experience vs manual rate | WS2 | `engine/credibility.py` |
 | Cost sharing, induced utilization | WS3 | `engine/ma_bid.py` |
@@ -19,8 +20,9 @@ business goals (chat) ──> start-bid-analysis skill
 | Benchmark, rebate, premium | WS5–6 | `engine/ma_bid.py` |
 | Goal seek (replaces Excel macro) | — | `engine/goal_seek.py` |
 | Part D bid | PD WS1–2, Summary | `engine/partd_bid.py` |
+| Scenario & sensitivity | — | `engine/scenario.py` |
 
 ## Roadmap
-- **Phase 1 (this):** baseline input → bid package JSON, skills + agents, CI.
-- **Phase 2:** mock operational warehouse → baseline input; publish JSON into BPT .xlsm.
-- **Phase 3:** fuller CMS rules (DE#/non-DE#, rebate reallocation tiers, Part D reinsurance and risk corridors).
+- **v0.1.0:** baseline input → bid package JSON, skills + agents, CI.
+- **v0.2.0:** IBNR completion factor, scenario & sensitivity, growth roadmap (README).
+- **Next:** see "Where this can grow" in the README.

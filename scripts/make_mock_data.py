@@ -1,10 +1,14 @@
-"""Generate the synthetic Phase-1 input. Fully fictional; seeded for reproducibility.
+"""Generate the synthetic inputs. Fully fictional; seeded for reproducibility.
 
-Usage: python scripts/make_mock_data.py > data/mock/h9999_001.json
+Usage: python scripts/make_mock_data.py
+Writes data/mock/h9999_001.json and data/mock/h9999_001_claims_triangle.json
 """
 
 import json
 import random
+from pathlib import Path
+
+from ma_bid_pricing_agent.engine.ibnr import completion
 
 rng = random.Random(2027)
 
@@ -58,4 +62,26 @@ doc = {
                           "retail_specialty": {"util": 0.06, "unit_cost": 0.08}},
                "manual_rate": {}},
 }
-print(json.dumps(doc, indent=2))
+# Paid-claims triangle: 24 incurred months (2024-01..2025-12), paid through 2026-03.
+PATTERN = [0.34, 0.69, 0.84, 0.915, 0.955, 0.975, 0.986, 0.992, 0.996, 0.998, 0.999, 1.0]
+months = [f"{y}-{m:02d}" for y in (2024, 2025) for m in range(1, 13)]
+tri = []
+for i, _ in enumerate(months):
+    ultimate = 180000 / 12 * 1050 * (1 + rng.uniform(-0.05, 0.05)) * (1.04 ** (i / 12))
+    lags = 24 - i + 3  # months of development observed by 2026-03
+    row = []
+    for k in range(lags):
+        p = PATTERN[min(k, len(PATTERN) - 1)] * (1 + rng.uniform(-0.01, 0.01))
+        row.append(round(ultimate * min(p, 1.0), 2))
+    tri.append(sorted(row))
+triangle = {"$comment": "SYNTHETIC paid-claims triangle for H9999-001 (cumulative, $)",
+            "incurred_months": months, "paid_through": "2026-03", "base_period_months": 12,
+            "cumulative_paid": tri}
+cf = completion(tri, 12)["completion_factor"]
+doc["base_period"]["paid_through"] = "2026-03-31"
+doc["base_period"]["completion_factor"] = cf
+
+out = Path(__file__).parents[1] / "data" / "mock"
+(out / "h9999_001_claims_triangle.json").write_text(json.dumps(triangle, indent=1) + "\n")
+(out / "h9999_001.json").write_text(json.dumps(doc, indent=2) + "\n")
+print(f"completion factor {cf}")

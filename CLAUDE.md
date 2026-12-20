@@ -16,7 +16,10 @@ deterministic Python engine.
 ## Commands
 - `pip install -e ".[dev]"` then `ruff check . && pytest`
 - `mabid price data/mock/h9999_001.json -o out/bid_package.json`
+- `mabid ibnr data/mock/h9999_001_claims_triangle.json`
+- `mabid scenario data/mock/h9999_001.json --set "name:path=+value"`
+- Regenerate mock data: `python scripts/make_mock_data.py`
 
 ## Workflow
-Milestone -> issue -> branch -> PR (`Closes #N`) -> CI green -> merge -> release.
+Milestone -> issue -> branch -> PR (`Closes #N`) -> CI green -> squash merge -> release.
 `main` is protected; never push to it directly.
