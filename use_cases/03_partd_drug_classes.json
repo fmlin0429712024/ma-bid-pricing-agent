@@ -1,0 +1,13 @@
+{
+  "id": "03_partd_drug_classes",
+  "title": "Part D: bid built from drug classes at a 4% margin",
+  "business_goal": "Price Part D from therapeutic classes (diabetes incl. GLP-1, cancer, blood pressure, cholesterol, blood thinners, inhalers) and hold a 4% margin.",
+  "input": "data/mock/h9999_001.json",
+  "overrides": [],
+  "expect": {
+    "part_d_bid.gain_loss_margin_pct": {"eq": 0.04},
+    "part_d_bid.drug_classes.glp1.allowed_pmpm": {"min": 50},
+    "part_d_bid.standardized_bid_pmpm": {"min": 100, "max": 300},
+    "ma_pd_combined_margin.margin_pct": {"min": 0.045, "max": 0.05}
+  }
+}

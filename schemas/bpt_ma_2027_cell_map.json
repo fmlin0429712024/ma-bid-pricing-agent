@@ -1,0 +1,89 @@
+{
+  "$comment": "Input cells of the CMS CY2027 MA BPT (BPT2027MA.xlsm) written by mabid publish. All targets are unlocked, formula-free input cells; publish verifies this against the template before writing. Phase-1 coverage: header, WS1 base experience + projection factors, WS2 manual rate + credibility, WS4 non-benefit expense + margin. Everything else is computed by the BPT's own formulas. Base experience is written already completed for IBNR (divided by the completion factor), as the BPT instructions expect; the factor itself goes in I15. Induced utilization from the benefit change goes in WS1 column K.",
+  "template": "BPT2027MA.xlsm",
+  "header": {
+    "sheets": [
+      "MA Base"
+    ],
+    "cells": {
+      "contract": "D5",
+      "plan_id": "D6",
+      "segment": "D7",
+      "org_name": "G5",
+      "plan_name": "G6",
+      "plan_type": "G7"
+    }
+  },
+  "ws1_base": {
+    "sheet": "MA Base",
+    "member_months": "J13",
+    "risk_score": [
+      "I14",
+      "J14"
+    ],
+    "completion_factor": "I15",
+    "columns": {
+      "net_pmpm": "D",
+      "util_per_1000": "G",
+      "allowed_pmpm": "I",
+      "util_trend_factor": "J",
+      "unit_cost_trend_factor": "N",
+      "benefit_plan_change_factor": "K"
+    },
+    "category_rows": {
+      "a": 27,
+      "b": 28,
+      "c": 29,
+      "d": 30,
+      "e": 31,
+      "f": 32,
+      "g": 33,
+      "h": 34,
+      "i": 35,
+      "j": 36,
+      "k": 37,
+      "l": 38,
+      "m": 39,
+      "n": 40,
+      "o": 41,
+      "p": 42,
+      "q": 43
+    },
+    "bids_in_base": {
+      "member_months_cell": "O14",
+      "$comment": "N14 (plan ID) is a template formula from the header"
+    }
+  },
+  "ws2_allowed": {
+    "sheet": "MA Allowed",
+    "columns": {
+      "manual_util_per_1000": "I",
+      "manual_pmpm": "K",
+      "credibility": "L"
+    },
+    "category_rows": {
+      "a": 20,
+      "b": 21,
+      "c": 22,
+      "d": 23,
+      "e": 24,
+      "f": 25,
+      "g": 26,
+      "h": 27,
+      "i": 28,
+      "j": 29,
+      "k": 30,
+      "l": 31,
+      "m": 32,
+      "n": 33,
+      "o": 34,
+      "p": 35,
+      "q": 36
+    }
+  },
+  "ws4_req_rev": {
+    "sheet": "MA Req Rev",
+    "direct_admin_pmpm": "H101",
+    "gain_loss_margin_pmpm": "H107"
+  }
+}

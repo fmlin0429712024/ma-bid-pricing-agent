@@ -1,0 +1,13 @@
+{
+  "id": "01_ma_zero_premium",
+  "title": "MA: 5% margin, $0 member premium",
+  "business_goal": "Hold a 5% gain/loss margin and offer a $0 premium plan. Put every dollar of rebate into richer benefits.",
+  "input": "data/mock/h9999_001.json",
+  "overrides": [],
+  "expect": {
+    "ma_bid.worksheet_4_revenue_requirement.gain_loss_margin_pct": {"eq": 0.05},
+    "ma_bid.worksheet_6_summary.total_ma_premium": {"eq": 0.0, "tol": 0.05},
+    "ma_bid.worksheet_5_benchmark.plan_ab_bid_pmpm": {"max": 1153.60},
+    "goal_seek.iterations": {"max": 60}
+  }
+}

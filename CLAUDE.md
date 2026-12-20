@@ -10,14 +10,19 @@ deterministic Python engine.
   download from cms.gov > Bid Forms & Instructions). JSON keys map to BPT worksheets.
 - **Agents decide, tools compute.** Any number that ends up in a bid must come from
   `mabid` / `ma_bid_pricing_agent.engine`, never from model arithmetic.
-- **Excel is an output format, not the workspace.** Pipeline: input JSON ->
-  `schemas/bid_package.schema.json` -> (Phase 2) publish into BPT .xlsm.
+- **Excel is an output format, not the workspace.** Pipeline: use case -> input JSON ->
+  `schemas/bid_package.schema.json` -> `mabid publish` into the BPT .xlsm (input cells only).
+- **Golden results are the contract.** A changed number in `tests/golden/` is a changed bid;
+  call it out in the PR.
 
 ## Commands
 - `pip install -e ".[dev]"` then `ruff check . && pytest`
 - `mabid price data/mock/h9999_001.json -o out/bid_package.json`
 - `mabid ibnr data/mock/h9999_001_claims_triangle.json`
 - `mabid scenario data/mock/h9999_001.json --set "name:path=+value"`
+- `mabid case use_cases/*.json --template reference/cms/BPT2027MA.xlsm` (end to end)
+- After an intended change to numbers: `python scripts/update_golden.py`, review the diff
+- Check the BPT reproduces the engine (LibreOffice): `python scripts/reconcile_bpt.py <published.xlsm>`
 - Regenerate mock data: `python scripts/make_mock_data.py`
 
 ## Workflow

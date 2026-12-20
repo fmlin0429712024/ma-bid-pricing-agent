@@ -232,6 +232,129 @@
         "unit_cost": 0.08
       }
     },
-    "manual_rate": {}
+    "manual_rate": {},
+    "drug_classes": {
+      "hypertension": {
+        "label": "Blood pressure (ACE/ARB/CCB, generic)",
+        "scripts_per_1000": 5500,
+        "cost_per_script": 12,
+        "util_trend": 0.02,
+        "unit_cost_trend": 0.0,
+        "mix": {
+          "retail_generic": 0.7,
+          "mail_generic": 0.3
+        }
+      },
+      "cholesterol": {
+        "label": "Cholesterol (statins, generic)",
+        "scripts_per_1000": 4000,
+        "cost_per_script": 10,
+        "util_trend": 0.02,
+        "unit_cost_trend": 0.0,
+        "mix": {
+          "retail_generic": 0.65,
+          "mail_generic": 0.35
+        }
+      },
+      "diabetes_oral": {
+        "label": "Diabetes, oral (metformin etc., generic)",
+        "scripts_per_1000": 1800,
+        "cost_per_script": 9,
+        "util_trend": 0.01,
+        "unit_cost_trend": 0.0,
+        "mix": {
+          "retail_generic": 0.7,
+          "mail_generic": 0.3
+        }
+      },
+      "diabetes_insulin": {
+        "label": "Diabetes, insulin",
+        "scripts_per_1000": 450,
+        "cost_per_script": 420,
+        "util_trend": 0.0,
+        "unit_cost_trend": 0.0,
+        "mix": {
+          "retail_preferred_brand": 0.8,
+          "mail_preferred_brand": 0.2
+        }
+      },
+      "glp1": {
+        "label": "Diabetes/obesity, GLP-1 (brand)",
+        "scripts_per_1000": 600,
+        "cost_per_script": 950,
+        "util_trend": 0.15,
+        "unit_cost_trend": 0.03,
+        "mix": {
+          "retail_preferred_brand": 0.85,
+          "mail_preferred_brand": 0.15
+        }
+      },
+      "anticoagulants": {
+        "label": "Blood thinners (DOACs, brand)",
+        "scripts_per_1000": 500,
+        "cost_per_script": 520,
+        "util_trend": 0.04,
+        "unit_cost_trend": 0.0,
+        "mix": {
+          "retail_preferred_brand": 0.75,
+          "mail_preferred_brand": 0.25
+        }
+      },
+      "respiratory": {
+        "label": "Asthma/COPD inhalers",
+        "scripts_per_1000": 700,
+        "cost_per_script": 380,
+        "util_trend": 0.01,
+        "unit_cost_trend": 0.03,
+        "mix": {
+          "retail_non_preferred_brand": 0.8,
+          "mail_non_preferred_brand": 0.2
+        }
+      },
+      "oncology": {
+        "label": "Cancer, oral (specialty)",
+        "scripts_per_1000": 25,
+        "cost_per_script": 14000,
+        "util_trend": 0.06,
+        "unit_cost_trend": 0.08,
+        "mix": {
+          "retail_specialty": 0.6,
+          "mail_specialty": 0.4
+        }
+      },
+      "immunology": {
+        "label": "Immunology/MS (specialty)",
+        "scripts_per_1000": 20,
+        "cost_per_script": 9000,
+        "util_trend": 0.05,
+        "unit_cost_trend": 0.06,
+        "mix": {
+          "retail_specialty": 0.5,
+          "mail_specialty": 0.5
+        }
+      },
+      "other_generic": {
+        "label": "All other generics",
+        "scripts_per_1000": 9000,
+        "cost_per_script": 14,
+        "util_trend": 0.02,
+        "unit_cost_trend": 0.01,
+        "mix": {
+          "retail_generic": 0.75,
+          "mail_generic": 0.25
+        }
+      },
+      "other_brand": {
+        "label": "All other brands",
+        "scripts_per_1000": 900,
+        "cost_per_script": 600,
+        "util_trend": 0.02,
+        "unit_cost_trend": 0.05,
+        "mix": {
+          "retail_non_preferred_brand": 0.8,
+          "mail_non_preferred_brand": 0.2
+        }
+      }
+    }
   }
 }

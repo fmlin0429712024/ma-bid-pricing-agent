@@ -7,9 +7,12 @@ import json
 import sys
 from pathlib import Path
 
+from .cases import load as load_case
+from .cases import run_case
 from .engine.ibnr import completion
-from .engine.scenario import compare, to_markdown
-from .pipeline import run_file
+from .engine.scenario import apply_overrides, compare, to_markdown
+from .pipeline import run, run_file
+from .publish import publish
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -25,7 +28,41 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--set", dest="sets", action="append", default=[], metavar="NAME:PATH=VALUE",
                    help="e.g. 'trend+1%%:projection.trends.default.unit_cost=+0.01' (repeatable)")
     s.add_argument("--json", action="store_true", help="print JSON instead of a table")
+    c = sub.add_parser("case", help="run a use case end to end (and publish if a template is given)")
+    c.add_argument("case", nargs="+")
+    c.add_argument("-o", "--outdir", default="out")
+    c.add_argument("--template", help="CMS MA BPT .xlsm to publish into (e.g. reference/cms/BPT2027MA.xlsm)")
+    pb = sub.add_parser("publish", help="write a priced input into a copy of the CMS MA BPT")
+    pb.add_argument("input")
+    pb.add_argument("--template", required=True)
+    pb.add_argument("-o", "--output", required=True)
     a = ap.parse_args(argv)
+
+    if a.cmd == "case":
+        failed = 0
+        for path in a.case:
+            case = load_case(path)
+            res = run_case(case)
+            out = Path(a.outdir) / case["id"]
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "bid_package.json").write_text(json.dumps(res["package"], indent=2) + "\n")
+            mark = "PASS" if res["passed"] else "FAIL"
+            sys.stdout.write(f"[{mark}] {case['id']}: {case['title']}\n")
+            for ch in res["checks"]:
+                sys.stdout.write(f"   {'ok ' if ch['passed'] else 'BAD'} {ch['check']} = {ch['value']}\n")
+            if a.template and res["passed"]:
+                inp = apply_overrides(json.loads(Path(case["input"]).read_text()),
+                                      case.get("overrides", []))
+                info = publish(inp, res["package"], a.template,
+                               out / f"{case['id']}_{Path(a.template).name}")
+                sys.stdout.write(f"   -> {info['output']} ({info['cells_written']} cells)\n")
+            failed += not res["passed"]
+        return 1 if failed else 0
+    if a.cmd == "publish":
+        inp = json.loads(Path(a.input).read_text())
+        info = publish(inp, run(inp), a.template, a.output)
+        sys.stdout.write(json.dumps(info) + "\n")
+        return 0
 
     if a.cmd == "ibnr":
         doc = json.loads(Path(a.triangle).read_text())
