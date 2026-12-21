@@ -1,10 +1,10 @@
 # ma-bid-pricing-agent
 
+*A personal learning project, built from scratch using public CMS bid templates and synthetic data. It contains no employer or client data, code, or confidential information.*
+
 Agentic Medicare Advantage + Part D **bid pricing** — a portfolio MVP showing how the
 annual CMS bid (traditionally Excel macros + SAS across several teams) can be run by
 one person with Claude Code skills, sub-agents and a small deterministic engine.
-
-> All data in this repo is **synthetic**. CMS templates are public but kept out of git.
 
 ## The idea
 1. **CMS BPT is the source of truth.** Every output key maps to a Bid Pricing Tool worksheet.
