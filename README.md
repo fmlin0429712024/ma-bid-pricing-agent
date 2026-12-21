@@ -13,6 +13,14 @@ one person with Claude Code skills, sub-agents and a small deterministic engine.
 3. **Agents decide, tools compute.** Agents set assumptions and goals in plain language;
    the `mabid` engine does the math, so runs are reproducible and auditable.
 
+## Agent design patterns used
+Four common multi-agent patterns show up in this one project:
+
+- **Pipeline**: base data → IBNR → projection → pricing → CMS Excel, each step feeding the next.
+- **Hub and spoke**: the `start-bid-analysis` skill splits the work, hands it to the `ma-pricing` and `partd-pricing` agents, and assembles one bid.
+- **Parallel**: MA and Part D are priced independently, side by side.
+- **Generator + critic**: an independent `bid-reviewer` agent re-checks the finished bid, backed by deterministic checks, golden tests and reconciliation with the CMS templates.
+
 ## End to end in one command
 ```bash
 mabid case use_cases/*.json --template reference/cms/BPT2027MA.xlsm \
