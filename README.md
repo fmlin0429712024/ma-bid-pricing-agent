@@ -1,6 +1,6 @@
 # ma-bid-pricing-agent
 
-*A personal learning project, built from scratch using public CMS bid templates and synthetic data. It contains no employer or client data, code, or confidential information.*
+*A portfolio reference implementation, informed by hands-on experience with Medicare Advantage bid workflows. Built independently from scratch with public CMS sources and synthetic data. It contains no employer or client data, code, or confidential information.*
 
 Agentic Medicare Advantage + Part D **bid pricing** — a portfolio MVP showing how the
 annual CMS bid (traditionally Excel macros + SAS across several teams) can be run by
