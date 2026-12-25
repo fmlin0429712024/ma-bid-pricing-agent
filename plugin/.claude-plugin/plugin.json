@@ -1,0 +1,8 @@
+{
+  "name": "ma-bid-pricing",
+  "version": "0.5.0",
+  "description": "Medicare Advantage + Part D bid pricing skills and agents (synthetic data, independent reference build).",
+  "author": {"name": "Forest Lin"},
+  "repository": "https://github.com/fmlin0429712024/ma-bid-pricing-agent",
+  "license": "MIT"
+}

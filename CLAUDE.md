@@ -16,6 +16,13 @@ deterministic Python engine.
   held-out cases while iterating.
 - **Name the pattern.** Cite the CCAR-F task statement or agent pattern behind a design choice.
 
+## Where things live
+- `plugin/` = the product (bid skills and agents). Shipped exactly as is. Test with `claude --plugin-dir ./plugin`.
+- `.claude/` = the platform (skills for working on this repo, e.g. `pr-review`). Never shipped.
+- `.github/` = when things run (CI, AI review, release). Workflows decide *when*, skills decide *how*.
+- `evals/`, `ops/` = test cases and personas. Never shipped.
+Rule: a skill lives where the tool that reads it looks.
+
 ## Ground rules
 - **Synthetic data only.** Never add real carrier, member or claims data. Repo is public.
 - **The CMS BPT is the source of truth.** Templates live in `reference/cms/` (git-ignored;
