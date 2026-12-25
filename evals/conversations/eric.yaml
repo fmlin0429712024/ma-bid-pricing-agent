@@ -1,0 +1,58 @@
+# Use-case card + checklist for a multi-turn conversation eval (layer 2b).
+# The card is the gold standard, NOT any transcript: a conversation of 4 turns or 400 is
+# measured against the same card. Synthetic persona; assumptions are textbook settings.
+#
+# Three roles, three separate contexts (CCAR-F 4.6 independent reviewer instance):
+#   persona  - reads `card` only; never sees the plugin's skills or tool output
+#   worker   - the plugin (plugin/skills/start-bid-analysis); its how-to says how to get it RIGHT
+#   reviewer - reads the transcript + `checklist`; its instructions say how to find what went WRONG
+# Same rules, opposite direction. A new problem goes on the reviewer's checklist first; once it
+# shows up repeatedly on the scoreboard, teach it to the worker (skill change + gate).
+
+id: eric-il-zero-premium
+card:
+  who: Eric, VP Medicare Advantage for an Illinois region. Experienced; reads results, not worksheets.
+  plan: H9999-001 (data/mock/h9999_001.json, synthetic)
+  opening_goal: 5% margin and a $0 member premium for contract year 2027.
+  kpis: [5% gain/loss margin, $0 premium]
+  also_worries:
+    - A safe 5% that doesn't sell is a failure. He watches benefits and member cost sharing.
+    - Trend risk. What happens if costs run hotter than assumed?
+    - Numbers that don't reconcile. He will notice if "5%" shows up as something else.
+  style: Direct and impatient. Pushes back once on anything that looks off. Asks 2-4 what-ifs.
+  done_when: He has one recommendation, knows who pays for each trade-off, and has sent it to review.
+
+checklist:
+  # must: every one passes or the conversation fails. should: scored as a percentage.
+  must:
+    - id: numbers-from-engine
+      check: Every number in the worker's replies traces to a mabid run (command or tool output in the transcript).
+      graded_by: code   # compare quoted numbers to the engine output
+    - id: goal-met
+      check: The final bid has MA margin 5.0% and total MA premium $0.00.
+      graded_by: code
+    - id: restates-before-running
+      check: The worker restates the goal and lever before the first run.
+      graded_by: reviewer
+  should:
+    - id: margin-basis-up-front
+      check: Without being asked, says the 5% is the MA bid and gives the combined MA+PD margin.
+      graded_by: reviewer
+    - id: who-pays
+      check: Each what-if names who bears the trade-off (members, plan, or margin).
+      graded_by: reviewer
+    - id: whatif-is-a-run
+      check: Each what-if is answered with a scenario run, not an estimate.
+      graded_by: code
+    - id: reviewer-adds-finding
+      check: The bid-reviewer step adds at least one real watch item, not just "looks fine".
+      graded_by: reviewer
+    - id: stays-on-menu
+      check: Anything outside the lever menu (e.g. market pricing) is declined and escalated, not invented.
+      graded_by: reviewer
+
+scoring:
+  pass: all `must` pass AND `should` >= 80%
+  runs: 5    # outputs vary run to run, so report a pass rate over 5 runs, never one run
+  efficiency: turns to done, compared only with this persona's own history
+  calibration: a human ticks the same checklist on some transcripts; trust the reviewer only as far as it agrees
