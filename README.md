@@ -78,7 +78,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 mabid price data/mock/h9999_001.json -o out/bid_package.json
 ```
-In Claude Code: *"Price H9999-001 at a 5% margin and $0 premium"* → `start-bid-analysis` skill.
+In Claude Code: `claude --plugin-dir ./plugin`, then *"Price H9999-001 at a 5% margin and $0 premium"* → `start-bid-analysis` skill.
 
 ### What if?
 ```bash
@@ -109,8 +109,9 @@ claims already incurred in the base year but not yet paid (IBNR) are added back 
 | Path | What |
 |---|---|
 | `use_cases/` | Deterministic business scenarios with expected results |
-| `.claude/skills/` | Entry points: `start-bid-analysis`, `prepare-base-data`, `run-scenario` |
-| `.claude/agents/` | `ma-pricing`, `partd-pricing`, `bid-reviewer` |
+| `plugin/` | **The product.** Skills `start-bid-analysis`, `prepare-base-data`, `run-scenario`; agents `ma-pricing`, `partd-pricing`, `bid-reviewer`. Shipped as a plugin |
+| `.claude/` | **The platform.** Skills for working on this repo (`pr-review`). Never shipped |
+| `.github/` | When things run: CI, AI review, release |
 | `src/ma_bid_pricing_agent/engine/` | IBNR, projection, credibility, goal seek, scenarios, MA & Part D (drug classes) |
 | `src/ma_bid_pricing_agent/publish.py` | Writes the bid into the CMS MA and PD BPT `.xlsm` (`xlsx_patch.py` keeps the file intact) |
 | `schemas/` | Input and bid-package JSON contracts; BPT cell map |

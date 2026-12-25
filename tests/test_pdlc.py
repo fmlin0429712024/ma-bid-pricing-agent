@@ -48,3 +48,19 @@ def test_every_persona_ask_is_a_real_case():
     ids = {c["id"] for c in load_cases()}
     personas = yaml.safe_load((ROOT / "ops/personas.yaml").read_text())["personas"]
     assert all(a in ids for p in personas for a in p["asks"])
+
+
+def test_plugin_ships_only_the_product(tmp_path):
+    import subprocess
+    import sys
+    import zipfile
+
+    from ma_bid_pricing_agent import __version__
+    from ma_bid_pricing_agent.evals import ROOT
+    subprocess.run([sys.executable, str(ROOT / "scripts/build_plugin.py")], check=True,
+                   capture_output=True)
+    names = zipfile.ZipFile(ROOT / "dist" / f"ma-bid-pricing-{__version__}.zip").namelist()
+    assert "ma-bid-pricing/.claude-plugin/plugin.json" in names
+    assert any(n.startswith("ma-bid-pricing/skills/start-bid-analysis/") for n in names)
+    assert any(n.startswith("ma-bid-pricing/agents/bid-reviewer") for n in names)
+    assert not any("pr-review" in n or "personas" in n or "evals" in n for n in names)
