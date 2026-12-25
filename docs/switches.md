@@ -4,7 +4,7 @@ With none of them used, the project still tests itself and gates every PR on the
 
 | Want to... | Do this | Where | Costs |
 |---|---|---|---|
-| Get an AI code review on a PR | add label **`claude-review`** | PR -> Labels | a few cents (needs repo secret `ANTHROPIC_API_KEY`) |
+| Get an AI code review on a PR | add label **`claude-review`** | PR -> Labels | a few cents on Haiku (needs repo secret `ANTHROPIC_API_KEY`). Rules: `.claude/skills/pr-review/SKILL.md` |
 | Run the scoreboard, all cases | `mabid eval` | your machine | free |
 | Record a release's score | `mabid eval --record` | your machine, before a release | free |
 | Run the simulated users | `mabid simulate` (appends to `ops/runs.jsonl`) | your machine | free (scripted) |
