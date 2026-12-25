@@ -1,0 +1,137 @@
+# Eval cases - layer 1 (code-graded). Given / When / Then, like the scorecard's qa/scenarios.yaml.
+# "then" rules: {eq, tol} / {min} / {max} are absolute; higher / lower / same compare against
+# the "given" situation without the ask. held_out cases only run at release time.
+#
+# Paths into the bid package:
+#   ws3 = ma_bid.worksheet_3_cost_sharing      ws4 = ma_bid.worksheet_4_revenue_requirement
+#   ws5 = ma_bid.worksheet_5_benchmark         ws6 = ma_bid.worksheet_6_summary
+
+base: &base
+  input: data/mock/h9999_001.json
+
+cases:
+  - id: ma-01-zero-premium
+    segment: ma
+    story: The leader asks for a 5% margin and a $0 premium plan.
+    given: *base
+    when: []
+    then:
+      ma_bid.worksheet_4_revenue_requirement.gain_loss_margin_pct: {eq: 0.05}
+      ma_bid.worksheet_6_summary.total_ma_premium: {eq: 0.0, tol: 0.05}
+      goal_seek.iterations: {max: 60}
+
+  - id: ma-02-trend-shock
+    segment: ma
+    story: Medical cost trend runs one point hotter. Premium must stay $0.
+    given: *base
+    when: [projection.trends.default.unit_cost=+0.01]
+    then:
+      ma_bid.worksheet_6_summary.total_ma_premium: {eq: 0.0, tol: 0.05}
+      ma_bid.worksheet_3_cost_sharing.member_cost_share_pct: higher
+      ma_bid.worksheet_4_revenue_requirement.gain_loss_margin_pct: same
+
+  - id: ma-03-thinner-margin
+    segment: ma
+    story: The leader accepts a 3% margin to fund richer benefits.
+    given: *base
+    when: [targets.gain_loss_margin_pct=0.03]
+    then:
+      ma_bid.worksheet_4_revenue_requirement.gain_loss_margin_pct: {eq: 0.03}
+      ma_bid.worksheet_3_cost_sharing.member_cost_share_pct: lower
+      ma_bid.worksheet_6_summary.total_ma_premium: {eq: 0.0, tol: 0.05}
+
+  - id: ma-04-benchmark-up
+    segment: ma
+    story: CMS raises the county benchmark by $15 PMPM.
+    given: *base
+    when: [benchmark.standardized_pmpm=+15]
+    then:
+      ma_bid.worksheet_5_benchmark.plan_ab_benchmark_pmpm: higher
+      ma_bid.worksheet_3_cost_sharing.member_cost_share_pct: lower
+
+  - id: ma-05-star-rating
+    segment: ma
+    story: The plan moves from 4.0 to 4.5 stars.
+    given: *base
+    when: [benchmark.star_rating=4.5]
+    then:
+      ma_bid.worksheet_5_benchmark.rebate_pct: {eq: 0.70}
+      ma_bid.worksheet_5_benchmark.rebate_pmpm: higher
+
+  - id: ma-06-lower-risk
+    segment: ma
+    story: Risk scores come in 2% lower than planned.
+    given: *base
+    when: [projection.risk_score=1.0094]
+    then:
+      ma_bid.worksheet_5_benchmark.plan_ab_benchmark_pmpm: lower
+      ma_bid.worksheet_3_cost_sharing.member_cost_share_pct: higher
+
+  - id: ma-07-no-goal-seek
+    segment: ma
+    story: Keep today's benefits as they are; no rebate buy-down.
+    given: *base
+    when: [targets.goal_seek.lever=none]
+    then:
+      ma_bid.worksheet_3_cost_sharing.member_cost_share_pct: {eq: 0.15}
+      ma_bid.worksheet_6_summary.unallocated_rebate_pmpm: {min: 0.01}
+
+  - id: pd-01-drug-classes
+    segment: partd
+    story: Part D priced from drug classes at a 4% margin.
+    given: *base
+    when: []
+    then:
+      part_d_bid.gain_loss_margin_pct: {eq: 0.04}
+      part_d_bid.drug_classes.glp1.allowed_pmpm: {min: 50}
+      part_d_bid.standardized_bid_pmpm: {min: 100, max: 300}
+
+  - id: pd-02-new-drug
+    segment: partd
+    story: A new brand obesity drug launches.
+    given: *base
+    when:
+      - 'part_d.drug_classes.new_obesity_drug={"scripts_per_1000": 300, "cost_per_script": 1100, "util_trend": 0.30, "unit_cost_trend": 0.03, "mix": {"retail_preferred_brand": 0.85, "mail_preferred_brand": 0.15}}'
+    then:
+      part_d_bid.standardized_bid_pmpm: higher
+      part_d_bid.gain_loss_margin_pct: same
+
+  - id: pd-03-specialty-trend
+    segment: partd
+    story: Cancer drug cost trend doubles.
+    given: *base
+    when: [part_d.drug_classes.oncology.unit_cost_trend=0.16]
+    then:
+      part_d_bid.drug_classes.oncology.allowed_pmpm: higher
+      part_d_bid.standardized_bid_pmpm: higher
+
+  - id: ma-h1-trend-down
+    segment: ma
+    held_out: true
+    story: Medical trend comes in one point cooler.
+    given: *base
+    when: [projection.trends.default.unit_cost=-0.01]
+    then:
+      ma_bid.worksheet_3_cost_sharing.member_cost_share_pct: lower
+      ma_bid.worksheet_6_summary.total_ma_premium: {eq: 0.0, tol: 0.05}
+
+  - id: ma-h2-complete-data
+    segment: ma
+    held_out: true
+    story: The base data turns out to be fully complete (no IBNR).
+    # Net medical cost barely moves here: goal seek hands the saving back as richer benefits.
+    # Total allowed cost (before member cost sharing) is the right thing to check.
+    given: *base
+    when: [base_period.completion_factor=1.0]
+    then:
+      ma_bid.worksheet_1_2_allowed.total_allowed_pmpm: lower
+      ma_bid.worksheet_3_cost_sharing.member_cost_share_pct: lower
+
+  - id: pd-h1-more-rebates
+    segment: partd
+    held_out: true
+    story: Manufacturer rebates rise by $10 PMPM.
+    given: *base
+    when: [part_d.rebates_pmpm=+10]
+    then:
+      part_d_bid.standardized_bid_pmpm: lower

@@ -1,0 +1,21 @@
+# Hypotheses as data, so `mabid decide` can check them. Each one also has a GitHub issue
+# (label `hypothesis`) where the discussion and the decision live.
+hypotheses:
+  - id: H1-trust
+    statement: The plugin's bids match the official CMS Bid Pricing Tools closely enough to rely on.
+    metric: code-graded pass rate, every segment (MA, Part D), including held-out cases
+    pass: 0.90
+    kill: 0.70
+    status: testing
+  - id: H2-value
+    statement: A user with no actuarial background gets a passing bid for a stated goal in one short session.
+    metric: share of simulated-user asks that end in a passing bid
+    pass: 0.80
+    kill: 0.50
+    status: testing (simulated users only)
+  - id: H3-adopt
+    statement: Someone who tries it comes back for a second session.
+    metric: share of real users with 2+ sessions
+    pass: 0.50
+    kill: 0.20
+    status: unvalidated (no real users yet)

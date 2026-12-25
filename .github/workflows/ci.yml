@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -18,3 +19,7 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: pytest
+      - name: Scoreboard gate (code-graded evals, held-out cases excluded)
+        run: mabid eval --gate --no-held-out
+      - name: Plugin builds
+        run: python scripts/build_plugin.py

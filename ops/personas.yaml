@@ -1,0 +1,10 @@
+# Simulated users (Validate stage). SIMULATED: there are no real users yet; README says so.
+# Each persona's asks are scripted to eval cases, so a run is reproducible and free.
+# Next iteration: an LLM plays each persona against the real skill (costs money, run by hand).
+personas:
+  - name: experienced-leader
+    asks: [ma-01-zero-premium, ma-03-thinner-margin, ma-05-star-rating, pd-02-new-drug]
+  - name: new-leader
+    asks: [ma-01-zero-premium, ma-02-trend-shock, ma-07-no-goal-seek]
+  - name: pharmacy-lead
+    asks: [pd-01-drug-classes, pd-02-new-drug, pd-03-specialty-trend]

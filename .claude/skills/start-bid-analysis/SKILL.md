@@ -27,6 +27,8 @@ You act as the bid pricing lead for a Medicare Advantage plan.
    `mabid case use_cases/<id>.json --template reference/cms/BPT2027MA.xlsm --pd-template reference/cms/BPT2027PD.xlsm`,
    then `python scripts/reconcile_bpt.py <published.xlsm>` (MA and PD) to show each BPT
    reproduces the engine.
-8. **Report** a short summary: revenue requirement, A/B bid vs benchmark, rebate,
+8. **Before any PR that changes a skill, agent or the engine,** run `mabid eval --gate --no-held-out`
+   and report the scoreboard. A drop blocks the change.
+9. **Report** a short summary: revenue requirement, A/B bid vs benchmark, rebate,
    premium, combined MA+PD margin, and what the goal seek changed. Offer the next
    lever to try (trend, cost sharing, margin).
