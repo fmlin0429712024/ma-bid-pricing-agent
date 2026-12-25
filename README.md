@@ -13,6 +13,28 @@ one person with Claude Code skills, sub-agents and a small deterministic engine.
 3. **Agents decide, tools compute.** Agents set assumptions and goals in plain language;
    the `mabid` engine does the math, so runs are reproducible and auditable.
 
+## The PDLC loop
+This repo shows a **product** development life cycle on a small agentic product: how an idea
+is tested and decided with evidence, in a loop that repeats. SDLC (PRs, CI) is the light engine
+inside it. Full picture: [`docs/pdlc.md`](docs/pdlc.md).
+
+```mermaid
+flowchart LR
+  idea[Idea] --> hyp[Hypothesis issue] --> build[Build: PR + scoreboard] --> rel[Release: plugin]
+  rel --> use[Users try it: ops log] --> score[Scoreboard] --> dec{Decide}
+  dec -- continue / pivot --> hyp
+  dec -- kill --> retire[Retire]
+```
+
+| Step | Open this |
+|---|---|
+| Idea | [`docs/idea.md`](docs/idea.md) |
+| Hypotheses | GitHub issues labelled `hypothesis` · [`evals/hypotheses.yaml`](evals/hypotheses.yaml) |
+| Scoreboard | [`evals/scoreboard.md`](evals/scoreboard.md) · cases in [`evals/cases.yaml`](evals/cases.yaml) (Given / When / Then) |
+| Users | [`ops/personas.yaml`](ops/personas.yaml) (**simulated** for now) · run log [`ops/runs.jsonl`](ops/runs.jsonl) |
+| Decisions | [`docs/decisions.md`](docs/decisions.md) |
+| Release | GitHub Releases: an installable Claude Code plugin |
+
 ## Agent design patterns used
 Four common multi-agent patterns show up in this one project:
 

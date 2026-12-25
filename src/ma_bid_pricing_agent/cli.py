@@ -11,6 +11,8 @@ from .cases import load as load_case
 from .cases import run_case
 from .engine.ibnr import completion
 from .engine.scenario import apply_overrides, compare, to_markdown
+from .evals import EVALS, evaluate, gate, scoreboard_markdown
+from .pdlc import simulate, suggest
 from .pipeline import run, run_file
 from .publish import publish, publish_pd
 
@@ -37,7 +39,47 @@ def main(argv: list[str] | None = None) -> int:
     pb.add_argument("input")
     pb.add_argument("--template", required=True)
     pb.add_argument("-o", "--output", required=True)
+    ev = sub.add_parser("eval", help="run the scoreboard (code-graded eval cases)")
+    ev.add_argument("--gate", action="store_true", help="fail if any segment drops vs evals/baseline.json")
+    ev.add_argument("--no-held-out", action="store_true", help="skip held-out cases (while iterating)")
+    ev.add_argument("--record", action="store_true",
+                    help="save results for this version and refresh evals/scoreboard.md (release time)")
+    sub.add_parser("simulate", help="run the simulated users; append to ops/runs.jsonl")
+    sub.add_parser("decide", help="check hypotheses against the scoreboard; suggest continue/pivot/kill")
     a = ap.parse_args(argv)
+
+    if a.cmd == "eval":
+        rep = evaluate(include_held_out=not a.no_held_out)
+        s = rep["score"]
+        for r in rep["results"]:
+            tag = " (held-out)" if r["held_out"] else ""
+            sys.stdout.write(f"[{'PASS' if r['passed'] else 'FAIL'}] {r['segment']:6} {r['id']}{tag}\n")
+        segs = ", ".join(f"{k} {v['passed']}/{v['total']}" for k, v in s["by_segment"].items())
+        sys.stdout.write(f"score: {s['overall']['passed']}/{s['overall']['total']} ({segs})\n")
+        if a.record:
+            (EVALS / "results").mkdir(exist_ok=True)
+            (EVALS / "results" / f"v{rep['version']}.json").write_text(json.dumps(rep, indent=1) + "\n")
+            (EVALS / "baseline.json").write_text(json.dumps({"version": rep["version"],
+                                                            "score": s}, indent=1) + "\n")
+            (EVALS / "scoreboard.md").write_text(scoreboard_markdown())
+            sys.stdout.write(f"recorded v{rep['version']}; baseline and scoreboard updated\n")
+        if a.gate:
+            problems = gate(rep)
+            for p in problems:
+                sys.stdout.write(f"GATE: {p}\n")
+            if problems or not all(r["passed"] for r in rep["results"]):
+                return 1
+        return 0
+    if a.cmd == "simulate":
+        sys.stdout.write(json.dumps(simulate(), indent=2) + "\n")
+        return 0
+    if a.cmd == "decide":
+        for d in suggest(evaluate(), simulate()):
+            v = "n/a" if d["value"] is None else f"{d['value']:.0%}"
+            sys.stdout.write(f"{d['id']:10} {v:>5}  pass {d['pass']:.0%} / kill {d['kill']:.0%}"
+                             f"  -> {d['suggestion']}\n")
+        sys.stdout.write("Suggestions only. Write the decision in docs/decisions.md.\n")
+        return 0
 
     if a.cmd == "case":
         failed = 0

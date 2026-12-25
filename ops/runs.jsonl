@@ -1,0 +1,10 @@
+{"at": "2026-12-25T04:43:40+00:00", "version": "0.5.0", "persona": "experienced-leader", "ask": "ma-01-zero-premium", "passed": true, "seconds": 0.005, "cost_usd": 0.0, "simulated": true}
+{"at": "2026-12-25T04:43:40+00:00", "version": "0.5.0", "persona": "experienced-leader", "ask": "ma-03-thinner-margin", "passed": true, "seconds": 0.005, "cost_usd": 0.0, "simulated": true}
+{"at": "2026-12-25T04:43:40+00:00", "version": "0.5.0", "persona": "experienced-leader", "ask": "ma-05-star-rating", "passed": true, "seconds": 0.005, "cost_usd": 0.0, "simulated": true}
+{"at": "2026-12-25T04:43:40+00:00", "version": "0.5.0", "persona": "experienced-leader", "ask": "pd-02-new-drug", "passed": true, "seconds": 0.004, "cost_usd": 0.0, "simulated": true}
+{"at": "2026-12-25T04:43:40+00:00", "version": "0.5.0", "persona": "new-leader", "ask": "ma-01-zero-premium", "passed": true, "seconds": 0.004, "cost_usd": 0.0, "simulated": true}
+{"at": "2026-12-25T04:43:40+00:00", "version": "0.5.0", "persona": "new-leader", "ask": "ma-02-trend-shock", "passed": true, "seconds": 0.005, "cost_usd": 0.0, "simulated": true}
+{"at": "2026-12-25T04:43:40+00:00", "version": "0.5.0", "persona": "new-leader", "ask": "ma-07-no-goal-seek", "passed": true, "seconds": 0.003, "cost_usd": 0.0, "simulated": true}
+{"at": "2026-12-25T04:43:40+00:00", "version": "0.5.0", "persona": "pharmacy-lead", "ask": "pd-01-drug-classes", "passed": true, "seconds": 0.005, "cost_usd": 0.0, "simulated": true}
+{"at": "2026-12-25T04:43:40+00:00", "version": "0.5.0", "persona": "pharmacy-lead", "ask": "pd-02-new-drug", "passed": true, "seconds": 0.005, "cost_usd": 0.0, "simulated": true}
+{"at": "2026-12-25T04:43:40+00:00", "version": "0.5.0", "persona": "pharmacy-lead", "ask": "pd-03-specialty-trend", "passed": true, "seconds": 0.005, "cost_usd": 0.0, "simulated": true}

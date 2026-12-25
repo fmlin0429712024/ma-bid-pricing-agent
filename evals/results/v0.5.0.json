@@ -1,0 +1,388 @@
+{
+ "version": "0.5.0",
+ "layer": "code-graded",
+ "run_at": "2026-12-25T04:43:40+00:00",
+ "score": {
+  "overall": {
+   "passed": 13,
+   "total": 13,
+   "rate": 1.0
+  },
+  "by_segment": {
+   "ma": {
+    "passed": 9,
+    "total": 9,
+    "rate": 1.0
+   },
+   "partd": {
+    "passed": 4,
+    "total": 4,
+    "rate": 1.0
+   }
+  },
+  "held_out": {
+   "passed": 3,
+   "total": 3,
+   "rate": 1.0
+  }
+ },
+ "results": [
+  {
+   "id": "ma-01-zero-premium",
+   "segment": "ma",
+   "held_out": false,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ma_bid.worksheet_4_revenue_requirement.gain_loss_margin_pct",
+     "rule": {
+      "eq": 0.05
+     },
+     "result": 0.05,
+     "passed": true
+    },
+    {
+     "check": "ma_bid.worksheet_6_summary.total_ma_premium",
+     "rule": {
+      "eq": 0.0,
+      "tol": 0.05
+     },
+     "result": 0.0,
+     "passed": true
+    },
+    {
+     "check": "goal_seek.iterations",
+     "rule": {
+      "max": 60
+     },
+     "result": 22,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "ma-02-trend-shock",
+   "segment": "ma",
+   "held_out": false,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ma_bid.worksheet_6_summary.total_ma_premium",
+     "rule": {
+      "eq": 0.0,
+      "tol": 0.05
+     },
+     "result": 0.0,
+     "passed": true
+    },
+    {
+     "check": "ma_bid.worksheet_3_cost_sharing.member_cost_share_pct",
+     "rule": "higher",
+     "result": {
+      "value": 0.038038,
+      "given": 0.030438
+     },
+     "passed": true
+    },
+    {
+     "check": "ma_bid.worksheet_4_revenue_requirement.gain_loss_margin_pct",
+     "rule": "same",
+     "result": {
+      "value": 0.05,
+      "given": 0.05
+     },
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "ma-03-thinner-margin",
+   "segment": "ma",
+   "held_out": false,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ma_bid.worksheet_4_revenue_requirement.gain_loss_margin_pct",
+     "rule": {
+      "eq": 0.03
+     },
+     "result": 0.03,
+     "passed": true
+    },
+    {
+     "check": "ma_bid.worksheet_3_cost_sharing.member_cost_share_pct",
+     "rule": "lower",
+     "result": {
+      "value": 0.015161,
+      "given": 0.030438
+     },
+     "passed": true
+    },
+    {
+     "check": "ma_bid.worksheet_6_summary.total_ma_premium",
+     "rule": {
+      "eq": 0.0,
+      "tol": 0.05
+     },
+     "result": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "ma-04-benchmark-up",
+   "segment": "ma",
+   "held_out": false,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ma_bid.worksheet_5_benchmark.plan_ab_benchmark_pmpm",
+     "rule": "higher",
+     "result": {
+      "value": 1169.05,
+      "given": 1153.6
+     },
+     "passed": true
+    },
+    {
+     "check": "ma_bid.worksheet_3_cost_sharing.member_cost_share_pct",
+     "rule": "lower",
+     "result": {
+      "value": 0.020702,
+      "given": 0.030438
+     },
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "ma-05-star-rating",
+   "segment": "ma",
+   "held_out": false,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ma_bid.worksheet_5_benchmark.rebate_pct",
+     "rule": {
+      "eq": 0.7
+     },
+     "result": 0.7,
+     "passed": true
+    },
+    {
+     "check": "ma_bid.worksheet_5_benchmark.rebate_pmpm",
+     "rule": "higher",
+     "result": {
+      "value": 25.691,
+      "given": 25.6284
+     },
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "ma-06-lower-risk",
+   "segment": "ma",
+   "held_out": false,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ma_bid.worksheet_5_benchmark.plan_ab_benchmark_pmpm",
+     "rule": "lower",
+     "result": {
+      "value": 1130.528,
+      "given": 1153.6
+     },
+     "passed": true
+    },
+    {
+     "check": "ma_bid.worksheet_3_cost_sharing.member_cost_share_pct",
+     "rule": "higher",
+     "result": {
+      "value": 0.045092,
+      "given": 0.030438
+     },
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "ma-07-no-goal-seek",
+   "segment": "ma",
+   "held_out": false,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ma_bid.worksheet_3_cost_sharing.member_cost_share_pct",
+     "rule": {
+      "eq": 0.15
+     },
+     "result": 0.15,
+     "passed": true
+    },
+    {
+     "check": "ma_bid.worksheet_6_summary.unallocated_rebate_pmpm",
+     "rule": {
+      "min": 0.01
+     },
+     "result": 118.1789,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "pd-01-drug-classes",
+   "segment": "partd",
+   "held_out": false,
+   "passed": true,
+   "checks": [
+    {
+     "check": "part_d_bid.gain_loss_margin_pct",
+     "rule": {
+      "eq": 0.04
+     },
+     "result": 0.04,
+     "passed": true
+    },
+    {
+     "check": "part_d_bid.drug_classes.glp1.allowed_pmpm",
+     "rule": {
+      "min": 50
+     },
+     "result": 66.6444,
+     "passed": true
+    },
+    {
+     "check": "part_d_bid.standardized_bid_pmpm",
+     "rule": {
+      "min": 100,
+      "max": 300
+     },
+     "result": 178.0881,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "pd-02-new-drug",
+   "segment": "partd",
+   "held_out": false,
+   "passed": true,
+   "checks": [
+    {
+     "check": "part_d_bid.standardized_bid_pmpm",
+     "rule": "higher",
+     "result": {
+      "value": 216.6079,
+      "given": 178.0881
+     },
+     "passed": true
+    },
+    {
+     "check": "part_d_bid.gain_loss_margin_pct",
+     "rule": "same",
+     "result": {
+      "value": 0.04,
+      "given": 0.04
+     },
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "pd-03-specialty-trend",
+   "segment": "partd",
+   "held_out": false,
+   "passed": true,
+   "checks": [
+    {
+     "check": "part_d_bid.drug_classes.oncology.allowed_pmpm",
+     "rule": "higher",
+     "result": {
+      "value": 44.0976,
+      "given": 38.2249
+     },
+     "passed": true
+    },
+    {
+     "check": "part_d_bid.standardized_bid_pmpm",
+     "rule": "higher",
+     "result": {
+      "value": 182.6761,
+      "given": 178.0881
+     },
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "ma-h1-trend-down",
+   "segment": "ma",
+   "held_out": true,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ma_bid.worksheet_3_cost_sharing.member_cost_share_pct",
+     "rule": "lower",
+     "result": {
+      "value": 0.022774,
+      "given": 0.030438
+     },
+     "passed": true
+    },
+    {
+     "check": "ma_bid.worksheet_6_summary.total_ma_premium",
+     "rule": {
+      "eq": 0.0,
+      "tol": 0.05
+     },
+     "result": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "ma-h2-complete-data",
+   "segment": "ma",
+   "held_out": true,
+   "passed": true,
+   "checks": [
+    {
+     "check": "ma_bid.worksheet_1_2_allowed.total_allowed_pmpm",
+     "rule": "lower",
+     "result": {
+      "value": 1005.9133,
+      "given": 1018.8253
+     },
+     "passed": true
+    },
+    {
+     "check": "ma_bid.worksheet_3_cost_sharing.member_cost_share_pct",
+     "rule": "lower",
+     "result": {
+      "value": 0.017992,
+      "given": 0.030438
+     },
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "pd-h1-more-rebates",
+   "segment": "partd",
+   "held_out": true,
+   "passed": true,
+   "checks": [
+    {
+     "check": "part_d_bid.standardized_bid_pmpm",
+     "rule": "lower",
+     "result": {
+      "value": 167.6714,
+      "given": 178.0881
+     },
+     "passed": true
+    }
+   ]
+  }
+ ]
+}

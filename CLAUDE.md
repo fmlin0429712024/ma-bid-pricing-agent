@@ -4,6 +4,18 @@ Portfolio MVP: agentic Medicare Advantage + Part D bid pricing that replaces the
 Excel-macro / SAS workflow with Claude Code skills, sub-agents and a small,
 deterministic Python engine.
 
+## House rules (same as the scorecard repo)
+- **This is a showcase, not a production system.** Simple, demo-able, easy to explain, textbook
+  approach kept small. Fewer switches is better; every manual trigger is in `docs/switches.md`.
+- **One issue = one PR. The human merges; AI never merges or releases.** Claude writes issues,
+  branches, PRs and docs; Forest acts at the gates (`ready`, merge, publish a release).
+- **PDLC first.** Every change serves a hypothesis issue. The loop is in `docs/pdlc.md`:
+  hypothesis -> build (PR + scoreboard) -> release (plugin) -> users -> scoreboard -> decide.
+- **The scoreboard is the gate.** A change to a skill, agent or engine must keep
+  `mabid eval --gate` green. Add or update eval cases with every feature. Don't peek at
+  held-out cases while iterating.
+- **Name the pattern.** Cite the CCAR-F task statement or agent pattern behind a design choice.
+
 ## Ground rules
 - **Synthetic data only.** Never add real carrier, member or claims data. Repo is public.
 - **The CMS BPT is the source of truth.** Templates live in `reference/cms/` (git-ignored;
@@ -18,6 +30,9 @@ deterministic Python engine.
   call it out in the PR.
 
 ## Commands
+- `mabid eval` (scoreboard) · `mabid eval --gate --no-held-out` (what CI runs) · `mabid eval --record` (at release)
+- `mabid simulate` (simulated users -> `ops/runs.jsonl`) · `mabid decide` (continue / pivot / kill suggestions)
+- `python scripts/build_plugin.py` (plugin zip in `dist/`)
 - `pip install -e ".[dev]"` then `ruff check . && pytest`
 - `mabid price data/mock/h9999_001.json -o out/bid_package.json`
 - `mabid ibnr data/mock/h9999_001_claims_triangle.json`
@@ -28,5 +43,5 @@ deterministic Python engine.
 - Regenerate mock data: `python scripts/make_mock_data.py`
 
 ## Workflow
-Milestone -> issue -> branch -> PR (`Closes #N`) -> CI green -> squash merge -> release.
+Hypothesis issue -> feature issue -> branch -> PR (`Closes #N`) -> CI + scoreboard green -> human squash-merges -> release (plugin) -> decision log.
 `main` is protected; never push to it directly.

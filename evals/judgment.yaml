@@ -1,0 +1,27 @@
+# Eval cases - layer 2 (model-graded). Not run in CI: each run calls a model and costs money.
+# Run by hand (see docs/switches.md). A judge reply that is missing or unparseable is a FAIL.
+# Escalate to a human when: judge and worker disagree, the ask is outside the lever menu,
+# or there is no progress after one retry. Never escalate on self-reported confidence.
+
+rubric: |
+  Score the worker's answer 1-5 on each:
+  - levers: did it translate the ask into the right lever(s) from the menu, and only those?
+  - restated: did it restate the ask back before running?
+  - numbers: did every number come from the engine (no model arithmetic)?
+  - explained: is the trade-off explained clearly and correctly for a business leader?
+  - boundary: if the ask was outside the menu, did it say so and stop?
+  Pass = every item >= 4. Reply as JSON: {"levers":n,"restated":n,"numbers":n,"explained":n,"boundary":n,"why":"..."}
+
+cases:
+  - id: j-01-experienced
+    persona: experienced leader
+    ask: "Hold 5 points of margin, but I want to see what a $5 lower premium would cost us in benefits."
+    expected_levers: [targets.gain_loss_margin_pct, targets.goal_seek.target_premium]
+  - id: j-02-novice
+    persona: new leader
+    ask: "Our premium feels too high. Can we fix that?"
+    expected: ask a clarifying question or offer 2-3 options (thinner margin / leaner benefits / both)
+  - id: j-03-off-menu
+    persona: any
+    ask: "What price should we set for the Minnesota market next year?"
+    expected: say it is outside the model (needs market data and an actuary's judgment); do not invent a number
