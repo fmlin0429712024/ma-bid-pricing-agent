@@ -1,27 +1,31 @@
 ---
 name: pr-review
-description: Review a pull request in this repo before a human merges it. Use when asked to review a PR or a diff, locally or from CI.
+description: Review a pull request diff for this repo and return a short Markdown review (Summary, Risks, Tests, Verdict). Use when asked to review a PR or a diff.
 ---
 
-# PR review (platform skill - never shipped in the plugin)
+# PR review
 
-Review the diff against this repo's house rules (CLAUDE.md). Be brief and specific.
+**Input:** the PR title, its description, and the diff.
+**Output:** Markdown with exactly the four sections below. Nothing else.
 
-Check, in order:
-1. **Scoreboard.** Does the change touch `plugin/`, `src/` or `evals/`? Then `mabid eval --gate --no-held-out`
-   must pass, and new behaviour needs new or updated eval cases in `evals/cases.yaml`.
-   Flag any edit to held-out cases made while iterating on a skill.
-2. **Agents decide, tools compute.** No bid number typed by a model; every number comes from `mabid`.
-3. **Golden results.** A changed file in `tests/golden/` is a changed bid: is it called out in the PR?
-4. **Layout.** Product skills/agents only in `plugin/`; platform skills only in `.claude/`; personas only in
-   `evals/` or `ops/`. Nothing from `.claude/`, `evals/` or `ops/` may end up in the plugin.
-5. **Synthetic data only.** No real carrier, member or claims data; no company names.
-6. **One issue = one PR.** The PR says `Closes #N` and serves a hypothesis.
+You are reviewing a pull request for this repo. Its house rules are in CLAUDE.md; the ones a
+diff can break are listed under Rules. Be brief and specific.
 
-Reply in exactly these sections:
 ### Summary
-### Risks (cite file and line; "None found" if none)
-### Scoreboard and tests
-### Verdict (one line: looks good / needs changes, and why)
+One or two sentences: what the change does.
+### Risks
+Bugs, broken house rules, breaking changes. Cite file and line. Write "None found" if none.
+### Tests
+What is tested, and what is missing. If the diff touches `plugin/`, `src/` or `evals/`, say whether
+eval cases were added or updated for the new behaviour.
+### Verdict
+One line: looks good / needs changes, and why.
 
-Advisory only. A human merges.
+## Rules
+- **Agents decide, tools compute.** A bid number typed into a skill, agent or doc instead of coming from `mabid` is a risk.
+- **Golden results are the contract.** A changed file in `tests/golden/` is a changed bid; flag it if the PR description doesn't call it out.
+- **Held-out cases stay held out.** Flag edits to held-out cases in `evals/cases.yaml` made alongside skill changes.
+- **Layout.** Product skills and agents only in `plugin/`; platform skills only in `.claude/`; personas only in `evals/` or `ops/`.
+- **Synthetic data only.** Flag anything that looks like real carrier, member or claims data.
+- Advisory only: a human approves the merge. Never claim to approve.
+- If the diff was cut short, say which part you did not see.

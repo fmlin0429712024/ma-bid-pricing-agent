@@ -5,7 +5,10 @@ editor, or in CI through the Claude Code GitHub Action. They are **never shipped
 
 | Skill | Used by |
 |---|---|
-| `pr-review` | a developer asking for a review; the AI review workflow |
+| `pr-review` | `.github/workflows/ai-review.yml` (label `claude-review`), or a developer asking for a review |
 
 The product (bid pricing skills and agents) lives in `../plugin/`. `.github/` decides when
 either one runs: workflows decide *when*, skills decide *how*.
+
+Each skill states its **Input** and **Output**; the script that calls it is plumbing only.
+A new platform skill comes with the workflow that calls it (same shape as the scorecard repo).

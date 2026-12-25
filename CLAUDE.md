@@ -23,6 +23,10 @@ deterministic Python engine.
 - `evals/`, `ops/` = test cases and personas. Never shipped.
 Rule: a skill lives where the tool that reads it looks.
 
+**Workflows vs skills.** `.github/workflows/` = deterministic orchestration (when, in what order).
+Skills = LLM judgment (how), each with a clear input -> output. Scripts are plumbing only; no prompt
+text in workflows or scripts. A platform skill arrives together with the workflow that calls it.
+
 ## Ground rules
 - **Synthetic data only.** Never add real carrier, member or claims data. Repo is public.
 - **The CMS BPT is the source of truth.** Templates live in `reference/cms/` (git-ignored;
