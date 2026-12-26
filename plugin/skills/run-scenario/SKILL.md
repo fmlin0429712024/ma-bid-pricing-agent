@@ -9,7 +9,8 @@ description: Answer "what if" questions about the bid - higher trend, lower risk
    Common levers (paths in the input JSON):
    | Business question | Override |
    |---|---|
-   | Medical costs grow faster | `projection.trends.default.unit_cost=+0.01` |
+   | "Trend is a point higher" (means unit cost, all medical) | `projection.trends.default.unit_cost=+0.01`, `projection.trends.a.unit_cost=+0.01`, `projection.trends.j.unit_cost=+0.01` |
+   | A different Part D margin | `targets.partd_margin_pct=0.05` |
    | (inpatient `a` and Part B drugs `j` have their own trends: "all medical costs" moves all three) | `projection.trends.a.unit_cost=+0.01`, `projection.trends.j.unit_cost=+0.01` |
    | Members use more services | `projection.trends.default.util=+0.01` |
    | Risk scores come in lower | `projection.risk_score=<new>` |
