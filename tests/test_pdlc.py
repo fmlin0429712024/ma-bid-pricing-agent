@@ -1,7 +1,7 @@
 import json
 
-from ma_bid_pricing_agent.evals import evaluate, gate, load_cases, run_case
-from ma_bid_pricing_agent.pdlc import _verdict, simulate, suggest
+from mabid_dev.evals import evaluate, gate, load_cases, run_case
+from mabid_dev.pdlc import _verdict, simulate, suggest
 
 
 def test_scoreboard_all_green_and_segmented():
@@ -13,7 +13,7 @@ def test_scoreboard_all_green_and_segmented():
 
 
 def test_relative_checks_can_fail():
-    case = {"id": "x", "segment": "ma", "given": {"input": "data/mock/h9999_001.json"},
+    case = {"id": "x", "segment": "ma", "given": {"input": "plugin/data/mock/h9999_001.json"},
             "when": ["projection.trends.default.unit_cost=+0.01"],
             "then": {"ma_bid.worksheet_3_cost_sharing.member_cost_share_pct": "lower"}}
     assert not run_case(case)["passed"]
@@ -44,7 +44,7 @@ def test_decide_suggestions():
 def test_every_persona_ask_is_a_real_case():
     import yaml
 
-    from ma_bid_pricing_agent.evals import ROOT
+    from mabid_dev.evals import ROOT
     ids = {c["id"] for c in load_cases()}
     personas = yaml.safe_load((ROOT / "ops/personas.yaml").read_text())["personas"]
     assert all(a in ids for p in personas for a in p["asks"])
@@ -56,7 +56,7 @@ def test_plugin_ships_only_the_product(tmp_path):
     import zipfile
 
     from ma_bid_pricing_agent import __version__
-    from ma_bid_pricing_agent.evals import ROOT
+    from mabid_dev.evals import ROOT
     subprocess.run([sys.executable, str(ROOT / "scripts/build_plugin.py")], check=True,
                    capture_output=True)
     names = zipfile.ZipFile(ROOT / "dist" / f"ma-bid-pricing-{__version__}.zip").namelist()
@@ -64,3 +64,23 @@ def test_plugin_ships_only_the_product(tmp_path):
     assert any(n.startswith("ma-bid-pricing/skills/start-bid-analysis/") for n in names)
     assert any(n.startswith("ma-bid-pricing/agents/bid-reviewer") for n in names)
     assert not any("pr-review" in n or "personas" in n or "evals" in n for n in names)
+
+
+def test_plugin_runs_on_its_own(tmp_path):
+    """Unzip the release and price a bid with nothing installed: no clone, no pip, no site-packages."""
+    import subprocess
+    import sys
+    import zipfile
+
+    from ma_bid_pricing_agent import __version__
+    from mabid_dev.evals import ROOT
+    subprocess.run([sys.executable, str(ROOT / "scripts/build_plugin.py")], check=True,
+                   capture_output=True)
+    zipfile.ZipFile(ROOT / "dist" / f"ma-bid-pricing-{__version__}.zip").extractall(tmp_path)
+    plugin = tmp_path / "ma-bid-pricing"
+    run = subprocess.run([sys.executable, "-I", "-S", str(plugin / "scripts/mabid.py"), "case",
+                          str(plugin / "use_cases/01_ma_zero_premium.json"), "-o", str(tmp_path / "out")],
+                         check=False, cwd=tmp_path, capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+    assert "[PASS] 01_ma_zero_premium" in run.stdout
+    assert not any(plugin.rglob("evals.py")) and not any(plugin.rglob("pdlc.py"))

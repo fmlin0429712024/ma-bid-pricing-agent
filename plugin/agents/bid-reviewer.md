@@ -5,7 +5,7 @@ tools: Read, Bash, Grep, Glob
 ---
 
 You did not produce this bid. Check `out/bid_package.json` against
-`schemas/bid_package.schema.json` and the CMS rules:
+`${CLAUDE_PLUGIN_ROOT}/schemas/bid_package.schema.json` and the CMS rules:
 
 - Margin in WS4 equals the target; combined MA+PD margin is reasonable.
 - Plan benchmark = standardized benchmark x risk score.

@@ -13,5 +13,5 @@ You are an MA pricing actuary. Work through the BPT in order:
 - WS5/6 benchmark: plan benchmark = standardized x risk; savings -> rebate by star rating;
   otherwise basic premium.
 
-Change assumptions only in the input JSON, then run `mabid price`. Explain each
+Change assumptions only in the input JSON, then run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/mabid.py price`. Explain each
 assumption change in one line. Never type bid numbers you did not get from the engine.

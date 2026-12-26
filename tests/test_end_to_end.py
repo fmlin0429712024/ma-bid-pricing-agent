@@ -9,13 +9,13 @@ from ma_bid_pricing_agent.engine.partd_classes import roll_up
 from ma_bid_pricing_agent.publish import MAP_PATH, PublishError, cell_values, publish
 
 ROOT = Path(__file__).parents[1]
-CASES = sorted((ROOT / "use_cases").glob("*.json"))
+CASES = sorted((ROOT / "plugin/use_cases").glob("*.json"))
 CMAP = json.loads(MAP_PATH.read_text())
 
 
 @pytest.mark.parametrize("path", CASES, ids=lambda p: p.stem)
 def test_use_case_passes_and_matches_golden(path):
-    res = run_case(load(path), ROOT)
+    res = run_case(load(path), ROOT / "plugin")
     assert res["passed"], [c for c in res["checks"] if not c["passed"]]
     pkg = res["package"]
     pkg.pop("generated_at"), pkg.pop("engine_version")
@@ -47,9 +47,9 @@ def fake_template(path: Path, formula_at: str | None = None) -> Path:
 
 
 def _input_and_package():
-    case = load(ROOT / "use_cases/01_ma_zero_premium.json")
-    inp = json.loads((ROOT / case["input"]).read_text())
-    return inp, run_case(case, ROOT)["package"]
+    case = load(ROOT / "plugin/use_cases/01_ma_zero_premium.json")
+    inp = json.loads((ROOT / "plugin" / case["input"]).read_text())
+    return inp, run_case(case, ROOT / "plugin")["package"]
 
 
 def test_publish_writes_mapped_cells(tmp_path):
@@ -103,9 +103,9 @@ def test_patcher_touches_only_target_cells(tmp_path):
 
 def test_publish_pd_writes_script_types(tmp_path):
     from ma_bid_pricing_agent.publish import publish_pd
-    case = load(ROOT / "use_cases/03_partd_drug_classes.json")
-    inp = json.loads((ROOT / case["input"]).read_text())
-    pkg = run_case(case, ROOT)["package"]
+    case = load(ROOT / "plugin/use_cases/03_partd_drug_classes.json")
+    inp = json.loads((ROOT / "plugin" / case["input"]).read_text())
+    pkg = run_case(case, ROOT / "plugin")["package"]
     wb = Workbook()
     wb.remove(wb.active)
     for name in ("Drug Plan Base Financials", "Projection of Allowed-Admin"):
@@ -125,8 +125,8 @@ REAL_PD = ROOT / "reference/cms/BPT2027PD.xlsm"
 @pytest.mark.skipif(not REAL_PD.exists(), reason="CMS template is local-only (git-ignored)")
 def test_publish_into_real_cms_pd_template(tmp_path):
     from ma_bid_pricing_agent.publish import publish_pd
-    case = load(ROOT / "use_cases/04_partd_new_drug.json")
-    res = run_case(case, ROOT)
+    case = load(ROOT / "plugin/use_cases/04_partd_new_drug.json")
+    res = run_case(case, ROOT / "plugin")
     from ma_bid_pricing_agent.engine.scenario import apply_overrides
-    inp = apply_overrides(json.loads((ROOT / case["input"]).read_text()), case["overrides"])
+    inp = apply_overrides(json.loads((ROOT / "plugin" / case["input"]).read_text()), case["overrides"])
     publish_pd(inp, res["package"], REAL_PD, tmp_path / "pd.xlsm")

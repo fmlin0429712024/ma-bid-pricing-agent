@@ -22,9 +22,9 @@ business goals (chat) ──> start-bid-analysis skill
 | Part D bid | PD WS1–2, Summary | `engine/partd_bid.py` |
 | Scenario & sensitivity | — | `engine/scenario.py` |
 | Part D by drug class | PD WS2 script types | `engine/partd_classes.py` |
-| Use cases (goal → checks) | — | `cases.py`, `use_cases/` |
-| Publish into MA BPT | header, WS1, WS2, WS4 inputs | `publish.py`, `schemas/bpt_ma_2027_cell_map.json` |
-| Publish into PD BPT | WS2 script types, trends, credibility, admin, margin | `publish.py`, `schemas/bpt_pd_2027_cell_map.json` |
+| Use cases (goal → checks) | — | `cases.py`, `plugin/use_cases/` |
+| Publish into MA BPT | header, WS1, WS2, WS4 inputs | `publish.py`, `plugin/schemas/bpt_ma_2027_cell_map.json` |
+| Publish into PD BPT | WS2 script types, trends, credibility, admin, margin | `publish.py`, `plugin/schemas/bpt_pd_2027_cell_map.json` |
 | Cell-level writer (no template damage) | — | `xlsx_patch.py` |
 
 ## Roadmap

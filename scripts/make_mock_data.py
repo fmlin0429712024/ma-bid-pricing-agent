@@ -118,7 +118,7 @@ cf = completion(tri, 12)["completion_factor"]
 doc["base_period"]["paid_through"] = "2026-03-31"
 doc["base_period"]["completion_factor"] = cf
 
-out = Path(__file__).parents[1] / "data" / "mock"
+out = Path(__file__).parents[1] / "plugin" / "data" / "mock"
 (out / "h9999_001_claims_triangle.json").write_text(json.dumps(triangle, indent=1) + "\n")
 (out / "h9999_001.json").write_text(json.dumps(doc, indent=2) + "\n")
 print(f"completion factor {cf}")

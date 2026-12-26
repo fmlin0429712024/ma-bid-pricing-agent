@@ -7,7 +7,7 @@
 #   ws5 = ma_bid.worksheet_5_benchmark         ws6 = ma_bid.worksheet_6_summary
 
 base: &base
-  input: data/mock/h9999_001.json
+  input: plugin/data/mock/h9999_001.json
 
 cases:
   - id: ma-01-zero-premium

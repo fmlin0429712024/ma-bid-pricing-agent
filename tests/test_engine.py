@@ -11,11 +11,11 @@ from ma_bid_pricing_agent.engine.projection import CategoryExperience, project
 from ma_bid_pricing_agent.pipeline import run
 
 ROOT = Path(__file__).parents[1]
-INPUT = json.loads((ROOT / "data/mock/h9999_001.json").read_text())
+INPUT = json.loads((ROOT / "plugin/data/mock/h9999_001.json").read_text())
 
 
 def schema(name):
-    return json.loads((ROOT / "schemas" / name).read_text())
+    return json.loads((ROOT / "plugin/schemas" / name).read_text())
 
 
 def test_pmpm_and_projection():

@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "ma-bid-pricing-agent"
 version = "0.5.0"
 requires-python = ">=3.11"
-dependencies = ["openpyxl>=3.1", "pyyaml>=6"]
+dependencies = ["openpyxl>=3.1", "pyyaml>=6"]  # the plugin itself needs neither to price
 
 [project.scripts]
 mabid = "ma_bid_pricing_agent.cli:main"
@@ -14,8 +14,12 @@ mabid = "ma_bid_pricing_agent.cli:main"
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5", "jsonschema>=4"]
 
+# The engine ships inside the plugin (plugin/scripts/); the scoreboard and simulated users stay in the repo (src/).
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["plugin/scripts", "src"]
 
 [tool.ruff]
 line-length = 100
+
+[tool.ruff.lint.isort]
+known-first-party = ["ma_bid_pricing_agent", "mabid_dev"]
