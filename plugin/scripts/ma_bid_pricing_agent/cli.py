@@ -11,7 +11,7 @@ from .cases import ROOT as PLUGIN_ROOT
 from .cases import load as load_case
 from .cases import run_case
 from .engine.ibnr import completion
-from .engine.scenario import apply_overrides, compare, to_markdown
+from .engine.scenario import apply_overrides, compare, locked, to_markdown
 from .pipeline import run, run_file
 
 DEV_ONLY = "'{}' is a developer command: run it from a clone of the repo after `pip install -e .`"
@@ -30,6 +30,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--set", dest="sets", action="append", default=[], metavar="NAME:PATH=VALUE",
                    help="e.g. 'trend+1%%:projection.trends.default.unit_cost=+0.01' (repeatable)")
     s.add_argument("--json", action="store_true", help="print JSON instead of a table")
+    s.add_argument("--locked", action="store_true",
+                   help="costs move after filing: bid and benefits stay, show the margin")
     c = sub.add_parser("case", help="run a use case end to end (and publish if a template is given)")
     c.add_argument("case", nargs="+")
     c.add_argument("-o", "--outdir", default="out")
@@ -136,7 +138,8 @@ def main(argv: list[str] | None = None) -> int:
         for spec in a.sets:
             name, _, override = spec.partition(":")
             scen.setdefault(name, []).append(override)
-        table = compare(json.loads(Path(a.input).read_text()), scen)
+        fn = locked if a.locked else compare
+        table = fn(json.loads(Path(a.input).read_text()), scen)
         sys.stdout.write((json.dumps(table, indent=2) if a.json else to_markdown(table)) + "\n")
         return 0
 

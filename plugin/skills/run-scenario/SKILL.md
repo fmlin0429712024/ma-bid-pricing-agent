@@ -10,6 +10,7 @@ description: Answer "what if" questions about the bid - higher trend, lower risk
    | Business question | Override |
    |---|---|
    | Medical costs grow faster | `projection.trends.default.unit_cost=+0.01` |
+   | (inpatient `a` and Part B drugs `j` have their own trends: "all medical costs" moves all three) | `projection.trends.a.unit_cost=+0.01`, `projection.trends.j.unit_cost=+0.01` |
    | Members use more services | `projection.trends.default.util=+0.01` |
    | Risk scores come in lower | `projection.risk_score=<new>` |
    | Accept a thinner margin | `targets.gain_loss_margin_pct=0.03` |
@@ -22,4 +23,7 @@ description: Answer "what if" questions about the bid - higher trend, lower risk
 3. **Explain the result as an actuary would.** With goal seek on, premium stays at the
    target, so shocks show up as changes in member cost sharing (benefit richness).
    Name the trade-off: margin vs. benefits vs. premium.
+   **A trend or cost question has two answers; give both.** *Known before filing*: the command
+   above re-prices and members pay through leaner benefits. *Happens after filing*: add `--locked`
+   to the same command; the bid and benefits stay and the margin takes the hit.
 4. Suggest the next scenario worth running, if one is obvious.

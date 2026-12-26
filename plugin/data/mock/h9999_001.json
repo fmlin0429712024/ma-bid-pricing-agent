@@ -188,50 +188,6 @@
     "member_cost_share_pct": 0.25,
     "rebates_pmpm": 38.0,
     "non_benefit_pmpm": 14.0,
-    "scripts": {
-      "retail_generic": {
-        "scripts_per_1000": 13779.32,
-        "allowed_per_script": 14.15
-      },
-      "retail_preferred_brand": {
-        "scripts_per_1000": 2201.23,
-        "allowed_per_script": 464.26
-      },
-      "retail_non_preferred_brand": {
-        "scripts_per_1000": 577.35,
-        "allowed_per_script": 525.28
-      },
-      "retail_specialty": {
-        "scripts_per_1000": 90.79,
-        "allowed_per_script": 6415.22
-      },
-      "mail_generic": {
-        "scripts_per_1000": 5766.67,
-        "allowed_per_script": 28.87
-      },
-      "mail_preferred_brand": {
-        "scripts_per_1000": 707.18,
-        "allowed_per_script": 1314.01
-      },
-      "mail_non_preferred_brand": {
-        "scripts_per_1000": 150.16,
-        "allowed_per_script": 1400.16
-      },
-      "mail_specialty": {
-        "scripts_per_1000": 10.26,
-        "allowed_per_script": 6380.81
-      }
-    },
-    "trends": {
-      "default": {
-        "util": 0.02,
-        "unit_cost": 0.04
-      },
-      "retail_specialty": {
-        "util": 0.06,
-        "unit_cost": 0.08
-      }
-    },
     "manual_rate": {},
     "drug_classes": {
       "hypertension": {

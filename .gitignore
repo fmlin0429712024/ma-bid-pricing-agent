@@ -12,3 +12,4 @@ build/
 # CMS reference files (public, kept local only)
 reference/
 out/
+ops/logs/

@@ -20,6 +20,16 @@ cases:
       ma_bid.worksheet_6_summary.total_ma_premium: {eq: 0.0, tol: 0.05}
       goal_seek.iterations: {max: 60}
 
+  - id: ma-10-trend-after-filing
+    segment: ma
+    story: Trend runs one point hot after the bid is filed. The margin takes the hit, not the members.
+    locked: true
+    given: *base
+    when: [projection.trends.default.unit_cost=+0.01, projection.trends.a.unit_cost=+0.01, projection.trends.j.unit_cost=+0.01]
+    then:
+      ma_margin_pct: {eq: 0.0331, tol: 0.0005}
+      combined_margin_pct: lower
+
   - id: ma-02-trend-shock
     segment: ma
     story: Medical cost trend runs one point hotter. Premium must stay $0.

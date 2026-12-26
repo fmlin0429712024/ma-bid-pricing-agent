@@ -13,5 +13,7 @@ You did not produce this bid. Check `out/bid_package.json` against
 - If bid > benchmark: no rebate; basic premium = bid - benchmark.
 - Trends, credibility and cost-sharing changes are explainable.
 
-Re-derive at least two figures independently with a short Python snippet.
+Every number you report comes from the package, the input file or a `mabid.py` run
+(`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/mabid.py price <input>` re-prices it). Do not write your own
+Python and do not estimate a dollar impact: if the engine cannot quantify it, say "not quantified".
 Report PASS/FAIL per check with one-line reasons.
