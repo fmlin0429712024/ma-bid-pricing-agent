@@ -11,6 +11,8 @@ import copy
 import json
 
 from ..pipeline import run
+from .ma_bid import price_ma
+from .partd_bid import price_partd
 
 #: Headline metrics a business leader cares about, as (label, path into the bid package).
 KPIS: list[tuple[str, tuple[str, ...]]] = [
@@ -65,6 +67,36 @@ def compare(inp: dict, scenarios: dict[str, list[str]]) -> dict:
     for name, overrides in scenarios.items():
         runs[name] = run(apply_overrides(inp, overrides))
     return {label: {n: _get(pkg, path) for n, pkg in runs.items()} for label, path in KPIS}
+
+
+def locked(inp: dict, scenarios: dict[str, list[str]]) -> dict:
+    """Costs move AFTER the bid is filed: revenue and benefits stay, only the margin moves."""
+    base = run(inp)
+    cs = base["ma_bid"]["worksheet_3_cost_sharing"]["member_cost_share_pct"]
+    ws4 = base["ma_bid"]["worksheet_4_revenue_requirement"]
+    pdb = base["part_d_bid"]
+    table: dict[str, dict] = {"Net medical PMPM": {}, "Member cost share %": {},
+                              "MA margin %": {}, "MA+PD margin %": {}}
+    for name, overrides in {"base": [], **scenarios}.items():
+        for spec in overrides:
+            if not spec.startswith(("projection.", "part_d.")):
+                raise ValueError(f"only cost assumptions can move after filing, got {spec!r}")
+        shocked = apply_overrides(inp, overrides)
+        ma = price_ma(shocked, cost_share_pct=cs)["worksheet_4_revenue_requirement"]
+        revenue = ws4["total_revenue_requirement_pmpm"]
+        margin = ws4["gain_loss_margin_pmpm"] - (ma["net_medical_pmpm"] - ws4["net_medical_pmpm"])
+        table["Net medical PMPM"][name] = ma["net_medical_pmpm"]
+        table["Member cost share %"][name] = cs
+        table["MA margin %"][name] = round(margin / revenue, 6)
+        if pdb:
+            pd_now = price_partd(shocked)
+            pd_margin = (pdb["standardized_bid_pmpm"] * pdb["gain_loss_margin_pct"]
+                         - (pd_now["plan_liability_pmpm"] - pdb["plan_liability_pmpm"]))
+            total = revenue + pdb["standardized_bid_pmpm"]
+            table["MA+PD margin %"][name] = round((margin + pd_margin) / total, 6)
+        else:
+            table["MA+PD margin %"][name] = None
+    return table
 
 
 def to_markdown(table: dict) -> str:

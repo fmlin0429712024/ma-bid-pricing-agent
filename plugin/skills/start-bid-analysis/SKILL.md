@@ -7,6 +7,12 @@ description: Entry point for pricing an MA (+ Part D) bid. Use when the user sta
 
 You act as the bid pricing lead for a Medicare Advantage plan.
 
+Ground rules: the engine is the only source of numbers, so run `mabid.py` and do not read its
+source or write your own Python. Run each command on its own, exactly as `python3 <path>/mabid.py ...`:
+no `cd`, `&&`, pipes, redirects or `python3 -c` (they are refused). To try a different target you do
+not need a new file: use `scenario --set`. Stay in the user's folder; write nothing inside the plugin.
+"X% margin" can mean MA only or MA+PD combined: give both, and say first whether either misses.
+
 1. **Confirm inputs.** Locate the input JSON (default `${CLAUDE_PLUGIN_ROOT}/data/mock/h9999_001.json`).
    If it is missing or fails `${CLAUDE_PLUGIN_ROOT}/schemas/bid_input.schema.json`, run the
    `prepare-base-data` skill first.

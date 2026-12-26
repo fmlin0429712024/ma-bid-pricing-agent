@@ -21,7 +21,7 @@ import yaml
 
 from ma_bid_pricing_agent import __version__
 from ma_bid_pricing_agent.cases import _get
-from ma_bid_pricing_agent.engine.scenario import apply_overrides
+from ma_bid_pricing_agent.engine.scenario import apply_overrides, locked
 from ma_bid_pricing_agent.pipeline import run
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,8 +52,15 @@ def _check(pkg: dict, base_pkg: dict, path: str, rule) -> tuple[bool, object]:
 def run_case(case: dict) -> dict:
     g = case["given"]
     inp = apply_overrides(json.loads((ROOT / g["input"]).read_text()), g.get("overrides", []))
-    base_pkg = run(inp)
-    pkg = run(apply_overrides(inp, case.get("when", [])))
+    if case.get("locked"):  # costs move after filing
+        table = locked(inp, {"when": case["when"]})
+        base_pkg = {"ma_margin_pct": table["MA margin %"]["base"],
+                    "combined_margin_pct": table["MA+PD margin %"]["base"]}
+        pkg = {"ma_margin_pct": table["MA margin %"]["when"],
+               "combined_margin_pct": table["MA+PD margin %"]["when"]}
+    else:
+        base_pkg = run(inp)
+        pkg = run(apply_overrides(inp, case.get("when", [])))
     checks = []
     for path, rule in case["then"].items():
         ok, val = _check(pkg, base_pkg, path, rule)

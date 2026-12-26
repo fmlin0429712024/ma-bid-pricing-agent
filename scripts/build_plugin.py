@@ -17,7 +17,7 @@ from ma_bid_pricing_agent import __version__
 ROOT = Path(__file__).parents[1]
 OUT = ROOT / "dist" / "ma-bid-pricing"
 shutil.rmtree(OUT, ignore_errors=True)
-shutil.copytree(ROOT / "plugin", OUT, ignore=shutil.ignore_patterns("__pycache__"))
+shutil.copytree(ROOT / "plugin", OUT, ignore=shutil.ignore_patterns("__pycache__", "out"))
 manifest = OUT / ".claude-plugin" / "plugin.json"
 meta = json.loads(manifest.read_text())
 meta["version"] = __version__

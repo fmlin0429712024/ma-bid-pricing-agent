@@ -12,6 +12,8 @@ def price_partd(inp: dict) -> dict:
     years = inp["projection"]["years"]
     z = credibility(pd["member_months"], **inp.get("credibility", {}))
     class_detail = None
+    if "drug_classes" in pd and "scripts" in pd:
+        raise ValueError("part_d has both 'drug_classes' and 'scripts': keep one source of drug cost")
     if "drug_classes" in pd:
         # Classes carry their own trends; roll up already-projected script types.
         projected, class_detail = roll_up(pd["drug_classes"], years)

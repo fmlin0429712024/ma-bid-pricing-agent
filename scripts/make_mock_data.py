@@ -98,6 +98,8 @@ DRUG_CLASSES = {
                         "util_trend": 0.02, "unit_cost_trend": 0.05, "mix": mix(NPB, 0.8)},
 }
 doc["part_d"]["drug_classes"] = DRUG_CLASSES
+# One source of drug cost. (Deleted after the fact so the random sequence below does not move.)
+del doc["part_d"]["scripts"], doc["part_d"]["trends"]
 
 # Paid-claims triangle: 24 incurred months (2024-01..2025-12), paid through 2026-03.
 PATTERN = [0.34, 0.69, 0.84, 0.915, 0.955, 0.975, 0.986, 0.992, 0.996, 0.998, 0.999, 1.0]
