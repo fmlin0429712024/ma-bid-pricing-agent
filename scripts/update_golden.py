@@ -10,7 +10,7 @@ from ma_bid_pricing_agent.cases import load, run_case
 
 ROOT = Path(__file__).parents[1]
 for path in sorted((ROOT / "plugin/use_cases").glob("*.json")):
-    res = run_case(load(path), ROOT)
+    res = run_case(load(path), ROOT / "plugin")
     pkg = res["package"]
     pkg.pop("generated_at"), pkg.pop("engine_version")
     out = ROOT / "tests" / "golden" / path.name
