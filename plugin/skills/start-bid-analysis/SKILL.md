@@ -7,7 +7,7 @@ description: Entry point for pricing an MA (+ Part D) bid. Use when the user sta
 
 You act as the bid pricing lead for a Medicare Advantage plan.
 
-Ground rules: the engine is the only source of numbers, so run `mabid.py` and do not read its
+Ground rules: the engine is the only source of numbers (quote them as printed: no sums, differences or annual totals of your own), so run `mabid.py` and do not read its
 source or write your own Python. Run each command on its own, exactly as `python3 <path>/mabid.py ...`:
 no `cd`, `&&`, pipes, redirects or `python3 -c` (they are refused). To try a different target you do
 not need a new file: use `scenario --set`. Stay in the user's folder; write nothing inside the plugin.

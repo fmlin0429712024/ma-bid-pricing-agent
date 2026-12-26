@@ -39,7 +39,10 @@ def run(inp: dict) -> dict:
         pd_m = pd_rev * partd["gain_loss_margin_pct"]
         combined = {"revenue_pmpm": round(ma_rev + pd_rev, 4),
                     "margin_pmpm": round(ma_m + pd_m, 4),
-                    "margin_pct": round((ma_m + pd_m) / (ma_rev + pd_rev), 6)}
+                    "margin_pct": round((ma_m + pd_m) / (ma_rev + pd_rev), 6),
+                    # So nobody has to work out the gap by hand (0 when the MA target is met).
+                    "shortfall_vs_ma_target_pmpm": round(max(0.0, inp["targets"]["gain_loss_margin_pct"]
+                                                             * (ma_rev + pd_rev) - ma_m - pd_m), 2)}
     return {
         "schema_version": "0.1.0",
         "engine_version": __version__,
