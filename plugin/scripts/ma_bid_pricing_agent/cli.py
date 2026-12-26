@@ -90,9 +90,9 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write(json.dumps(simulate(), indent=2) + "\n")
         return 0
     if a.cmd == "decide":
-        for d in suggest(evaluate(), simulate()):
+        for d in suggest(evaluate()):
             v = "n/a" if d["value"] is None else f"{d['value']:.0%}"
-            sys.stdout.write(f"{d['id']:10} {v:>5}  pass {d['pass']:.0%} / kill {d['kill']:.0%}"
+            sys.stdout.write(f"{d['id']:15} {v:>5}  pass {d['pass']:.0%} / kill {d['kill']:.0%}"
                              f"  -> {d['suggestion']}\n")
         sys.stdout.write("Suggestions only. Write the decision in docs/decisions.md.\n")
         return 0

@@ -1,0 +1,32 @@
+# The hypotheses this product rests on, written before the result. `mabid decide` reads this file.
+# Higher is better for every metric: at or above pass -> continue, at or below kill -> stop, in between -> pivot.
+# Judge a version on at least 3 runs. Each hypothesis also has a GitHub issue (label `hypothesis`).
+hypotheses:
+  - id: H1-engine
+    issue: 12
+    statement: The engine's bids match the official CMS Bid Pricing Tools closely enough to rely on.
+    metric: code-graded pass rate, lowest segment (MA, Part D), held-out cases included
+    pass: 0.90
+    kill: 0.70
+    status: "continue: 13 of 13 on 0.5.0, and both CMS workbooks reproduce the engine"
+  - id: H1-conversation
+    issue: 12
+    statement: A reviewer can tell a sound pricing conversation from a flawed one, so we can trust its marks.
+    metric: "caught: share of planted faults found, on the locked pile of the transcript exam"
+    pass: 0.90
+    kill: 0.70
+    status: "no evidence yet: the transcript exam is not built"
+  - id: H2-value
+    issue: 13
+    statement: A business leader with no actuarial background turns a goal into a passing bid in one short session.
+    metric: share of persona conversations with the real plugin that pass their card's checklist
+    pass: 0.80
+    kill: 0.50
+    status: "no evidence yet: one hand-played conversation, and it failed one should item"
+  - id: H3-adopt
+    issue: 14
+    statement: Someone who tries it comes back for a second session.
+    metric: share of real users with 2+ sessions
+    pass: 0.50
+    kill: 0.20
+    status: "unvalidated: no real users"

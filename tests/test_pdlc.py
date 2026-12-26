@@ -38,7 +38,8 @@ def test_decide_suggestions():
     assert _verdict(0.8, {"pass": 0.9, "kill": 0.7}) == "pivot"
     assert _verdict(0.5, {"pass": 0.9, "kill": 0.7}) == "kill"
     out = {d["id"]: d["suggestion"] for d in suggest(evaluate(), None)}
-    assert out["H1-trust"] == "continue" and out["H3-adopt"].startswith("no data")
+    assert out["H1-engine"] == "continue"
+    assert all(out[h].startswith("no data") for h in ("H1-conversation", "H2-value", "H3-adopt"))
 
 
 def test_every_persona_ask_is_a_real_case():

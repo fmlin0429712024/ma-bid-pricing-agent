@@ -9,7 +9,7 @@ deterministic Python engine.
   approach kept small. Fewer switches is better; every manual trigger is in `docs/switches.md`.
 - **One issue = one PR. The human merges; AI never merges or releases.** Claude writes issues,
   branches, PRs and docs; Forest acts at the gates (`ready`, merge, publish a release).
-- **PDLC first.** Every change serves a hypothesis issue. The loop is in `docs/pdlc.md`:
+- **PDLC first.** Every change serves a hypothesis issue. The loop is in `docs/README.md`, the PRD in `docs/1-inception/prd.md`:
   hypothesis -> build (PR + scoreboard) -> release (plugin) -> users -> scoreboard -> decide.
 - **The scoreboard is the gate.** A change to a skill, agent or engine must keep
   `mabid eval --gate` green. Add or update eval cases with every feature. Don't peek at
