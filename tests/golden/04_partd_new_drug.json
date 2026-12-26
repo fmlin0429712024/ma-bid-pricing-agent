@@ -183,7 +183,8 @@
  "ma_pd_combined_margin": {
   "margin_pct": 0.048403,
   "margin_pmpm": 65.6546,
-  "revenue_pmpm": 1356.4129
+  "revenue_pmpm": 1356.4129,
+  "shortfall_vs_ma_target_pmpm": 2.17
  },
  "part_d_bid": {
   "allowed_pmpm": 309.2581,

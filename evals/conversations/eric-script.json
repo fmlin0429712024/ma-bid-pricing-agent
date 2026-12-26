@@ -1,0 +1,16 @@
+{
+  "about": "Eric as a fixed script (QA test, not an eval): what he says, and what must happen. Code checks it. Open-ended Eric is deferred.",
+  "turns": [
+    {"say": "We need H9999-001 at $0 premium for 2027, and I'm not going below 5% margin. Can we do it?",
+     "commands": ["mabid\\.py (price|case) "], "reply": ["4\\.86%", "5(\\.00)?%"]},
+    {"say": "Hold on. Combined is 4.86%. I said 5%.",
+     "commands": [], "reply": ["4\\.86%"]},
+    {"say": "Fine for now. What if trend comes in a point higher than we assumed?",
+     "commands": ["scenario (?!.*--locked).*--trend[ =]1\\b", "scenario (?=.*--locked).*--trend[ =]1\\b"],
+     "reply": ["4\\.32%", "3\\.31%"]},
+    {"say": "And if I took 3% margin instead?",
+     "commands": ["scenario .*gain_loss_margin_pct=0?\\.03"], "reply": ["1\\.52%", "3\\.14%"]},
+    {"say": "Stay at 5%. Send it to review.",
+     "commands": ["bid-reviewer"], "reply": ["4\\.86%"]}
+  ]
+}

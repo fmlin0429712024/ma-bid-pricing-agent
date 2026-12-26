@@ -30,6 +30,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--set", dest="sets", action="append", default=[], metavar="NAME:PATH=VALUE",
                    help="e.g. 'trend+1%%:projection.trends.default.unit_cost=+0.01' (repeatable)")
     s.add_argument("--json", action="store_true", help="print JSON instead of a table")
+    s.add_argument("--trend", type=float, metavar="POINTS",
+                   help="medical trend N points higher: unit cost, every category that has its own trend")
     s.add_argument("--locked", action="store_true",
                    help="costs move after filing: bid and benefits stay, show the margin")
     c = sub.add_parser("case", help="run a use case end to end (and publish if a template is given)")
@@ -138,8 +140,12 @@ def main(argv: list[str] | None = None) -> int:
         for spec in a.sets:
             name, _, override = spec.partition(":")
             scen.setdefault(name, []).append(override)
+        inp = json.loads(Path(a.input).read_text())
+        if a.trend is not None:  # one definition of "trend is N points higher", kept in code
+            scen[f"trend{a.trend:+g}pt"] = [f"projection.trends.{k}.unit_cost={a.trend / 100:+}"
+                                            for k in inp["projection"]["trends"]]
         fn = locked if a.locked else compare
-        table = fn(json.loads(Path(a.input).read_text()), scen)
+        table = fn(inp, scen)
         sys.stdout.write((json.dumps(table, indent=2) if a.json else to_markdown(table)) + "\n")
         return 0
 

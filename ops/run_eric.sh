@@ -5,14 +5,10 @@ REPO=$PWD
 # Model for the whole run, sub-agents included. Override: MODEL=claude-sonnet-5-6 bash ops/run_eric.sh
 MODEL=${MODEL:-claude-haiku-5-5}
 export CLAUDE_CODE_SUBAGENT_MODEL=$MODEL
-OUT=$REPO/ops/logs/$MODEL-$(date +%m%d-%H%M)
-mkdir -p "$OUT"
 # Run from an empty folder so the plugin cannot see this repo's CLAUDE.md, docs or tests.
-cd "$(mktemp -d)" || exit 1
-echo "model: $MODEL"
-S=$(uuidgen | tr 'A-Z' 'a-z')
-echo "session: $S" | tee "$OUT/session.txt"
-n=0
+RUNS=${RUNS:-1}
+echo "model: $MODEL, runs: $RUNS"
+
 turn() {
   n=$((n+1))
   local flag=--resume
@@ -30,9 +26,20 @@ for line in open(sys.argv[1]):
     except ValueError: continue
     if d.get("type") == "result": print(d.get("result") or d)' "$log"
 }
-turn "We need H9999-001 at \$0 premium for 2027, and I'm not going below 5% margin. Can we do it?"
-turn "Hold on. Combined is 4.86%. I said 5%."
-turn "Fine for now. What if trend comes in a point higher than we assumed?"
-turn "And if I took 3% margin instead?"
-turn "Stay at 5%. Send it to review."
-echo; echo "done. logs in $OUT"
+
+OUTS=()
+for run in $(seq "$RUNS"); do
+  OUT=$REPO/ops/logs/$MODEL-$(date +%m%d-%H%M%S)-$run
+  mkdir -p "$OUT"; OUTS+=("$OUT")
+  cd "$(mktemp -d)" || exit 1
+  S=$(uuidgen | tr 'A-Z' 'a-z')
+  echo "session: $S" | tee "$OUT/session.txt"
+  n=0
+  # Eric's lines live in the answer table; read them on fd 3 so claude does not swallow them.
+  while IFS= read -r line <&3; do
+    turn "$line" </dev/null
+  done 3< <(python3 -c 'import json,sys
+for t in json.load(open(sys.argv[1]))["turns"]: print(t["say"])' "$REPO/evals/conversations/eric-script.json")
+done
+echo; echo "=== code check"
+python3 "$REPO/ops/check_eric.py" "${OUTS[@]}"
