@@ -16,7 +16,7 @@ one person with Claude Code skills, sub-agents and a small deterministic engine.
 ## The PDLC loop
 This repo shows a **product** development life cycle on a small agentic product: how an idea
 is tested and decided with evidence, in a loop that repeats. SDLC (PRs, CI) is the light engine
-inside it. Full picture: [`docs/pdlc.md`](docs/pdlc.md).
+inside it. Full picture: [`docs/README.md`](docs/README.md).
 
 ```mermaid
 flowchart LR
@@ -28,8 +28,8 @@ flowchart LR
 
 | Step | Open this |
 |---|---|
-| Idea | [`docs/idea.md`](docs/idea.md) |
-| Hypotheses | GitHub issues labelled `hypothesis` · [`evals/hypotheses.yaml`](evals/hypotheses.yaml) |
+| PRD | [`docs/1-inception/prd.md`](docs/1-inception/prd.md) |
+| Hypotheses | GitHub issues labelled `hypothesis` · [`docs/1-inception/hypotheses.yaml`](docs/1-inception/hypotheses.yaml) |
 | Scoreboard | [`evals/scoreboard.md`](evals/scoreboard.md) · cases in [`evals/cases.yaml`](evals/cases.yaml) (Given / When / Then) |
 | Users | [`ops/personas.yaml`](ops/personas.yaml) (**simulated** for now) · run log [`ops/runs.jsonl`](ops/runs.jsonl) |
 | Decisions | [`docs/decisions.md`](docs/decisions.md) |
@@ -116,7 +116,7 @@ claims already incurred in the base year but not yet paid (IBNR) are added back 
 | `plugin/scripts/ma_bid_pricing_agent/publish.py` | Writes the bid into the CMS MA and PD BPT `.xlsm` (`xlsx_patch.py` keeps the file intact) |
 | `plugin/schemas/` | Input and bid-package JSON contracts; BPT cell map |
 | `plugin/data/mock/` | Synthetic plan H9999-001 |
-| `docs/architecture.md` | Pipeline ↔ CMS worksheet map, roadmap |
+| `docs/2-build/architecture.md` | Pipeline ↔ CMS worksheet map, roadmap |
 
 ## Where this can grow
 This repo deliberately builds only the **actuarial skeleton**. Each extension below plugs into

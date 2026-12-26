@@ -17,9 +17,10 @@ import yaml
 
 from ma_bid_pricing_agent import __version__
 
-from .evals import EVALS, ROOT, load_cases, run_case
+from .evals import ROOT, load_cases, run_case
 
 OPS_LOG = ROOT / "ops" / "runs.jsonl"
+HYPOTHESES = ROOT / "docs" / "1-inception" / "hypotheses.yaml"
 
 
 def simulate(log: Path = OPS_LOG) -> dict:
@@ -53,11 +54,13 @@ def _verdict(value: float | None, h: dict) -> str:
     return "pivot"
 
 
-def suggest(eval_report: dict, sim: dict | None) -> list[dict]:
-    hyps = yaml.safe_load((EVALS / "hypotheses.yaml").read_text())["hypotheses"]
+def suggest(eval_report: dict, sim: dict | None = None) -> list[dict]:
+    hyps = yaml.safe_load(HYPOTHESES.read_text())["hypotheses"]
     segs = eval_report["score"]["by_segment"].values()
     trust = min([s["rate"] for s in segs] + [eval_report["score"]["held_out"]["rate"] or 0])
-    values = {"H1-trust": trust, "H2-value": sim["rate"] if sim else None, "H3-adopt": None}
+    # Only H1-engine has a measure in code. `simulate` replays engine cases under persona names with no AI,
+    # so it is plumbing for later persona runs, never evidence of value.
+    values = {"H1-engine": trust}
     return [{"id": h["id"], "metric": h["metric"], "value": values.get(h["id"]),
              "pass": h["pass"], "kill": h["kill"], "suggestion": _verdict(values.get(h["id"]), h)}
             for h in hyps]
