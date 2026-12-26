@@ -28,7 +28,8 @@ not need a new file: use `scenario --set`. Stay in the user's folder; write noth
    reproducible. Ad-hoc: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/mabid.py price <input> -o out/bid_package.json`.
 5. **Hand to `bid-reviewer`** for an independent check against CMS rules
    (margin, benchmark/rebate logic, reasonableness of trends and credibility).
-6. **What-ifs** go to the `run-scenario` skill.
+6. **What-ifs** go to the `run-scenario` skill. Pass on the leader's own words; do not decide the
+   assumption changes before reading that skill.
 7. **Publish** once the leader signs off. The user supplies the CMS BPT templates (download from cms.gov):
    `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/mabid.py case <use case> --template <BPT2027MA.xlsm> --pd-template <BPT2027PD.xlsm>`.
    This step needs `pip install openpyxl`; pricing itself does not.
