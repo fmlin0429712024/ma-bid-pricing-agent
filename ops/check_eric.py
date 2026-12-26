@@ -22,7 +22,8 @@ def read_turn(path: Path) -> tuple[str, str, str]:
         if event.get("type") == "result":
             replies.append(event.get("result") or "")
             continue
-        content = event.get("message", {}).get("content")
+        message = event.get("message")
+        content = message.get("content") if isinstance(message, dict) else None
         for block in content if isinstance(content, list) else []:
             if block.get("type") == "tool_use":
                 calls.append(json.dumps(block["input"]).replace('\\"', ""))
