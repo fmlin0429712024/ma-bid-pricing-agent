@@ -25,11 +25,11 @@ pkg = json.loads((xlsm.parent / "bid_package.json").read_text())
 is_pd = "PD" in xlsm.stem.split("_")[-1]
 
 if is_pd:
-    cmap = json.loads((ROOT / "schemas/bpt_pd_2027_cell_map.json").read_text())["unit_cost"]
+    cmap = json.loads((ROOT / "plugin/schemas/bpt_pd_2027_cell_map.json").read_text())["unit_cost"]
     sheet, col, rows = cmap["sheet"], "P", cmap["rows"]
     engine = {k: v["allowed_pmpm"] for k, v in pkg["part_d_bid"]["script_types"].items()}
 else:
-    cmap = json.loads((ROOT / "schemas/bpt_ma_2027_cell_map.json").read_text())["ws2_allowed"]
+    cmap = json.loads((ROOT / "plugin/schemas/bpt_ma_2027_cell_map.json").read_text())["ws2_allowed"]
     sheet, col, rows = cmap["sheet"], "H", cmap["category_rows"]
     cats = pkg["ma_bid"]["worksheet_1_2_allowed"]["categories"]
     engine = {k: v["experience_pmpm"] for k, v in cats.items()}

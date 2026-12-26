@@ -19,10 +19,10 @@ from pathlib import Path
 
 import yaml
 
-from . import __version__
-from .cases import _get
-from .engine.scenario import apply_overrides
-from .pipeline import run
+from ma_bid_pricing_agent import __version__
+from ma_bid_pricing_agent.cases import _get
+from ma_bid_pricing_agent.engine.scenario import apply_overrides
+from ma_bid_pricing_agent.pipeline import run
 
 ROOT = Path(__file__).resolve().parents[2]
 EVALS = ROOT / "evals"

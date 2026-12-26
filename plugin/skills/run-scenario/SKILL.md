@@ -17,7 +17,7 @@ description: Answer "what if" questions about the bid - higher trend, lower risk
    | CMS benchmark changes | `benchmark.standardized_pmpm=+15` |
    | Star rating changes | `benchmark.star_rating=4.5` |
 2. **Run the engine**, never estimate:
-   `mabid scenario data/mock/h9999_001.json --set "<name>:<path>=<value>" ...`
+   `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/mabid.py scenario ${CLAUDE_PLUGIN_ROOT}/data/mock/h9999_001.json --set "<name>:<path>=<value>" ...`
    (Several `--set` with the same name combine into one scenario.)
 3. **Explain the result as an actuary would.** With goal seek on, premium stays at the
    target, so shocks show up as changes in member cost sharing (benefit richness).

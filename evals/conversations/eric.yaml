@@ -12,7 +12,7 @@
 id: eric-il-zero-premium
 card:
   who: Eric, VP Medicare Advantage for an Illinois region. Experienced; reads results, not worksheets.
-  plan: H9999-001 (data/mock/h9999_001.json, synthetic)
+  plan: H9999-001 (plugin/data/mock/h9999_001.json, synthetic)
   opening_goal: 5% margin and a $0 member premium for contract year 2027.
   kpis: [5% gain/loss margin, $0 premium]
   also_worries:

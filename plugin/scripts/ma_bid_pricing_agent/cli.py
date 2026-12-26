@@ -7,14 +7,14 @@ import json
 import sys
 from pathlib import Path
 
+from .cases import ROOT as PLUGIN_ROOT
 from .cases import load as load_case
 from .cases import run_case
 from .engine.ibnr import completion
 from .engine.scenario import apply_overrides, compare, to_markdown
-from .evals import EVALS, evaluate, gate, scoreboard_markdown
-from .pdlc import simulate, suggest
 from .pipeline import run, run_file
-from .publish import publish, publish_pd
+
+DEV_ONLY = "'{}' is a developer command: run it from a clone of the repo after `pip install -e .`"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -47,6 +47,22 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("simulate", help="run the simulated users; append to ops/runs.jsonl")
     sub.add_parser("decide", help="check hypotheses against the scoreboard; suggest continue/pivot/kill")
     a = ap.parse_args(argv)
+
+    if a.cmd in ("eval", "simulate", "decide"):
+        try:  # the scoreboard and simulated users live in the repo, never in the plugin
+            from mabid_dev.evals import EVALS, evaluate, gate, scoreboard_markdown
+            from mabid_dev.pdlc import simulate, suggest
+        except ImportError:
+            sys.stderr.write(DEV_ONLY.format(a.cmd) + "\n")
+            return 2
+    if a.cmd in ("case", "publish"):
+        needs_excel = a.cmd == "publish" or a.template or a.pd_template
+        if needs_excel:
+            try:  # Excel output is optional: pricing itself needs only the standard library
+                from .publish import publish, publish_pd
+            except ImportError:
+                sys.stderr.write("Publishing into the CMS BPT needs openpyxl: pip install openpyxl\n")
+                return 2
 
     if a.cmd == "eval":
         rep = evaluate(include_held_out=not a.no_held_out)
@@ -94,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
             for ch in res["checks"]:
                 sys.stdout.write(f"   {'ok ' if ch['passed'] else 'BAD'} {ch['check']} = {ch['value']}\n")
             if res["passed"] and (a.template or a.pd_template):
-                inp = apply_overrides(json.loads(Path(case["input"]).read_text()),
+                inp = apply_overrides(json.loads((PLUGIN_ROOT / case["input"]).read_text()),
                                       case.get("overrides", []))
                 targets = [(a.template, publish), (a.pd_template, publish_pd)]
                 for tpl, fn in targets:

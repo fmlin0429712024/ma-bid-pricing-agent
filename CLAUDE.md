@@ -17,7 +17,9 @@ deterministic Python engine.
 - **Name the pattern.** Cite the CCAR-F task statement or agent pattern behind a design choice.
 
 ## Where things live
-- `plugin/` = the product (bid skills and agents). Shipped exactly as is. Test with `claude --plugin-dir ./plugin`.
+- `plugin/` = the product: skills, agents, and the engine they call (`plugin/scripts/`), with its data and use cases.
+  Shipped exactly as is and runs on its own. Test with `claude --plugin-dir ./plugin`.
+- `src/mabid_dev/` = the scoreboard and simulated users (`mabid eval / simulate / decide`). Never shipped.
 - `.claude/` = the platform (skills for working on this repo, e.g. `pr-review`). Never shipped.
 - `.github/` = when things run (CI, AI review, release). Workflows decide *when*, skills decide *how*.
 - `evals/`, `ops/` = test cases and personas. Never shipped.
@@ -36,7 +38,7 @@ text in workflows or scripts. A platform skill arrives together with the workflo
 - **Never let a library re-save a CMS template.** Write cells with `xlsx_patch.write_cells`
   so macros and validations survive.
 - **Excel is an output format, not the workspace.** Pipeline: use case -> input JSON ->
-  `schemas/bid_package.schema.json` -> `mabid publish` into the BPT .xlsm (input cells only).
+  `plugin/schemas/bid_package.schema.json` -> `mabid publish` into the BPT .xlsm (input cells only).
 - **Golden results are the contract.** A changed number in `tests/golden/` is a changed bid;
   call it out in the PR.
 
@@ -45,10 +47,10 @@ text in workflows or scripts. A platform skill arrives together with the workflo
 - `mabid simulate` (simulated users -> `ops/runs.jsonl`) · `mabid decide` (continue / pivot / kill suggestions)
 - `python scripts/build_plugin.py` (plugin zip in `dist/`)
 - `pip install -e ".[dev]"` then `ruff check . && pytest`
-- `mabid price data/mock/h9999_001.json -o out/bid_package.json`
-- `mabid ibnr data/mock/h9999_001_claims_triangle.json`
-- `mabid scenario data/mock/h9999_001.json --set "name:path=+value"`
-- `mabid case use_cases/*.json --template reference/cms/BPT2027MA.xlsm --pd-template reference/cms/BPT2027PD.xlsm` (end to end)
+- `mabid price plugin/data/mock/h9999_001.json -o out/bid_package.json`
+- `mabid ibnr plugin/data/mock/h9999_001_claims_triangle.json`
+- `mabid scenario plugin/data/mock/h9999_001.json --set "name:path=+value"`
+- `mabid case plugin/use_cases/*.json --template reference/cms/BPT2027MA.xlsm --pd-template reference/cms/BPT2027PD.xlsm` (end to end)
 - After an intended change to numbers: `python scripts/update_golden.py`, review the diff
 - Check the BPT reproduces the engine (LibreOffice): `python scripts/reconcile_bpt.py <published.xlsm>`
 - Regenerate mock data: `python scripts/make_mock_data.py`

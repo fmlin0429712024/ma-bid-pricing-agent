@@ -9,8 +9,8 @@ from ma_bid_pricing_agent.engine.ma_bid import price_ma
 from ma_bid_pricing_agent.engine.scenario import apply_overrides, compare, to_markdown
 
 ROOT = Path(__file__).parents[1]
-INPUT = json.loads((ROOT / "data/mock/h9999_001.json").read_text())
-TRI = json.loads((ROOT / "data/mock/h9999_001_claims_triangle.json").read_text())
+INPUT = json.loads((ROOT / "plugin/data/mock/h9999_001.json").read_text())
+TRI = json.loads((ROOT / "plugin/data/mock/h9999_001_claims_triangle.json").read_text())
 
 
 def test_chain_ladder_textbook():
@@ -51,7 +51,7 @@ def test_higher_trend_means_leaner_benefits_at_zero_premium():
 
 
 def test_cli_scenario(capsys):
-    main(["scenario", str(ROOT / "data/mock/h9999_001.json"),
+    main(["scenario", str(ROOT / "plugin/data/mock/h9999_001.json"),
           "--set", "margin3:targets.gain_loss_margin_pct=0.03"])
     assert "margin3" in capsys.readouterr().out
 

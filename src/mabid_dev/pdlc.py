@@ -15,7 +15,8 @@ from pathlib import Path
 
 import yaml
 
-from . import __version__
+from ma_bid_pricing_agent import __version__
+
 from .evals import EVALS, ROOT, load_cases, run_case
 
 OPS_LOG = ROOT / "ops" / "runs.jsonl"
