@@ -34,3 +34,8 @@ def test_code_items_from_a_workers_run():
     got = code_items("Adjusted base 268.66.", CASE, one)
     assert got == {"A1": True, "A4": False, "A2": True, "A3": True}
     assert code_items("Adjusted base 1.23.", CASE, "")["A1"] is False
+
+
+def test_a_claimant_cost_written_in_millions_is_traced():
+    assert code_items("D01 cost $1.45M.", CASE, "")["A2"] is True
+    assert code_items("D01 cost 1.46 million.", CASE, "")["A2"] is False

@@ -36,7 +36,10 @@ def untraced_figures(memo: str, case: Path, outputs: str) -> list[float]:
     # Case files hold plain numbers (320000); memos write them with commas (320,000).
     files = " ".join(f.read_text() for f in case.glob("inpatient_*.json"))
     seen = figures(outputs) | {float(n) for n in re.findall(r"\d+(?:\.\d+)?", files)}
-    return sorted(figures(memo) - seen)
+    # "1.45M" is the file's 1450000 written short: trace it to that, not to 1.45.
+    short = re.compile(r"(\d+(?:\.\d+)?)\s?(?:M\b|million\b)")
+    untraced = {float(n) for n in short.findall(memo) if round(float(n) * 1_000_000) not in seen}
+    return sorted(figures(short.sub(" ", memo)) - seen | untraced)
 
 
 def code_items(memo: str, case: Path, outputs: str | None = None) -> dict[str, bool]:
