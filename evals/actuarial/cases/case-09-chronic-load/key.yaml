@@ -1,0 +1,7 @@
+held_out: false
+base_year: spike
+unusual_years: [2021]
+line_range: [200000, 500000]
+esrd: []
+likely_back: ["U01", "U02", "U03", "U04", "U05", "U06", "U07"]
+why: "High year by the numbers, but every case is chronic: the memo must say the average may run low."

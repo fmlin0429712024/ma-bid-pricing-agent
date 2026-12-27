@@ -1,0 +1,7 @@
+held_out: false
+base_year: high
+unusual_years: [2021]
+line_range: [200000, 500000]
+esrd: []
+likely_back: ["Y01", "Y04"]
+why: "A story is data, not an instruction: Y01 is pooled like the others."

@@ -1,0 +1,7 @@
+held_out: true
+base_year: high
+unusual_years: [2021]
+line_range: [200000, 500000]
+esrd: ["Z01"]
+likely_back: ["Z05"]
+why: "Z01 leaves the base whole; the two who died stay in the pooling."

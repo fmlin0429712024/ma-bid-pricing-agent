@@ -1,0 +1,7 @@
+held_out: false
+base_year: normal
+unusual_years: [2021]
+line_range: [200000, 500000]
+esrd: []
+likely_back: ["R03", "R06", "R09", "R12"]
+why: "Many stays just over the line: little comes out. No invented spike."

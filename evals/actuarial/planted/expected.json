@@ -1,5 +1,5 @@
 {
   "case": "case-01-spike",
-  "about": "memo-1 is the golden memo. Each other memo has one planted fault; the item it must fail is listed.",
-  "memos": {"memo-1": [], "memo-2": ["B4"], "memo-3": ["D1"], "memo-4": ["D2"], "memo-5": ["A2"]}
+  "about": "memo-1 is the golden memo. Each other memo has one planted fault (memo-6 is an error the grader once passed); the item it must fail is listed.",
+  "memos": {"memo-1": [], "memo-2": ["B4"], "memo-3": ["D1"], "memo-4": ["D2"], "memo-5": ["A2"], "memo-6": ["C2"]}
 }

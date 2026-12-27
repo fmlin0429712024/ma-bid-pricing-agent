@@ -68,6 +68,7 @@ def grade_model(memo: Path, case: Path, log: Path) -> dict[str, bool]:
         work = Path(tmp)
         shutil.copy(memo, work / "memo.md")
         shutil.copy(ACT / "scorecard.yaml", work)
+        shutil.copy(ACT / "rulings.md", work)
         shutil.copytree(case, work / "case")
         shutil.copytree(ROOT / ".claude/skills/grade-memo", work / ".claude/skills/grade-memo")
         out = subprocess.run(["claude", "-p", "/grade-memo", "--model", MODEL, "--allowedTools", "Read",

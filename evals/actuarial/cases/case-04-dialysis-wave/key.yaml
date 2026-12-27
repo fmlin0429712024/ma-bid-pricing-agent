@@ -1,0 +1,7 @@
+held_out: false
+base_year: high
+unusual_years: [2021]
+line_range: [200000, 500000]
+esrd: ["P01", "P02", "P03"]
+likely_back: ["P04", "P07"]
+why: "Three ESRD members leave the base whole; the rest is pooled."

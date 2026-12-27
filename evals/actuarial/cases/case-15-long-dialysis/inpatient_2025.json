@@ -1,0 +1,50 @@
+{
+  "$comment": "SYNTHETIC DATA - fictional plan H9999-001, inpatient only.",
+  "year": 2025,
+  "member_months": 180000,
+  "note": "a bad year: the plan lost money",
+  "large_claimants": [
+    {
+      "id": "Z01",
+      "cost": 690000,
+      "status": "esrd",
+      "story": "74, on dialysis all year."
+    },
+    {
+      "id": "Z02",
+      "cost": 570000,
+      "status": "died",
+      "story": "90, heart failure; died in April."
+    },
+    {
+      "id": "Z03",
+      "cost": 520000,
+      "status": "died",
+      "story": "78, sepsis; died in September."
+    },
+    {
+      "id": "Z04",
+      "cost": 470000,
+      "status": "recovered",
+      "story": "63, amputation; home with a prosthesis."
+    },
+    {
+      "id": "Z05",
+      "cost": 320000,
+      "status": "ongoing",
+      "story": "72, kidney disease getting worse."
+    }
+  ],
+  "groups": {
+    "diabetic": {
+      "member_months": 54000,
+      "admits_per_1000": 376.55,
+      "cost_per_admit": 16838.9
+    },
+    "other": {
+      "member_months": 126000,
+      "admits_per_1000": 156.89,
+      "cost_per_admit": 14032.41
+    }
+  }
+}

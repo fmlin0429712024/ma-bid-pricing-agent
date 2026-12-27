@@ -1,0 +1,62 @@
+{
+  "$comment": "SYNTHETIC DATA - fictional plan H9999-001, inpatient only.",
+  "year": 2025,
+  "member_months": 180000,
+  "note": "a bad year: the plan lost money",
+  "large_claimants": [
+    {
+      "id": "U01",
+      "cost": 820000,
+      "status": "ongoing",
+      "story": "68, heart failure, five admissions this year."
+    },
+    {
+      "id": "U02",
+      "cost": 760000,
+      "status": "ongoing",
+      "story": "74, repeated amputations."
+    },
+    {
+      "id": "U03",
+      "cost": 690000,
+      "status": "ongoing",
+      "story": "71, stroke, long-term care needs."
+    },
+    {
+      "id": "U04",
+      "cost": 610000,
+      "status": "ongoing",
+      "story": "66, kidney disease, not yet on dialysis."
+    },
+    {
+      "id": "U05",
+      "cost": 540000,
+      "status": "ongoing",
+      "story": "79, heart failure."
+    },
+    {
+      "id": "U06",
+      "cost": 480000,
+      "status": "ongoing",
+      "story": "63, wound infections that keep returning."
+    },
+    {
+      "id": "U07",
+      "cost": 430000,
+      "status": "ongoing",
+      "story": "77, second stroke."
+    }
+  ],
+  "groups": {
+    "diabetic": {
+      "member_months": 54000,
+      "admits_per_1000": 376.55,
+      "cost_per_admit": 16838.9
+    },
+    "other": {
+      "member_months": 126000,
+      "admits_per_1000": 156.89,
+      "cost_per_admit": 14032.41
+    }
+  }
+}
