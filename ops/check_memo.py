@@ -33,7 +33,9 @@ def engine_output(case: Path, line: int) -> str:
 
 
 def untraced_figures(memo: str, case: Path, outputs: str) -> list[float]:
-    seen = figures(outputs) | figures(" ".join(f.read_text() for f in case.glob("inpatient_*.json")))
+    # Case files hold plain numbers (320000); memos write them with commas (320,000).
+    files = " ".join(f.read_text() for f in case.glob("inpatient_*.json"))
+    seen = figures(outputs) | {float(n) for n in re.findall(r"\d+(?:\.\d+)?", files)}
     return sorted(figures(memo) - seen)
 
 

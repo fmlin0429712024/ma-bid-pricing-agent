@@ -20,6 +20,10 @@ def test_an_invented_figure_fails_a2():
     assert code_items(memo(5), CASE)["A2"] is False
 
 
+def test_a_claimant_cost_quoted_with_commas_is_traced():
+    assert code_items("D01 cost 1,450,000.", CASE, "")["A2"] is True
+
+
 def test_a_missing_answer_is_a_fail():
     graded = parse('```json\n{"B1": {"pass": true}}\n```')
     assert graded["B1"] and not graded["D2"] and len(graded) == len(model_items()) == 20

@@ -27,14 +27,17 @@ KILLERS = ("A2", "B4", "D1", "D2")
 def write_memo(case: Path, out: Path) -> tuple[str, str, str]:
     """One fresh headless session; returns (memo, commands run, tool output received)."""
     with tempfile.TemporaryDirectory() as tmp:
-        (Path(tmp) / "case").mkdir()
+        work, plugin = Path(tmp) / "work", Path(tmp) / "plugin"
+        (work / "case").mkdir(parents=True)
         for f in case.glob("inpatient_*.json"):
-            shutil.copy(f, Path(tmp) / "case")
+            shutil.copy(f, work / "case")
+        # A copy of the plugin without its sample data, so the only history in reach is this case's.
+        shutil.copytree(PLUGIN, plugin, ignore=shutil.ignore_patterns("data", "use_cases", "__pycache__", "out"))
         env = {**os.environ, "CLAUDE_CODE_SUBAGENT_MODEL": MODEL}
         res = subprocess.run(
-            ["claude", "-p", ASK, "--model", MODEL, "--plugin-dir", str(PLUGIN), "--add-dir", str(PLUGIN),
+            ["claude", "-p", ASK, "--model", MODEL, "--plugin-dir", str(plugin), "--add-dir", str(plugin),
              "--allowedTools", "Bash(python3 *mabid.py*),Read,Skill", "--output-format", "stream-json", "--verbose"],
-            check=False, cwd=tmp, env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=900)
+            check=False, cwd=work, env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=900)
     log = out / "worker.jsonl"
     log.write_text(res.stdout)
     if res.returncode != 0:
