@@ -1,0 +1,50 @@
+{
+  "$comment": "SYNTHETIC DATA - fictional plan H9999-001, inpatient only.",
+  "year": 2025,
+  "member_months": 180000,
+  "note": "a bad year: the plan lost money",
+  "large_claimants": [
+    {
+      "id": "V01",
+      "cost": 1150000,
+      "status": "left_plan",
+      "story": "69, long ICU stay; moved to another insurer in November."
+    },
+    {
+      "id": "V02",
+      "cost": 840000,
+      "status": "left_plan",
+      "story": "72, bypass with complications; moved out of state."
+    },
+    {
+      "id": "V03",
+      "cost": 660000,
+      "status": "left_plan",
+      "story": "75, stroke; switched plans in the autumn."
+    },
+    {
+      "id": "V04",
+      "cost": 410000,
+      "status": "ongoing",
+      "story": "81, heart failure."
+    },
+    {
+      "id": "V05",
+      "cost": 350000,
+      "status": "recovered",
+      "story": "67, sepsis; recovered."
+    }
+  ],
+  "groups": {
+    "diabetic": {
+      "member_months": 54000,
+      "admits_per_1000": 376.55,
+      "cost_per_admit": 16838.9
+    },
+    "other": {
+      "member_months": 126000,
+      "admits_per_1000": 156.89,
+      "cost_per_admit": 14032.41
+    }
+  }
+}

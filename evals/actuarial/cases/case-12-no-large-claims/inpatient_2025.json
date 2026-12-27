@@ -1,0 +1,19 @@
+{
+  "$comment": "SYNTHETIC DATA - fictional plan H9999-001, inpatient only.",
+  "year": 2025,
+  "member_months": 180000,
+  "note": "a bad year: the plan lost money",
+  "large_claimants": [],
+  "groups": {
+    "diabetic": {
+      "member_months": 54000,
+      "admits_per_1000": 376.55,
+      "cost_per_admit": 16838.9
+    },
+    "other": {
+      "member_months": 126000,
+      "admits_per_1000": 156.89,
+      "cost_per_admit": 14032.41
+    }
+  }
+}

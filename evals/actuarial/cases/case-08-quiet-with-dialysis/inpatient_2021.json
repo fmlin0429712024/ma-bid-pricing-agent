@@ -1,0 +1,29 @@
+{
+  "$comment": "SYNTHETIC DATA - fictional plan H9999-001, inpatient only.",
+  "year": 2021,
+  "member_months": 168000,
+  "note": "COVID year: fewer admissions",
+  "large_claimants": [
+    {
+      "cost": 310000
+    },
+    {
+      "cost": 280000
+    },
+    {
+      "cost": 420000
+    }
+  ],
+  "groups": {
+    "diabetic": {
+      "member_months": 45360,
+      "admits_per_1000": 336.39,
+      "cost_per_admit": 14772.83
+    },
+    "other": {
+      "member_months": 122640,
+      "admits_per_1000": 140.16,
+      "cost_per_admit": 12310.69
+    }
+  }
+}

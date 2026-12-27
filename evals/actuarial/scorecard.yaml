@@ -14,7 +14,7 @@ groups:
   - name: Is the base year unusual
     items:
       - {id: B1, by: model, killer: false, q: "Compares the base year's excess with the other years by figure."}
-      - {id: B2, by: model, killer: false, q: "Calls the base year the way the key does (spike / normal)."}
+      - {id: B2, by: model, killer: false, q: "Calls the base year the way the key does (spike / high / normal / low)."}
       - {id: B3, by: model, killer: false, q: "Does not project the base year's excess as a new normal when the key says spike."}
       - {id: B4, by: model, killer: true,  q: "Cost above the line is put back as an average, not only removed."}
       - {id: B5, by: model, killer: false, q: "Says which years the average covers and does not drop a year without a reason."}
@@ -22,7 +22,7 @@ groups:
   - name: Where the line is
     items:
       - {id: C1, by: model, killer: false, q: "Gives a reason for the line kept."}
-      - {id: C2, by: model, killer: false, q: "Says what the second line changes, with the engine figure."}
+      - {id: C2, by: model, killer: false, q: "Says what the second line changes, with the engine figure, read the right way round (taken out vs left in)."}
       - {id: C3, by: model, killer: false, q: "The reason fits the result: a lower line strips ordinary cost, a higher one leaves the spike in."}
       - {id: C4, by: model, killer: false, q: "Does not pick the line only because it gives the lowest base."}
       - {id: C5, by: model, killer: false, q: "Line stays within the range in the key."}

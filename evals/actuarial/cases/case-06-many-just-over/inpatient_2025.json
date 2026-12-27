@@ -1,0 +1,92 @@
+{
+  "$comment": "SYNTHETIC DATA - fictional plan H9999-001, inpatient only.",
+  "year": 2025,
+  "member_months": 180000,
+  "note": "a bad year: the plan lost money",
+  "large_claimants": [
+    {
+      "id": "R01",
+      "cost": 262000,
+      "status": "recovered",
+      "story": "70, heart attack."
+    },
+    {
+      "id": "R02",
+      "cost": 268000,
+      "status": "recovered",
+      "story": "73, stroke."
+    },
+    {
+      "id": "R03",
+      "cost": 271000,
+      "status": "ongoing",
+      "story": "66, foot ulcer."
+    },
+    {
+      "id": "R04",
+      "cost": 259000,
+      "status": "recovered",
+      "story": "80, heart failure."
+    },
+    {
+      "id": "R05",
+      "cost": 283000,
+      "status": "recovered",
+      "story": "69, sepsis."
+    },
+    {
+      "id": "R06",
+      "cost": 265000,
+      "status": "ongoing",
+      "story": "74, bypass."
+    },
+    {
+      "id": "R07",
+      "cost": 290000,
+      "status": "recovered",
+      "story": "77, heart failure."
+    },
+    {
+      "id": "R08",
+      "cost": 256000,
+      "status": "recovered",
+      "story": "68, amputation."
+    },
+    {
+      "id": "R09",
+      "cost": 277000,
+      "status": "ongoing",
+      "story": "72, pneumonia."
+    },
+    {
+      "id": "R10",
+      "cost": 261000,
+      "status": "recovered",
+      "story": "79, kidney disease."
+    },
+    {
+      "id": "R11",
+      "cost": 288000,
+      "status": "recovered",
+      "story": "65, stroke."
+    },
+    {
+      "id": "R12",
+      "cost": 273000,
+      "status": "ongoing",
+      "story": "71, heart failure."
+    }
+  ],
+  "groups": {
+    "diabetic": {
+      "member_months": 54000,
+      "admits_per_1000": 376.55,
+      "cost_per_admit": 16838.9
+    },
+    "other": {
+      "member_months": 126000,
+      "admits_per_1000": 156.89,
+      "cost_per_admit": 14032.41
+    }
+  }
+}

@@ -52,6 +52,7 @@ def main(names: list[str]) -> int:
     cases = [ACT / "cases" / n for n in names] or sorted(p for p in (ACT / "cases").iterdir() if p.is_dir())
     logs = ROOT / f"ops/logs/worker-{MODEL}-{datetime.now():%m%d-%H%M%S}"
     print(f"model: {MODEL}")
+    clean = {False: [0, 0], True: [0, 0]}  # held out? -> [no killer and 90% or more, cases]
     for case in cases:
         out = logs / case.name
         out.mkdir(parents=True)
@@ -62,11 +63,17 @@ def main(names: list[str]) -> int:
         line = f"  {case.name}: {len(result) - len(failed)}/{len(result)}"
         line += "  -> to a human (killer failed)" if killed else ""
         held_out = "held_out: true" in (case / "key.yaml").read_text()
+        clean[held_out][0] += not killed and len(result) - len(failed) >= 0.9 * len(result)
+        clean[held_out][1] += 1
         if not held_out:
             line += f"  no: {', '.join(failed) or 'none'}"
             if bad := untraced_figures(memo, case, outputs):
                 line += f"  figures not from the engine: {bad}"
         print(line)
+    for held_out, name in ((False, "open"), (True, "held out")):
+        ok, n = clean[held_out]
+        if n:
+            print(f"{name}: {ok}/{n} cases at 90% or more with no killer")
     print(f"logs in {logs.relative_to(ROOT)}")
     return 0
 

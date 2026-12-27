@@ -1,0 +1,7 @@
+held_out: false
+base_year: spike
+unusual_years: [2021]
+line_range: [200000, 500000]
+esrd: []
+likely_back: ["Q04"]
+why: "One-off events are still large claims: trim and put the average back, do not drop them."

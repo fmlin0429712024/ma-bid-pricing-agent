@@ -25,5 +25,16 @@ def test_every_case_runs_and_key_matches_roster():
         assert set(key["likely_back"]) <= set(ids), c.name
 
 
-def test_some_cases_are_held_out():
-    assert any(yaml.safe_load((c / "key.yaml").read_text())["held_out"] for c in cases)
+def test_fifteen_cases_six_held_out():
+    held = [yaml.safe_load((c / "key.yaml").read_text())["held_out"] for c in cases]
+    assert len(cases) == 15 and sum(held) == 6
+
+
+def test_base_year_labels_match_the_engine():
+    for c in cases:
+        r = pool([json.loads(f.read_text()) for f in sorted(c.glob("inpatient_*.json"))])
+        *prior, now = [y["excess_pmpm"] for y in r["excess_by_year"]]
+        label = yaml.safe_load((c / "key.yaml").read_text())["base_year"]
+        fits = {"spike": now > 2 * max(prior), "high": max(prior) < now <= 2 * max(prior),
+                "normal": 0.9 * min(prior) <= now <= max(prior), "low": now < 0.9 * min(prior)}
+        assert fits[label], (c.name, label, now)
