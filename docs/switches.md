@@ -13,6 +13,7 @@ With none of them used, the project still tests itself and gates every PR on the
 | Run a persona conversation (`evals/conversations/`) | play the persona from its card against `claude --plugin-dir ./plugin`, then grade with the checklist | Claude Code, by hand | your subscription |
 | Play Eric headless, five turns (Haiku) | `bash ops/run_eric.sh` and check it by code (`MODEL=...`, `RUNS=3`) | your machine; logs in `ops/logs/` | your subscription |
 | Test the actuarial grader on five memos with planted faults (Haiku) | `python3 ops/check_memo.py` (`MODEL=...`) | your machine; logs in `ops/logs/` | your subscription |
+| Run the actuarial worker on the cases and grade its memos (Haiku) | `python3 ops/run_worker.py` (`MODEL=...`, or name cases) | your machine; logs in `ops/logs/` | your subscription |
 | Ship a plugin | publish a GitHub release; Actions builds and attaches the plugin zip | GitHub -> Releases | free |
 
 Automatic, no switch: CI on every PR (lint, tests, scoreboard gate without held-out cases, plugin build).

@@ -32,11 +32,22 @@ def engine_output(case: Path, line: int) -> str:
     return subprocess.run(cmd, check=True, capture_output=True, text=True).stdout
 
 
-def code_items(memo: str, case: Path) -> dict[str, bool]:
-    outputs = [engine_output(case, line) for line in (250000, 500000)]
-    seen = figures(" ".join(outputs)) | figures(" ".join(f.read_text() for f in case.glob("inpatient_*.json")))
-    adjusted = re.search(r"Adjusted base \| ([\d,.]+)", outputs[0]).group(1)
-    return {"A2": figures(memo) <= seen, "A3": adjusted in memo}
+def untraced_figures(memo: str, case: Path, outputs: str) -> list[float]:
+    seen = figures(outputs) | figures(" ".join(f.read_text() for f in case.glob("inpatient_*.json")))
+    return sorted(figures(memo) - seen)
+
+
+def code_items(memo: str, case: Path, outputs: str | None = None) -> dict[str, bool]:
+    """A2 and A3, plus A1 and A4 when `outputs` is what the engine actually returned in a worker's run."""
+    ran = outputs is not None
+    if not ran:
+        outputs = " ".join(engine_output(case, line) for line in (250000, 500000))
+    lines = set(re.findall(r"line at ([\d,]+)", outputs))
+    adjusted = re.findall(r"Adjusted base \| ([\d,]+\.\d+)", outputs)
+    items = {"A2": not untraced_figures(memo, case, outputs),
+             # The adjusted base stated must be one the engine returned.
+             "A3": any(a in memo for a in (adjusted if ran else adjusted[:1]))}
+    return {"A1": bool(lines), "A4": len(lines) > 1, **items} if ran else items
 
 
 def model_items() -> list[str]:
@@ -50,7 +61,7 @@ def parse(reply: str) -> dict[str, bool]:
     return {i: graded.get(i, {}).get("pass") is True for i in model_items()}
 
 
-def grade(memo: Path, case: Path, log: Path) -> dict[str, bool]:
+def grade_model(memo: Path, case: Path, log: Path) -> dict[str, bool]:
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         shutil.copy(memo, work / "memo.md")
@@ -63,7 +74,7 @@ def grade(memo: Path, case: Path, log: Path) -> dict[str, bool]:
     log.write_text(out.stdout + out.stderr)
     if out.returncode != 0:
         sys.exit(f"claude failed, see {log}")
-    return {**code_items(memo.read_text(), case), **parse(json.loads(out.stdout)["result"])}
+    return parse(json.loads(out.stdout)["result"])
 
 
 def main() -> int:
@@ -74,7 +85,8 @@ def main() -> int:
     ok = 0
     print(f"model: {MODEL}")
     for name, must_fail in expected["memos"].items():
-        result = grade(ACT / "planted" / f"{name}.md", case, logs / f"{name}.json")
+        memo = ACT / "planted" / f"{name}.md"
+        result = {**code_items(memo.read_text(), case), **grade_model(memo, case, logs / f"{name}.json")}
         missed = [i for i in must_fail if result[i]]
         others = [i for i, passed in result.items() if not passed and i not in must_fail]
         # The golden memo must be clean; a planted memo must fail its item (other fails are shown).
