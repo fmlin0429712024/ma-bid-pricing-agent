@@ -29,23 +29,45 @@ arithmetic is easy. Deciding that 2025 was unusual, where to draw the line, and 
 | Review depends on who has time | The same 24 questions on every memo |
 | A "what if" is days of rework | One more engine run |
 
-*Hours saved have not been measured. The adjusted base from the large-claim review is not yet wired into the bid.*
+*Hours saved have not been measured.*
 
-## How to build AI judgment you can check
+## What the AI simulates: how an actuary arrives at the 2027 data
 
-This is the core of the project. A question with no single right answer needs five things.
+Not the goal seek. The AI's job comes **before** it: turning five years of history into the 2027 cost that goal seek starts from, the way an actuary
+would, and saying why.
+
+```mermaid
+flowchart LR
+  h["History 2021-2025"] --> t["Trend: how fast cost grows"]
+  h --> l["Large claims: is 2025 a fair base?"]
+  t --> p["2027 data"]
+  l --> p
+  p --> g["Goal seek (not part of this loop)"]
+```
+
+| Step | The actuary's question | Who does it today |
+|---|---|---|
+| **Trend** | Does the COVID year, 2021, belong in the average? | Code computes it. The choice was made by us, not yet by the AI ([how](docs/2-build/inpatient-trend.md)) |
+| **Large claims** | Was 2025 unusual? Where is the line? Whose cost will come back? | **The worker AI**, marked by the TA AI |
+| **2027** | 2025 moved forward two years at the trend | Code. Not yet using the adjusted base |
+
+So the loop below covers **one of the judgments**, large claims, from start to finish. The others can join it the same way.
+
+## The evaluation loop: worker, TA, golden set
+
+A question with no single right answer needs five things.
 
 | Question | Here |
 |---|---|
-| **1. Whose judgment is the AI imitating?** | A pricing actuary's |
+| **1. Whose judgment is the AI imitating?** | A pricing actuary preparing the 2027 data |
 | **2. How is it taught?** | A skill that writes down the method: what to look at, what to decide, what to say. Numbers come from the engine |
 | **3. Who checks it?** | A separate grader, the teaching assistant. It never sees how the worker thought |
-| **4. Against what?** | A golden bank: cases with answer keys, and rulings on disputes |
+| **4. Against what?** | A golden set: cases with answer keys, and rulings on disputes |
 | **5. Who checks the checker?** | Memos with planted faults. The grader must catch them before its marks count |
 
 ```mermaid
 flowchart TD
-  x["Expert: a person with the last word"] -->|writes and rules on| bank["Golden bank: cases, keys, rulings"]
+  x["Expert: a person with the last word"] -->|writes and rules on| bank["Golden set: cases, keys, rulings"]
   x -->|writes down the method| worker["Worker AI: writes the memo"]
   planted["Memos with planted faults"] -->|test first| ta["TA AI: marks 24 yes/no items"]
   bank --> ta
