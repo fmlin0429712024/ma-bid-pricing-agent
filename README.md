@@ -92,8 +92,7 @@ A written [PRD](docs/1-inception/prd.md) says what would make us stop, before th
 |---|---|---|
 | Are the engine's numbers right? | Cases in CI, on every PR | Passing: [scoreboard](evals/scoreboard.md) |
 | Does the grader catch faults? | Planted memos, real model (Haiku) | 5 of 5 memos on the second run. The first run found real errors in our own sound memo |
-| Does the worker make the call well? | 3 cases, one run each | 24 of 24 each. Too little to call |
-| The 15-case bank | Full run | Not yet read |
+| Does the worker make the call well? | 15 cases, one run each, real model (Haiku) | 9 of 9 open and 6 of 6 held out at 90% or more, no critical item failed |
 | Does the plugin hold a good conversation? | Scripted leaders | One QA script run; no scored exam |
 | Is it installable? | The release zip in the Claude app | Not yet tried |
 
