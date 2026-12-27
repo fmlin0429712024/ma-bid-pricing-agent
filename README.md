@@ -10,14 +10,7 @@ Every year a Medicare Advantage plan files a bid with CMS for each of its plans,
 judgment: was last year normal, what is the trend, what to do with a few very expensive members. Two good actuaries can answer differently, and the
 answer moves the premium.
 
-```mermaid
-flowchart LR
-  h["5 years of history"] --> w["AI: makes the call, says why"]
-  w <--> e["Code: does every calculation"]
-  w --> a["Actuary: reviews and decides"]
-  a --> g["Business leader: goal seek on premium and benefits"]
-  g --> b["Bid in the CMS workbooks"]
-```
+![Five years of history, then AI prepares the 2027 data, an actuary decides, and the business leader runs goal seek](docs/images/overview.svg)
 
 **The example.** A fictional plan's inpatient cost for 2025 is 286.94 per member per month, and the year lost money. A few members cost a great deal:
 one of them will move to dialysis coverage and should leave the base, and the average of past big claims goes back in. The base becomes 268.66. The
@@ -31,82 +24,64 @@ arithmetic is easy. Deciding that 2025 was unusual, where to draw the line, and 
 
 *Hours saved have not been measured.*
 
-## What the AI simulates: how an actuary arrives at the 2027 data
+## How the AI part works
 
-Not the goal seek. The AI's job comes **before** it: turning five years of history into the 2027 cost that goal seek starts from, the way an actuary
-would, and saying why.
+**Scope.** The AI simulates an actuary **preparing the 2027 data** from five years of history. Goal seek starts after that and is not part of this loop.
+
+| Judgment in preparing the data | The question | Who does it today |
+|---|---|---|
+| Trend | Does the COVID year, 2021, belong in the average? | Decided by the team; code computes the figure ([how](docs/2-build/inpatient-trend.md)) |
+| **Large claims** | Was 2025 unusual, where is the line, whose cost will come back? | **A worker AI, reviewed by a grader AI** |
+
+The evaluation loop is built for large claims first. Other judgments can join it in the same way.
+
+### Three roles
+
+| Role | What it does | What it may see |
+|---|---|---|
+| **Worker** | Applies a written actuarial method and writes a memo with its reasons. Every figure comes from the engine | One case's history |
+| **Grader** | Marks the memo on 24 yes or no items. Acts as a teaching assistant | The memo, the scorecard, that case's answer key, past rulings. Never the worker's reasoning |
+| **Expert** | Writes the method, rules on disputes, has the final word | Everything |
 
 ```mermaid
 flowchart LR
-  h["History 2021-2025"] --> t["Trend: how fast cost grows"]
-  h --> l["Large claims: is 2025 a fair base?"]
-  t --> p["2027 data"]
-  l --> p
-  p --> g["Goal seek (not part of this loop)"]
+  gold["Golden set<br/>cases, answer keys, rulings"] --> grader["Grader AI"]
+  method["Written method"] --> worker["Worker AI"]
+  worker -->|memo| grader
+  grader -->|failed killer item or dispute| expert["Expert"]
+  expert -->|better method| method
+  expert -->|new ruling or case| gold
 ```
 
-| Step | The actuary's question | Who does it today |
+### What makes the marks trustworthy
+
+1. **The grader is tested first.** It marks memos with planted faults, and must catch them before its marks on the worker count.
+2. **Every item is yes or no**, never a score from 1 to 5, so each mark can be disputed.
+3. **Code checks what code can.** Whether a figure came from the engine needs no AI.
+4. **Four critical items** send a memo to a person, whatever the total.
+5. **6 of 15 cases are held out.** While the method is improved, only their score is read.
+6. **Every error found becomes a test.** A manual read found a figure interpreted backwards that the grader had passed; it is now a planted fault.
+
+The design follows the Claude Certified Architect exam guide: explicit criteria (4.1), independent review instead of self-review (4.6) and written
+rules for when a person is needed (5.2). [Scorecard, cases and rulings](evals/actuarial/README.md)
+
+**Who is the expert today?** No actuary has reviewed this work. Claude wrote the cases and rulings as a stand-in, with the project owner's
+agreement. The results therefore show that the loop works, not that the judgment is sound.
+
+## The flywheel
+
+![The product loop with an engineering loop inside it, an internal data review loop and a user feedback loop](docs/images/flywheel.svg)
+
+This product learns in two places, because its skills **produce data** that users then build on.
+
+| | Data review, inside the team | User feedback, after release |
 |---|---|---|
-| **Trend** | Does the COVID year, 2021, belong in the average? | Code computes it. The choice was made by us, not yet by the AI ([how](docs/2-build/inpatient-trend.md)) |
-| **Large claims** | Was 2025 unusual? Where is the line? Whose cost will come back? | **The worker AI**, marked by the TA AI |
-| **2027** | 2025 moved forward two years at the trend | Code. Not yet using the adjusted base |
+| **What is judged** | The reasoning behind the 2027 data | What the business leader gets from the plugin |
+| **Who judges** | The grader, then the expert | The business leader and the bid lead |
+| **What a correction changes** | The method, a ruling or a case | An issue, then the method, then the data |
+| **State** | Running by hand | Not built |
 
-So the loop below covers **one of the judgments**, large claims, from start to finish. The others can join it the same way.
-
-## The evaluation loop: worker, TA, golden set
-
-A question with no single right answer needs five things.
-
-| Question | Here |
-|---|---|
-| **1. Whose judgment is the AI imitating?** | A pricing actuary preparing the 2027 data |
-| **2. How is it taught?** | A skill that writes down the method: what to look at, what to decide, what to say. Numbers come from the engine |
-| **3. Who checks it?** | A separate grader, the teaching assistant. It never sees how the worker thought |
-| **4. Against what?** | A golden set: cases with answer keys, and rulings on disputes |
-| **5. Who checks the checker?** | Memos with planted faults. The grader must catch them before its marks count |
-
-```mermaid
-flowchart TD
-  x["Expert: a person with the last word"] -->|writes and rules on| bank["Golden set: cases, keys, rulings"]
-  x -->|writes down the method| worker["Worker AI: writes the memo"]
-  planted["Memos with planted faults"] -->|test first| ta["TA AI: marks 24 yes/no items"]
-  bank --> ta
-  worker -->|memo| ta
-  ta -->|a killer item fails, or a dispute| x
-  x -->|a fix to the method| worker
-  x -->|a new ruling or case| bank
-```
-
-Think of an essay exam. The **scorecard** is common to every paper, the **answer key** differs per question, and when the assistant and the student
-disagree, the **professor's ruling** is final and is written down for next time.
-
-- **Yes or no, never 1 to 5.** Nobody can say why a 3 is not a 4.
-- **Code first.** Whether a figure came from the engine needs no AI.
-- **Four killer items** send a memo to a person, whatever the total.
-- **Some cases are locked.** 6 of 15 are not read while we improve the method; only their score is.
-- **Every error found becomes a test.** A hand read found a figure read backwards that the grader had passed. It is now a planted fault.
-
-The design follows the Claude Certified Architect exam guide: explicit criteria (4.1), an independent reviewer instead of self-review (4.6), and
-written rules for when a person is needed (5.2). [Scorecard, cases and rulings](evals/actuarial/README.md)
-
-**Who is the expert today?** No actuary has reviewed this. Claude wrote the cases and rulings as a stand-in, and the project owner agreed to the
-approach. So the results show that the loop works, not that the judgment is good.
-
-## Two flywheels
-
-| | Inside the team | With the user |
-|---|---|---|
-| **Who turns it** | The people building the product | The business leader and the bid lead |
-| **What runs** | Preparing the data: history, large claims, the 2027 base | The released plugin: goal seek on prepared data |
-| **What is judged** | The memo behind the data | What the plugin says and does |
-| **What a correction changes** | The method, a ruling or a case | An issue, then the skill that produces the data |
-| **Shipped to users** | No | Yes |
-| **State** | Turning | Not started |
-
-The skills here **produce data** that other work is built on. An error in the method therefore travels into the bid, which is why it is marked before
-anything ships.
-
-## A product loop around the engineering loop
+## Product discipline
 
 A written [PRD](docs/1-inception/prd.md) says what would make us stop, before the result. Each change is one issue and one PR; a person merges.
 [The steps](docs/README.md) · [Decision log](docs/decisions.md)
