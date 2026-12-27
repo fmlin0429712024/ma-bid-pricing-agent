@@ -53,6 +53,17 @@ flowchart LR
   expert -->|new ruling or case| gold
 ```
 
+### How the loop reaches the 2027 data
+
+The evaluation loop never edits the data. It judges memos, and what it learns goes into the method. The data changes only through an approved memo.
+
+| | Improving the method | Producing the data |
+|---|---|---|
+| **When** | Repeatedly, until the expert is satisfied | Once the method is trusted, for the real plan |
+| **What happens** | The worker writes a memo per case, the grader marks it, the method is revised | The worker writes the plan's memo, the expert approves it |
+| **What changes** | The method, the rulings, the cases | The engine applies the approved calls to 2025 and projects 2027 |
+| **State** | Running | Not built: today's 2027 file is 2025 moved forward, without the large-claim adjustment |
+
 ### What makes the marks trustworthy
 
 1. **The grader is tested first.** It marks memos with planted faults, and must catch them before its marks on the worker count.
