@@ -35,6 +35,24 @@ arithmetic is easy. Deciding that 2025 was unusual, where to draw the line, and 
 
 The evaluation loop is built for large claims first. Other judgments can join it in the same way.
 
+## Two kinds of evals
+
+Before release the answers are known. After release nobody has them. Same knowledge, two different skills.
+
+| | Offline evals | Online evals |
+|---|---|---|
+| **When** | Before the method is released, in place of QA | After its release, on the real plan |
+| **The gold set is** | The answer key | A reference: similar cases, never identical |
+| **Decides** | May this version ship? | What must the actuary look at? |
+| **State** | Running, by hand | Not built |
+
+![Offline evals compare the AI with known answers before release; online evals work without answers after release](docs/images/two-evals.svg)
+
+Pricing differs from a clinical audit: it has **two judges**, the experienced actuary and history (actual divided by expected), and history answers
+late. [The two kinds, side by side](docs/3-evaluate/two-evals.md)
+
+## Offline evals: how they work
+
 ### Three roles
 
 | Role | What it does | What it may see |
@@ -73,11 +91,11 @@ agreement. The results therefore show that the loop works, not that the judgment
 
 This product learns in two places, because its skills **produce data** that users then build on.
 
-| | Data review, inside the team | User feedback, after release |
+| | Offline evals | Online evals |
 |---|---|---|
-| **What is judged** | The reasoning behind the 2027 data | What the business leader gets from the plugin |
-| **Who judges** | The grader, then the expert | The business leader and the bid lead |
-| **What a correction changes** | The method, a ruling or a case | An issue, then the method, then the data |
+| **What is judged** | The reasoning behind the 2027 data | The real plan's memo, and what the business leader gets |
+| **Who judges** | The grader, then the expert | The actuary, then the business leader's feedback |
+| **What a correction changes** | The method, a ruling or a case | A new gold case once accepted, then the method |
 | **State** | Running by hand | Not built |
 
 ## Product discipline
