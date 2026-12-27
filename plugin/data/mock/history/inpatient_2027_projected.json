@@ -1,0 +1,16 @@
+{
+  "$comment": "PROJECTED, not actual: 2025 x (1 + trend)^2. Written by mabid trend --from 2022.",
+  "year": 2027,
+  "projected": true,
+  "from_year": 2025,
+  "admits_per_1000": 225.02,
+  "cost_per_admit": 16556.26,
+  "trend": {
+    "util": 0.005,
+    "unit_cost": 0.035
+  },
+  "years_used": [
+    2022,
+    2025
+  ]
+}

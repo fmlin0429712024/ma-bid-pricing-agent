@@ -1,0 +1,18 @@
+{
+  "$comment": "SYNTHETIC DATA - fictional plan H9999-001, inpatient only.",
+  "year": 2022,
+  "member_months": 171000,
+  "note": "",
+  "groups": {
+    "diabetic": {
+      "member_months": 47880,
+      "admits_per_1000": 378.42,
+      "cost_per_admit": 15254.99
+    },
+    "other": {
+      "member_months": 123120,
+      "admits_per_1000": 157.67,
+      "cost_per_admit": 12712.49
+    }
+  }
+}

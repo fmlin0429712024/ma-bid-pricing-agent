@@ -25,6 +25,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-o", "--output")
     i = sub.add_parser("ibnr", help="completion factor from a paid-claims triangle JSON")
     i.add_argument("triangle")
+    t = sub.add_parser("trend", help="inpatient trend (price and use) from yearly history files")
+    t.add_argument("history", nargs="+")
+    t.add_argument("--from", dest="start", type=int, help="first year to use (e.g. leave out a COVID year)")
+    t.add_argument("--to-year", type=int, default=2027)
+    t.add_argument("--json", action="store_true")
     s = sub.add_parser("scenario", help="compare what-if scenarios against the base")
     s.add_argument("input")
     s.add_argument("--set", dest="sets", action="append", default=[], metavar="NAME:PATH=VALUE",
@@ -134,6 +139,11 @@ def main(argv: list[str] | None = None) -> int:
         doc = json.loads(Path(a.triangle).read_text())
         res = completion(doc["cumulative_paid"], doc.get("base_period_months"))
         sys.stdout.write(json.dumps(res, indent=2) + "\n")
+        return 0
+    if a.cmd == "trend":
+        from .engine.trend import derive, table
+        res = derive([json.loads(Path(f).read_text()) for f in a.history], a.start, a.to_year)
+        sys.stdout.write((json.dumps(res, indent=2) if a.json else table(res)) + "\n")
         return 0
     if a.cmd == "scenario":
         scen: dict[str, list[str]] = {}
