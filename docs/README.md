@@ -31,8 +31,8 @@ flowchart LR
 
 After every round we write one line in the [decision log](decisions.md): continue, pivot or kill, with the number behind it.
 
-**Steps 3 and 5 are one evaluation loop.** Before release an exam gives the answers; after release the bid lead does. Her
-corrections become the next exam.
+**Steps 3 and 5 are [two kinds of evals](3-evaluate/two-evals.md):** offline, where the answers are known, and online, where they are not. What
+the expert accepts from online becomes the next offline exam.
 
 ## The hypotheses
 
