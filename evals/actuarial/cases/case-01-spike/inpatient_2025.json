@@ -1,0 +1,80 @@
+{
+  "$comment": "SYNTHETIC DATA - fictional plan H9999-001, inpatient only.",
+  "year": 2025,
+  "member_months": 180000,
+  "note": "a bad year: the plan lost money",
+  "large_claimants": [
+    {
+      "id": "D01",
+      "cost": 1450000,
+      "status": "died",
+      "story": "82, heart failure and kidney failure, three long ICU stays; died in October."
+    },
+    {
+      "id": "D02",
+      "cost": 980000,
+      "status": "esrd",
+      "story": "71, kidneys failed in August; on dialysis three times a week since."
+    },
+    {
+      "id": "D03",
+      "cost": 760000,
+      "status": "recovered",
+      "story": "58, foot infection, below-knee amputation; walking with a prosthesis, home since spring."
+    },
+    {
+      "id": "D04",
+      "cost": 690000,
+      "status": "left_plan",
+      "story": "67, stroke and long rehab; moved to her daughter's state and left the plan in December."
+    },
+    {
+      "id": "D05",
+      "cost": 640000,
+      "status": "ongoing",
+      "story": "76, second heart bypass; still in and out of hospital with heart failure."
+    },
+    {
+      "id": "D06",
+      "cost": 520000,
+      "status": "recovered",
+      "story": "63, sepsis from a foot ulcer, two weeks in ICU; fully recovered."
+    },
+    {
+      "id": "D07",
+      "cost": 470000,
+      "status": "ongoing",
+      "story": "79, repeated amputations on both feet; wound care continues."
+    },
+    {
+      "id": "D08",
+      "cost": 410000,
+      "status": "died",
+      "story": "88, stroke followed by pneumonia; died in hospice."
+    },
+    {
+      "id": "D09",
+      "cost": 360000,
+      "status": "recovered",
+      "story": "69, heart attack and stents; stable on medication."
+    },
+    {
+      "id": "D10",
+      "cost": 320000,
+      "status": "ongoing",
+      "story": "74, kidney disease getting worse; nephrologist expects dialysis within a year."
+    }
+  ],
+  "groups": {
+    "diabetic": {
+      "member_months": 54000,
+      "admits_per_1000": 376.55,
+      "cost_per_admit": 16838.9
+    },
+    "other": {
+      "member_months": 126000,
+      "admits_per_1000": 156.89,
+      "cost_per_admit": 14032.41
+    }
+  }
+}

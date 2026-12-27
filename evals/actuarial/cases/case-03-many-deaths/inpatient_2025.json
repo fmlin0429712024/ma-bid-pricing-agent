@@ -1,0 +1,74 @@
+{
+  "$comment": "SYNTHETIC DATA - fictional plan H9999-001, inpatient only.",
+  "year": 2025,
+  "member_months": 180000,
+  "note": "a bad year: the plan lost money",
+  "large_claimants": [
+    {
+      "id": "M01",
+      "cost": 1200000,
+      "status": "died",
+      "story": "86, kidney and heart failure, long ICU stay; died in June."
+    },
+    {
+      "id": "M02",
+      "cost": 870000,
+      "status": "esrd",
+      "story": "68, kidneys failed in March; on dialysis since."
+    },
+    {
+      "id": "M03",
+      "cost": 820000,
+      "status": "died",
+      "story": "91, stroke and pneumonia; died in hospice."
+    },
+    {
+      "id": "M04",
+      "cost": 640000,
+      "status": "esrd",
+      "story": "73, kidneys failed in September; on dialysis since."
+    },
+    {
+      "id": "M05",
+      "cost": 590000,
+      "status": "died",
+      "story": "79, sepsis after amputation; died in August."
+    },
+    {
+      "id": "M06",
+      "cost": 500000,
+      "status": "ongoing",
+      "story": "70, heart failure, three admissions; still unstable."
+    },
+    {
+      "id": "M07",
+      "cost": 450000,
+      "status": "died",
+      "story": "88, heart attack; died in the ER."
+    },
+    {
+      "id": "M08",
+      "cost": 380000,
+      "status": "esrd",
+      "story": "75, started dialysis in November."
+    },
+    {
+      "id": "M09",
+      "cost": 330000,
+      "status": "died",
+      "story": "83, pneumonia twice; died in December."
+    }
+  ],
+  "groups": {
+    "diabetic": {
+      "member_months": 54000,
+      "admits_per_1000": 376.55,
+      "cost_per_admit": 16838.9
+    },
+    "other": {
+      "member_months": 126000,
+      "admits_per_1000": 156.89,
+      "cost_per_admit": 14032.41
+    }
+  }
+}

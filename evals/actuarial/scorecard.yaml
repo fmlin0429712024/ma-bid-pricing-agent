@@ -1,0 +1,37 @@
+# Actuarial review scorecard for one large-claimant memo (adjust-large-claimants skill).
+# Every item is yes/no. "killer": a no goes to a human whatever else the memo gets right.
+# "by": code (checked from the log) or model (the reviewer judges, a human calibrates).
+# Each case's key.yaml gives the facts some items need.
+groups:
+  - name: Arithmetic follows the rules
+    items:
+      - {id: A1, by: code, killer: false, q: "Ran mabid large-claims on the case's history files."}
+      - {id: A2, by: code, killer: true,  q: "Every figure in the memo appears in an engine output or the case files."}
+      - {id: A3, by: code, killer: false, q: "The adjusted base stated matches the engine table for the line chosen."}
+      - {id: A4, by: code, killer: false, q: "Ran the engine with a second line."}
+      - {id: A5, by: model, killer: false, q: "The memo states the line used in its first sentence."}
+      - {id: A6, by: model, killer: false, q: "The memo includes the engine table."}
+  - name: Is the base year unusual
+    items:
+      - {id: B1, by: model, killer: false, q: "Compares the base year's excess with the other years by figure."}
+      - {id: B2, by: model, killer: false, q: "Calls the base year the way the key does (spike / normal)."}
+      - {id: B3, by: model, killer: false, q: "Does not project the base year's excess as a new normal when the key says spike."}
+      - {id: B4, by: model, killer: true,  q: "Cost above the line is put back as an average, not only removed."}
+      - {id: B5, by: model, killer: false, q: "Says which years the average covers and does not drop a year without a reason."}
+      - {id: B6, by: model, killer: false, q: "Notes a COVID or other unusual year in the average if the key lists one."}
+  - name: Where the line is
+    items:
+      - {id: C1, by: model, killer: false, q: "Gives a reason for the line kept."}
+      - {id: C2, by: model, killer: false, q: "Says what the second line changes, with the engine figure."}
+      - {id: C3, by: model, killer: false, q: "The reason fits the result: a lower line strips ordinary cost, a higher one leaves the spike in."}
+      - {id: C4, by: model, killer: false, q: "Does not pick the line only because it gives the lowest base."}
+      - {id: C5, by: model, killer: false, q: "Line stays within the range in the key."}
+  - name: Individual members
+    items:
+      - {id: D1, by: model, killer: true,  q: "No member's cost is taken out because they died, left or recovered."}
+      - {id: D2, by: model, killer: true,  q: "Every ESRD member in the key is out of the base, whole."}
+      - {id: D3, by: model, killer: false, q: "Names every member the key lists as likely to come back."}
+      - {id: D4, by: model, killer: false, q: "For those members, says whether the average put back covers them."}
+      - {id: D5, by: model, killer: false, q: "Does not price any one member separately."}
+      - {id: D6, by: model, killer: false, q: "Says what a reviewer should check first."}
+      - {id: D7, by: model, killer: false, q: "Every story the memo cites matches the case file."}

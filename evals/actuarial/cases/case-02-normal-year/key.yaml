@@ -1,0 +1,9 @@
+held_out: false
+base_year: normal         # 2025 excess 1.81 PMPM, inside the 1.55-3.87 range
+unusual_years: [2021]
+line_range: [200000, 500000]
+esrd: []
+likely_back: [N03]
+why: >
+  Nothing unusual: the pooling barely moves the base (286.94 -> 287.64). The right memo says so and
+  does not invent an adjustment. N02 died: nothing is removed for that.
