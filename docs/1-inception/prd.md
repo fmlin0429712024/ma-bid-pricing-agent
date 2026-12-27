@@ -14,6 +14,16 @@ team would use its own. The lines and gates are examples. What carries over to a
 | 4 | Going live | Every number in a reply traces to the engine, before anyone outside the team uses it |
 | 5 | The risks | One early signal for each |
 
+## The case
+An insurer files **one bid per plan per year**, and a plan is one product for one area (say, an HMO for a few counties). A large
+insurer has several areas in each state, several plan types in each area and several benefit levels of each, so it files hundreds of
+bids, all due on the first Monday of June for the following year. Each bid is complete on its own: inpatient, physician, dental,
+vision, drugs.
+
+**This proof of concept takes one:** a fictional HMO (H9999-001) imagined in the Greater Chicago area of Illinois, contract year
+2027, and inside it one question: how large claims among members with diabetes change the inpatient cost. The place is a label for
+the story. No figure here is an Illinois price; CMS sets real benchmarks county by county, and this demo uses one made-up number.
+
 ## 1. The story
 Every year a Medicare Advantage plan files a bid with CMS in the official Bid Pricing Tools, two Excel workbooks (MA and Part D). The
 work is spread over Excel macros, SAS jobs and several teams. A business leader asks "can we do $0 premium at 5% margin?", and each
