@@ -24,6 +24,27 @@ MM = {2021: 168000, 2022: 171000, 2023: 174000, 2024: 177000, 2025: bid["base_pe
 SHARE = {2021: 0.27, 2022: 0.28, 2023: 0.285, 2024: 0.29, 2025: 0.30}
 ADMIT_RATIO, COST_RATIO, COVID_DIP = 2.4, 1.2, 0.88
 
+# Large claimants: diabetic members whose inpatient cost in the year topped $250,000. Already inside the
+# group totals above. Earlier years: amounts only. 2025 (a bad year): ten people, each with a one-line story.
+LARGE = {
+    2021: [310000, 280000, 420000],
+    2022: [295000, 360000, 330000, 510000],
+    2023: [270000, 390000, 455000, 300000],
+    2024: [340000, 610000, 285000, 380000, 320000],
+}
+LARGE_2025 = [
+    ("D01", 1450000, "died", "82, heart failure and kidney failure, three long ICU stays; died in October."),
+    ("D02", 980000, "esrd", "71, kidneys failed in August; on dialysis three times a week since."),
+    ("D03", 760000, "recovered", "58, foot infection, below-knee amputation; walking with a prosthesis, home since spring."),
+    ("D04", 690000, "left_plan", "67, stroke and long rehab; moved to her daughter's state and left the plan in December."),
+    ("D05", 640000, "ongoing", "76, second heart bypass; still in and out of hospital with heart failure."),
+    ("D06", 520000, "recovered", "63, sepsis from a foot ulcer, two weeks in ICU; fully recovered."),
+    ("D07", 470000, "ongoing", "79, repeated amputations on both feet; wound care continues."),
+    ("D08", 410000, "died", "88, stroke followed by pneumonia; died in hospice."),
+    ("D09", 360000, "recovered", "69, heart attack and stents; stable on medication."),
+    ("D10", 320000, "ongoing", "74, kidney disease getting worse; nephrologist expects dialysis within a year."),
+]
+
 
 def year(y: int) -> dict:
     k = 2025 - max(y, 2022)
@@ -36,7 +57,9 @@ def year(y: int) -> dict:
     mm = MM[y]
     return {"$comment": "SYNTHETIC DATA - fictional plan H9999-001, inpatient only.",
             "year": y, "member_months": mm,
-            "note": "COVID year: fewer admissions" if y == 2021 else "",
+            "note": "COVID year: fewer admissions" if y == 2021 else ("a bad year: the plan lost money" if y == 2025 else ""),
+            "large_claimants": ([{"id": i, "cost": c, "status": st, "story": t} for i, c, st, t in LARGE_2025]
+                                if y == 2025 else [{"cost": c} for c in LARGE[y]]),
             "groups": {
                 "diabetic": {"member_months": round(mm * s), "admits_per_1000": round(ADMIT_RATIO * other_rate, 2),
                              "cost_per_admit": round(COST_RATIO * other_cost, 2)},

@@ -30,6 +30,10 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--from", dest="start", type=int, help="first year to use (e.g. leave out a COVID year)")
     t.add_argument("--to-year", type=int, default=2027)
     t.add_argument("--json", action="store_true")
+    lc = sub.add_parser("large-claims", help="take large claimants out of the base year, put an average back")
+    lc.add_argument("history", nargs="+")
+    lc.add_argument("--threshold", type=float, default=250000)
+    lc.add_argument("--json", action="store_true")
     s = sub.add_parser("scenario", help="compare what-if scenarios against the base")
     s.add_argument("input")
     s.add_argument("--set", dest="sets", action="append", default=[], metavar="NAME:PATH=VALUE",
@@ -139,6 +143,12 @@ def main(argv: list[str] | None = None) -> int:
         doc = json.loads(Path(a.triangle).read_text())
         res = completion(doc["cumulative_paid"], doc.get("base_period_months"))
         sys.stdout.write(json.dumps(res, indent=2) + "\n")
+        return 0
+    if a.cmd == "large-claims":
+        from .engine.large_claims import pool
+        from .engine.large_claims import table as lc_table
+        res = pool([json.loads(Path(f).read_text()) for f in a.history], a.threshold)
+        sys.stdout.write((json.dumps(res, indent=2) if a.json else lc_table(res)) + "\n")
         return 0
     if a.cmd == "trend":
         from .engine.trend import derive, table
