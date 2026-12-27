@@ -19,9 +19,10 @@ in the average and say so.
 That higher line leaves much of the spike in the base. A much lower line would start to strip ordinary stays.
 We keep 250,000 for that reason, not because it gives a lower base.
 
-**Members who need a word.** D05 and D07 are still in and out of hospital, and D10 is expected to need
-dialysis within a year, so their kind of cost is likely to come back. The average put back stands for cost like
-D05's and D07's across all members. D10, if dialysis starts, leaves the base like any ESRD member. D02 started
+**Members who need a word.** D05 is still in and out of hospital with heart failure, D07 has had repeated
+amputations and wound care continues, and D10 is expected to need dialysis within a year, so their kind of
+cost is likely to come back. The average put back covers cost like D05's, D07's and D10's across all members.
+If D10 does start dialysis, D10 leaves the base like any ESRD member and nothing needs to cover that. D02 started
 dialysis in August and is out of the base whole. D01 and D08 died and D04 left the plan: their cost stays in the
 history behind the average and is not removed person by person, because someone else will be that sick. No
 member is priced on their own.

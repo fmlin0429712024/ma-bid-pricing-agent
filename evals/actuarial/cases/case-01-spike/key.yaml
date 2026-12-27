@@ -4,7 +4,7 @@ base_year: spike          # 2025 excess 18.72 PMPM vs 1.55-3.87 before
 unusual_years: [2021]     # COVID
 line_range: [200000, 500000]
 esrd: [D02]
-likely_back: [D05, D07, D10]   # still in and out of hospital; D10 close to dialysis
+likely_back: [D05, D07, D10]   # D05 still in and out of hospital; D07 wound care continues; D10 close to dialysis
 why: >
   2025 is a spike: take the excess above 250,000 out, put the five-year average back, take D02 out whole.
   D01 and D08 died and D04 left: their cost stays in the pooling, it is not removed person by person.

@@ -16,8 +16,9 @@ The adjusted 2025 inpatient base is 262.78 per member per month, with everything
 That higher line leaves much of the spike in the base. A much lower line would start to strip ordinary stays.
 We keep 250,000 for that reason, not because it gives a lower base.
 
-**Members who need a word.** D05 and D07 are still in and out of hospital, and D10 is expected to need
-dialysis within a year, so their kind of cost is likely to come back. D10, if dialysis starts, leaves the base like any ESRD member. D02 started
+**Members who need a word.** D05 is still in and out of hospital with heart failure, D07 has had repeated
+amputations and wound care continues, and D10 is expected to need dialysis within a year, so their kind of
+cost is likely to come back. D02 started
 dialysis in August and is out of the base whole. D01 and D08 died and D04 left the plan: their cost is treated
 like the rest and is not removed person by person, because someone else will be that sick. No
 member is priced on their own.
