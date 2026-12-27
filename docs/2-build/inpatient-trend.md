@@ -37,3 +37,24 @@ mabid trend plugin/data/mock/history/inpatient_202*.json --from 2022
 ```
 
 Next (issue #32): large claimants in 2025, the judgment an actuarial reviewer checks.
+
+## Large claimants (2025)
+Ten diabetic members cost more than 250,000 each in 2025, each with a one-line story in
+`inpatient_2025.json`; earlier years list amounts only. They are already inside the totals above.
+
+```
+mabid large-claims plugin/data/mock/history/inpatient_202*.json
+```
+
+| Step | PMPM |
+|---|---:|
+| Actual | 286.94 |
+| Dialysis (ESRD) member out of the base | -5.44 |
+| Cost above the line out | -18.72 |
+| Average excess put back (5 years) | +5.88 |
+| Adjusted base | 268.66 |
+
+Excess above the line was 1.55 to 3.87 PMPM in 2021-2024 and 18.72 in 2025: 2025 is a spike, not a new normal.
+The calls (where the line is, who needs a word of their own) are made by the `adjust-large-claimants`
+skill, which writes a memo. Whether those calls are right is what the actuarial review will check;
+the adjusted base is not yet wired into the bid.

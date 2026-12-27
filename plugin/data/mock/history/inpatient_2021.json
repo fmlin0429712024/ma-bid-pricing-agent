@@ -3,6 +3,17 @@
   "year": 2021,
   "member_months": 168000,
   "note": "COVID year: fewer admissions",
+  "large_claimants": [
+    {
+      "cost": 310000
+    },
+    {
+      "cost": 280000
+    },
+    {
+      "cost": 420000
+    }
+  ],
   "groups": {
     "diabetic": {
       "member_months": 45360,

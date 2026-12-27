@@ -3,6 +3,20 @@
   "year": 2022,
   "member_months": 171000,
   "note": "",
+  "large_claimants": [
+    {
+      "cost": 295000
+    },
+    {
+      "cost": 360000
+    },
+    {
+      "cost": 330000
+    },
+    {
+      "cost": 510000
+    }
+  ],
   "groups": {
     "diabetic": {
       "member_months": 47880,
