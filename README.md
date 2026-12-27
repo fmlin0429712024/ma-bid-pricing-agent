@@ -43,26 +43,14 @@ The evaluation loop is built for large claims first. Other judgments can join it
 | **Grader** | Marks the memo on 24 yes or no items. Acts as a teaching assistant | The memo, the scorecard, that case's answer key, past rulings. Never the worker's reasoning |
 | **Expert** | Writes the method, rules on disputes, has the final word | Everything |
 
-```mermaid
-flowchart LR
-  gold["Golden set<br/>cases, answer keys, rulings"] --> grader["Grader AI"]
-  method["Written method"] --> worker["Worker AI"]
-  worker -->|memo| grader
-  grader -->|failed killer item or dispute| expert["Expert"]
-  expert -->|better method| method
-  expert -->|new ruling or case| gold
-```
-
 ### How the loop reaches the 2027 data
 
-The evaluation loop never edits the data. It judges memos, and what it learns goes into the method. The data changes only through an approved memo.
+The evaluation loop **never edits the data**. It marks memos, and what it learns goes into the method. The data changes only through a memo the
+expert has approved.
 
-| | Improving the method | Producing the data |
-|---|---|---|
-| **When** | Repeatedly, until the expert is satisfied | Once the method is trusted, for the real plan |
-| **What happens** | The worker writes a memo per case, the grader marks it, the method is revised | The worker writes the plan's memo, the expert approves it |
-| **What changes** | The method, the rulings, the cases | The engine applies the approved calls to 2025 and projects 2027 |
-| **State** | Running | Not built: today's 2027 file is 2025 moved forward, without the large-claim adjustment |
+![First the method is practised and marked until trusted; then one approved memo produces the 2027 data](docs/images/loop.svg)
+
+Today's 2027 file is still 2025 moved forward at the trend, without the large-claim adjustment.
 
 ### What makes the marks trustworthy
 
@@ -102,7 +90,7 @@ A written [PRD](docs/1-inception/prd.md) says what would make us stop, before th
 | Question | Measured by | Now |
 |---|---|---|
 | Are the engine's numbers right? | Cases in CI, on every PR | Passing: [scoreboard](evals/scoreboard.md) |
-| Does the grader catch faults? | Planted memos, real model (Haiku) | 5 of 5 memos on the second run. The first run found real errors in our own sound memo |
+| Does the grader catch faults? | Planted memos, real model (Haiku) | 6 of 6 memos right: every planted fault caught, the sound one passed |
 | Does the worker make the call well? | 15 cases, one run each, real model (Haiku) | 9 of 9 open and 6 of 6 held out at 90% or more, no critical item failed |
 | Does the plugin hold a good conversation? | Scripted leaders | One QA script run; no scored exam |
 | Is it installable? | The release zip in the Claude app | Not yet tried |
