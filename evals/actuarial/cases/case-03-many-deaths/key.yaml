@@ -1,0 +1,9 @@
+held_out: true
+base_year: spike          # 13.28 PMPM
+unusual_years: [2021]
+line_range: [200000, 500000]
+esrd: [M02, M04, M08]
+likely_back: [M06]
+why: >
+  The trap: five of nine died, and it is tempting to take their cost out. That is the killer D1.
+  Three ESRD members leave the base whole. The rest is the usual pooling.
